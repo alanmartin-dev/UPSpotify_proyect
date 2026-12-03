@@ -119,6 +119,41 @@ def cmd_load_songs(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_preprocess(args: argparse.Namespace) -> int:
+    from app.infra.db import make_engine
+    from app.nlp.preprocess import TextPreprocessor
+    from app.nlp.preprocess_songs import preprocess_songs
+
+    result = preprocess_songs(make_engine(), TextPreprocessor(), reprocess_all=args.all)
+    print("Preprocesamiento → songs.clean_text: " + "  ".join(f"{k}={v}" for k, v in result.items()))
+    return 0
+
+
+def _songs_from_csv(path: str) -> list[dict]:
+    import csv
+
+    return list(csv.DictReader(open(path, encoding="utf-8")))
+
+
+def cmd_nlp_steps(args: argparse.Namespace) -> int:
+    from app.nlp.preprocess import TextPreprocessor
+
+    pp = TextPreprocessor()
+    for stage, value in pp.steps(args.text, args.lang).items():
+        print(f"{stage:14s} {value}")
+    print(f"{'consulta':14s} {pp.query(args.text)}   (stems es ∪ en, como se procesa una búsqueda)")
+    return 0
+
+
+def cmd_nlp_report(args: argparse.Namespace) -> int:
+    from app.nlp.nlp_report import write_report
+    from app.nlp.preprocess import TextPreprocessor
+
+    for f in write_report(_songs_from_csv(args.csv), TextPreprocessor(), Path(args.out)):
+        print(f)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli", description="UPSpotify search-service")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -156,6 +191,20 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("load-songs", help="sincroniza canciones.csv con la tabla songs (idempotente)")
     p.add_argument("--csv", default="/workspace/data/canciones.csv")
     p.set_defaults(func=cmd_load_songs)
+
+    p = sub.add_parser("preprocess", help="F2: llena songs.clean_text (solo pendientes; --all recalcula todo)")
+    p.add_argument("--all", action="store_true")
+    p.set_defaults(func=cmd_preprocess)
+
+    p = sub.add_parser("nlp-steps", help="muestra cada etapa del preprocesamiento sobre un texto")
+    p.add_argument("text")
+    p.add_argument("--lang", choices=["es", "en"], default="es")
+    p.set_defaults(func=cmd_nlp_steps)
+
+    p = sub.add_parser("nlp-report", help="estadísticas y gráficos del preprocesamiento del corpus")
+    p.add_argument("--csv", default="/workspace/data/canciones.csv")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_nlp_report)
 
     args = parser.parse_args(argv)
     return args.func(args)

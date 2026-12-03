@@ -11,3 +11,4 @@ httpx
 langdetect
 pyyaml
 matplotlib
+nltk

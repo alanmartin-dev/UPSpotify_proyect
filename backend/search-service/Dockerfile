@@ -9,4 +9,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /workspace/search-service
 COPY requirements.txt .
 RUN pip install -r requirements.txt
+# Stopwords de NLTK dentro de la imagen: el preprocesamiento no depende de la red
+RUN python -m nltk.downloader -d /usr/local/share/nltk_data stopwords
 COPY . .
