@@ -45,13 +45,3 @@ determinísticos a partir del id, así no dependen de imágenes externas.
 El mock simula latencia y garantiza que las 3 relacionadas de cada resultado no se
 repitan entre grupos ni aparezcan en el top-10.
 
-## Conectar el backend real
-
-Todo el acceso a datos pasa por `MusicRepository` (`src/services/types.ts`).
-
-1. Implementar `HttpMusicRepository` con el contrato de `docs/api-contract.md`.
-2. En `src/services/index.ts`, usar `HttpMusicRepository` cuando exista
-   `VITE_API_BASE_URL`.
-3. Crear `.env` a partir de `.env.example`.
-
-Los componentes no necesitan cambios: la capa de datos queda aislada.
