@@ -70,6 +70,7 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
           <p className="truncate text-xs text-muted">
             {track.artist}
             {track.album && <span className="hidden sm:inline"> · {track.album}</span>}
+            {!track.previewUrl && <span className="text-muted/70"> · sin audio</span>}
           </p>
         </div>
 

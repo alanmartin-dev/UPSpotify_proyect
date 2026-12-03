@@ -39,19 +39,24 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
     set({
       current: track,
       queue,
-      isPlaying: true,
+      // `isPlaying` se confirma con el evento `play`: así no mentimos si el
+      // navegador rechaza reproducir.
+      isPlaying: false,
       progressMs: 0,
       durationMs: track.durationMs,
       muted: false,
     });
 
+    // Sin audio reproducible la fila se muestra pero no suena.
     if (!track.previewUrl) return;
 
     audioEngine.load(track.previewUrl);
     audioEngine.seek(0);
     audioEngine.setVolume(get().volume);
     audioEngine.setMuted(false);
-    void audioEngine.play();
+    void audioEngine.play().then((started) => {
+      if (!started) set({ isPlaying: false });
+    });
   };
 
   audioEngine.onTime = (progressMs) => set({ progressMs });
@@ -85,8 +90,11 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
         if (first) start(first, queue);
         return;
       }
+      if (!current.previewUrl) return;
       if (audioEngine.el.paused) {
-        void audioEngine.play();
+        void audioEngine.play().then((started) => {
+          if (!started) set({ isPlaying: false });
+        });
       } else {
         audioEngine.pause();
       }

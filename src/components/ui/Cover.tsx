@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Music2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { coverGradient } from "@/lib/cover";
@@ -17,12 +18,16 @@ type CoverProps = {
 };
 
 export function Cover({ track, size = "md", className }: CoverProps) {
-  if (track.coverUrl) {
+  const [failed, setFailed] = useState(false);
+
+  // Si el backend envía una portada rota o lenta, caemos al gradiente local.
+  if (track.coverUrl && !failed) {
     return (
       <img
         src={track.coverUrl}
         alt={`Portada de ${track.title}`}
         loading="lazy"
+        onError={() => setFailed(true)}
         className={cn("shrink-0 object-cover", SIZES[size], className)}
       />
     );

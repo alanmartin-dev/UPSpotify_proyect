@@ -78,7 +78,8 @@ export function SearchPage() {
         <div className="min-w-0 sm:flex-1">
           <p className="text-[11px] uppercase tracking-[0.22em] text-accent">Resultados</p>
           <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
-            10 canciones parecidas a <span className="text-gradient">«{query}»</span>
+            {data ? `${data.results.length} canciones` : "Canciones"} parecidas a{" "}
+            <span className="text-gradient">«{query}»</span>
           </h1>
           <p className="mt-2 text-sm text-muted">
             Despliega cada resultado para ver 3 recomendaciones que no están en el top-10.
@@ -143,7 +144,7 @@ export function SearchPage() {
 
       {data && (
         <p className="mt-5 text-center text-[11px] leading-relaxed text-muted/60">
-          Similitud coseno normalizada. El top-10 y sus relacionados no comparten canciones.
+          Similitud coseno normalizada. Los resultados y sus relacionados no comparten canciones.
         </p>
       )}
     </div>
