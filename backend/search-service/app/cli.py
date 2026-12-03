@@ -154,6 +154,60 @@ def cmd_nlp_report(args: argparse.Namespace) -> int:
     return 0
 
 
+MODELS_DIR = "/workspace/models"
+
+
+def cmd_index(args: argparse.Namespace) -> int:
+    import time
+
+    from app.infra.db import make_engine
+    from app.retrieval.build_index import build_index
+
+    t0 = time.perf_counter()
+    r = build_index(make_engine(), Path(args.out))
+    print(f"Índice TF-IDF → {args.out}/tfidf.npz + tfidf.json")
+    print(f"  canciones={r['n_docs']}  términos={r['n_terms']}  valores no nulos={r['nnz']}  "
+          f"densidad={r['density']:.4%}  pendientes de preprocesar={r['pending_preprocess']}")
+    print(f"  corpus sha256={r['corpus_sha256'][:16]}…  tiempo={(time.perf_counter() - t0) * 1000:.0f} ms")
+    return 0
+
+
+def cmd_tfidf_explain(args: argparse.Namespace) -> int:
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.infra.db import make_engine
+    from app.infra.orm import Song
+    from app.retrieval.tfidf import TfidfIndex
+
+    idx = TfidfIndex.load(Path(args.models))
+    n = idx.meta["n_docs"]
+    for term in args.terms:
+        if term not in idx.vocabulary:
+            print(f"'{term}': no está en el vocabulario (escribe el término ya preprocesado, p. ej. 'rot' para 'roto')")
+            continue
+        col = idx.vocabulary[term]
+        df, idf = int(idx.df[col]), float(idx.idf[col])
+        print(f"'{term}': df={df} de {n} canciones · idf=log10({n}/{df})={idf:.4f}")
+        column = idx.matrix.getcol(col).tocoo()
+        top = sorted(zip(column.data, column.row), reverse=True)[: args.top]
+        with Session(make_engine()) as s:
+            titles = dict(s.execute(select(Song.id, Song.title + " — " + Song.artist)
+                                    .where(Song.id.in_([idx.song_ids[r] for _, r in top]))).all())
+        for weight, row in top:
+            print(f"    peso={weight:.4f}  {titles.get(idx.song_ids[row], idx.song_ids[row])}")
+    return 0
+
+
+def cmd_tfidf_report(args: argparse.Namespace) -> int:
+    from app.retrieval.tfidf import TfidfIndex
+    from app.retrieval.tfidf_report import write_report
+
+    for f in write_report(TfidfIndex.load(Path(args.models)), Path(args.out)):
+        print(f)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli", description="UPSpotify search-service")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -205,6 +259,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--csv", default="/workspace/data/canciones.csv")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_nlp_report)
+
+    p = sub.add_parser("index", help="F3: construye el índice TF-IDF desde songs.clean_text")
+    p.add_argument("--out", default=MODELS_DIR)
+    p.set_defaults(func=cmd_index)
+
+    p = sub.add_parser("tfidf-explain", help="df, idf y canciones con más peso de uno o más términos")
+    p.add_argument("terms", nargs="+")
+    p.add_argument("--top", type=int, default=5)
+    p.add_argument("--models", default=MODELS_DIR)
+    p.set_defaults(func=cmd_tfidf_explain)
+
+    p = sub.add_parser("tfidf-report", help="gráficos del idf del índice")
+    p.add_argument("--models", default=MODELS_DIR)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_tfidf_report)
 
     args = parser.parse_args(argv)
     return args.func(args)

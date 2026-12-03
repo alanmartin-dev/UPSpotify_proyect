@@ -11,3 +11,6 @@ data/raw/
 # Scripts locales para generar imágenes de la documentación
 scripts/render-diagrams.sh
 scripts/mermaid-config.json
+
+# Artefactos del modelo (se regeneran con app.cli index)
+models/

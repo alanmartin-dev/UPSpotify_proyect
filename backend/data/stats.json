@@ -83,16 +83,17 @@
     "Faithless": 3
   },
   "lyrics_words": {
-    "mean": 356.5,
+    "mean": 356.4,
     "median": 282.0,
     "min": 50,
     "max": 2163
   },
   "dropped": {
-    "artist_cap": 2126,
+    "artist_cap": 2121,
     "duplicate": 1973,
+    "duplicate_other_seed": 4,
     "genre_mismatch": 1343,
-    "no_lyrics": 495,
+    "no_lyrics": 496,
     "short_lyrics": 56,
     "variant": 2047
   },

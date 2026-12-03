@@ -6,6 +6,7 @@ from pathlib import Path
 
 import httpx
 
+from app.ingest.build_dataset import song_key
 from app.ingest.cleaning import genre_family, is_variant, matches_artist, normalize_title
 
 
@@ -17,6 +18,8 @@ def audit_rows(rows: list[dict], min_words: int = 50) -> dict[str, bool]:
         "género iTunes = familia asignada": all(genre_family(r["source_genre"]) == r["genre"] for r in rows),
         "sin duplicados (artista semilla, título)":
             len({(r["seed_artist"].casefold(), normalize_title(r["title"])) for r in rows}) == len(rows),
+        "sin la misma canción en dos artistas semilla (título + letra)":
+            len({song_key(r["title"], r["lyrics"]) for r in rows}) == len(rows),
         f"letra >= {min_words} palabras": all(len(r["lyrics"].split()) >= min_words for r in rows),
         "idioma solo en/es": {r["language"] for r in rows} <= {"en", "es"},
         "todas con previewUrl": all(r["preview_url"] for r in rows),

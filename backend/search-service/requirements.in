@@ -12,3 +12,4 @@ langdetect
 pyyaml
 matplotlib
 nltk
+scipy

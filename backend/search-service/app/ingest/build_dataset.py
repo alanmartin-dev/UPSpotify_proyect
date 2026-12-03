@@ -1,6 +1,7 @@
 """F1: construye data/canciones.csv a partir de una fuente musical y una de letras."""
 
 import csv
+import hashlib
 import json
 import random
 import statistics
@@ -15,7 +16,7 @@ from langdetect.lang_detect_exception import LangDetectException
 
 from app.domain.models import Lyrics, TrackMeta
 from app.domain.ports import LyricsSource, MusicSource
-from app.ingest.cleaning import balanced_sample, dedupe, genre_family, is_variant, usable_lyrics
+from app.ingest.cleaning import balanced_sample, dedupe, genre_family, is_variant, normalize_title, usable_lyrics
 
 CSV_COLUMNS = [
     "source", "external_id", "title", "artist", "album", "genre", "source_genre", "year", "duration_ms",
@@ -73,8 +74,15 @@ def _row(track: TrackMeta, genre: str, lyrics: Lyrics, seed_artist: str) -> dict
     }
 
 
+def song_key(title: str, lyrics: str) -> str:
+    """Identidad de una canción independiente de la edición (trackId) y del artista semilla."""
+    text = normalize_title(title) + "\x1f" + " ".join(lyrics.split()).casefold()
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def _songs_for_artist(artist: str, genre: str, cfg: DatasetConfig, music: MusicSource,
                       lyrics_source: LyricsSource, dropped: Counter, seen: set[str]) -> list[dict]:
+    """`seen` guarda trackIds y claves de canción ya aceptadas (de cualquier artista semilla)."""
     candidates = []
     for t in music.tracks_by_artist(artist):
         if t.external_id in seen:
@@ -104,8 +112,10 @@ def _songs_for_artist(artist: str, genre: str, cfg: DatasetConfig, music: MusicS
             dropped["instrumental"] += 1
         elif not usable_lyrics(lyr.text, lyr.instrumental, cfg.min_words):
             dropped["short_lyrics"] += 1
+        elif song_key(t.title, lyr.text) in seen:
+            dropped["duplicate_other_seed"] += 1  # colaboración entre dos artistas semilla
         else:
-            seen.add(t.external_id)
+            seen.update((t.external_id, song_key(t.title, lyr.text)))
             rows.append(_row(t, genre, lyr, artist))
     return rows
 

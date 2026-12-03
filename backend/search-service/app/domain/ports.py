@@ -17,3 +17,11 @@ class Preprocessor(Protocol):
     def song_document(self, title: str, artist: str, lyrics: str, language: str) -> list[str]: ...
 
     def query(self, text: str) -> list[str]: ...
+
+
+class Retriever(Protocol):
+    """Modelo de recuperación: puntúa cada canción frente a los términos de una consulta."""
+
+    song_ids: list[int]
+
+    def scores(self, terms: list[str]): ...  # np.ndarray alineado con song_ids, valores en [0, 1]

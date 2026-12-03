@@ -40,6 +40,7 @@ python-dateutil==4.0.0
 PyYAML==6.0.4
 regex==2026.12.2
 rich==15.0.0
+scipy==1.18.1
 six==1.17.0
 SQLAlchemy==2.1.9
 tinycss2==1.5.1

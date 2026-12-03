@@ -86,3 +86,26 @@ def test_detect_language_chooses_between_spanish_and_english(text, lang):
 
 def test_detect_language_never_returns_other_languages():
     assert detect_language("Musique\nMusique\nMusique\nMusique") in {"en", "es"}
+
+
+class CollabMusic:
+    """Dos artistas semilla con la misma colaboración publicada con trackId distinto (caso real: Martin Garrix & David Guetta)."""
+
+    def tracks_by_artist(self, artist):
+        collab = "Martin Garrix & David Guetta"
+        ext = {"Martin Garrix": "100", "David Guetta": "200"}[artist]
+        return [_track(ext, "So Far Away (feat. Jamie Scott)", collab, "Dance"),
+                _track(ext + "1", f"Solo de {artist}", artist, "Dance")]
+
+
+def test_the_same_song_reached_from_two_seed_artists_is_kept_once(tmp_path):
+    cfg = DatasetConfig(seed=42, per_genre=10, max_per_artist=10, min_words=30,
+                        artists={"electronic": ["Martin Garrix", "David Guetta"]},
+                        out_csv=tmp_path / "c.csv", out_stats=tmp_path / "s.json")
+
+    stats = build_dataset(cfg, CollabMusic(), FakeLyrics())
+
+    titles = [r["title"] for r in csv.DictReader((tmp_path / "c.csv").open())]
+    assert titles.count("So Far Away (feat. Jamie Scott)") == 1
+    assert len(titles) == 3
+    assert stats["dropped"]["duplicate_other_seed"] == 1

@@ -27,6 +27,8 @@ def test_audit_flags_each_problem_found_in_the_real_dataset():
     ]
     result = audit_rows(rows)
     assert result["sin duplicados (artista semilla, título)"] is False
+    cross = audit_rows([GOOD, {**GOOD, "external_id": "9", "seed_artist": "Otro Linkin Park"}])
+    assert cross["sin la misma canción en dos artistas semilla (título + letra)"] is False
     assert result["todas con previewUrl"] is False
     assert result["sin variantes (live/remix/...)"] is False
     assert result["idioma solo en/es"] is False
