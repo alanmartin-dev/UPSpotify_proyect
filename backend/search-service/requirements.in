@@ -7,3 +7,7 @@ rich
 cairosvg
 psutil
 pytest
+httpx
+langdetect
+pyyaml
+matplotlib
