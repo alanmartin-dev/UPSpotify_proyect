@@ -1,0 +1,6 @@
+# Harness local de Claude (no se sube al repo)
+.claude/
+CLAUDE.md
+
+# Documentación local (no se sube)
+docs/

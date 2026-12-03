@@ -1,0 +1,9 @@
+# Dependencias directas (sin versión). requirements.txt = congelado con versiones exactas.
+sqlalchemy
+psycopg[binary]
+pgvector
+numpy
+rich
+cairosvg
+psutil
+pytest
