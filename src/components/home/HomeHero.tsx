@@ -52,7 +52,7 @@ export function HomeHero() {
       <div className="relative grid items-center gap-10 min-[1440px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <div className="@container">
           <span
-            className="hero-in inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]"
+            className="hero-in inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight sm:text-[11px]"
             style={delay(0)}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -77,7 +77,7 @@ export function HomeHero() {
           </p>
 
           <div className="hero-in mt-6 max-w-xl" style={delay(210)}>
-            <div className="rounded-2xl transition-shadow duration-300 ease-out focus-within:shadow-[0_0_0_1px_rgba(56,189,248,0.4),0_22px_60px_-24px_rgba(56,189,248,0.7)]">
+            <div className="rounded-2xl transition-shadow duration-300 ease-out focus-within:ring-1 focus-within:ring-accent/40 focus-within:shadow-2xl focus-within:shadow-accent/25">
               <SearchBar size="lg" showRecents />
             </div>
           </div>

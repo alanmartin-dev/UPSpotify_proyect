@@ -28,32 +28,34 @@ por qué se descartan las que chocan con decisiones ya aprobadas.
 
 ## 2. Color
 
-Base nocturna azulada. El acento azul es el único color de acción; el resto es
-superficie y texto.
+Base nocturna azulada con paleta Azure profundo. El azul es el color de acción;
+el ámbar `signal` identifica únicamente estados personales como favoritos.
 
 | Token Tailwind | Hex | Uso |
 |---|---|---|
-| `ink` | `#05070D` | Fondo global |
-| `surface` | `#0B1120` | Sidebar, tarjetas, panel derecho |
-| `elevated` | `#121A2E` | Hover, filas activas, superficies elevadas |
-| `line` | `#1E2A45` | Bordes y separadores |
-| `accent` | `#38BDF8` | Play, enlaces, foco, similitud |
-| `accent-strong` | `#2563EB` | Extremo oscuro del gradiente de acción |
-| `accent-soft` | `#6366F1` | Extremo violeta del gradiente |
-| `fg` | `#F1F5F9` | Texto principal |
-| `muted` | `#8B9BB4` | Texto secundario, metadatos |
+| `ink` | `#060A14` | Fondo global |
+| `surface` | `#0A101E` | Sidebar, tarjetas, panel derecho |
+| `elevated` | `#111A2E` | Hover, filas activas, superficies elevadas |
+| `line` | `#1F2C47` | Bordes y separadores |
+| `accent` | `#4F8CFF` | Play, enlaces, foco, similitud |
+| `accent-strong` | `#1D4ED8` | Extremo oscuro del gradiente de acción |
+| `accent-soft` | `#8B7CFF` | Extremo violeta del gradiente |
+| `highlight` | `#A9C7FF` | Acento claro de marca y titulares |
+| `signal` | `#E9C27C` | Favoritos guardados y su contador; nunca una acción |
+| `track` | `#243353` | Pista de barras y sliders |
+| `fg` | `#F2F6FC` | Texto principal |
+| `muted` | `#94A3BE` | Texto secundario, metadatos |
 | `danger` | `red-400` (`#F87171`) | Acciones destructivas, solo en estado hover |
 
-**Gradiente de acción:** `linear-gradient(135deg, #38BDF8, #6366F1)`.
-Se usa en: play principal, logo (`text-gradient`) y glow de portada.
+**Gradiente de marca:** `linear-gradient(100deg, #A9C7FF, #4F8CFF, #8B7CFF)`.
+Se usa en el wordmark, el mark y las acciones primarias según el componente.
 
 **Reglas**
 - El color nunca es el único indicador de estado: siempre acompaña texto,
-  icono o forma.
+  icono o forma. `signal` se reserva para favoritos y nunca comunica una acción.
 - Contraste mínimo 4.5:1 para texto normal; 3:1 para texto grande.
-- No introducir verdes, naranjas ni rojos fuera de `danger`.
-- El glow de portada se deriva del `id` del track (`src/lib/cover.ts`), siempre
-  dentro de la gama cian→violeta.
+- No introducir otros colores de acción. Las portadas generadas usan recetas
+  oscuras y deterministas definidas en `src/lib/cover.ts`.
 
 ---
 
@@ -148,7 +150,7 @@ de botón, chip o tooltip.
 Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app:
 `AppRouter` ya está montado debajo desde el primer frame.
 
-- Wordmark apilado: `UP` grande con gradiente cian→índigo y `Spotify` debajo en
+- Wordmark apilado: `UP` grande con gradiente highlight→azul→violeta y `Spotify` debajo en
   blanco. Se dibuja en un canvas offscreen, se muestrean sus píxeles y cada
   muestra es una partícula con sprite radial cacheado (`lib/smokeSplash.ts`).
 - Línea de tiempo: convergencia (760ms) → asentamiento (1180ms) → disolución
@@ -172,6 +174,15 @@ Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app
   Es decorativo (`aria-hidden`), nunca un control duplicado.
 - Entrada escalonada de 70ms entre kicker, titular, párrafo, buscador, chips y
   métricas; una sola vez al montar.
+
+### Marca (`layout/Brand.tsx`, `ui/LogoMark.tsx`)
+
+- Mark SVG propio «U coseno»: un trazo en U que termina en el nodo de match, sobre
+  squircle con el gradiente de marca. Se comparte con `public/favicon.svg`.
+- Wordmark en línea: `UP` con `text-gradient` y `Spotify` en `fg`; el splash
+  conserva el lockup apilado.
+- Los IDs de gradiente del SVG son únicos por instancia para permitir el uso
+  simultáneo en sidebar y header móvil.
 
 ### Button (`ui/Button.tsx`)
 
@@ -219,7 +230,7 @@ Estados obligatorios: hover, `active:scale-95`, `focus-visible`, `disabled`
 ### Cover
 
 - Si hay `coverUrl`: `<img>` con `onError` que cae al gradiente.
-- Sin portada: gradiente determinístico + icono `Music2` al 30%.
+- Sin portada: receta determinística de `src/lib/cover.ts` con motivo, grano y scrim compartidos.
 
 ---
 

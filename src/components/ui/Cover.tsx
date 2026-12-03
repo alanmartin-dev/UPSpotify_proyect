@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Music2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { coverGradient } from "@/lib/cover";
+import { coverGradient, coverRecipe } from "@/lib/cover";
 import type { Track } from "@/services/types";
 
 const SIZES = {
@@ -20,7 +19,7 @@ type CoverProps = {
 export function Cover({ track, size = "md", className }: CoverProps) {
   const [failed, setFailed] = useState(false);
 
-  // Si el backend envía una portada rota o lenta, caemos al gradiente local.
+  // Si el backend envía una portada rota o lenta, caemos al degradado local.
   if (track.coverUrl && !failed) {
     return (
       <img
@@ -33,14 +32,17 @@ export function Cover({ track, size = "md", className }: CoverProps) {
     );
   }
 
+  const { motif } = coverRecipe(track.id);
+
   return (
     <div
       className={cn("relative shrink-0 overflow-hidden", SIZES[size], className)}
       style={{ backgroundImage: coverGradient(track.id) }}
       aria-hidden="true"
     >
-      <Music2 className="absolute inset-0 m-auto h-1/3 w-1/3 text-white/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/10" />
+      <span className={cn("absolute inset-0", `cover-${motif}`)} />
+      <span className="cover-grain absolute inset-0" />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/10" />
     </div>
   );
 }

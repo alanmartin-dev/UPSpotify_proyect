@@ -6,9 +6,10 @@
  * muestra se convierte en una partícula con un sprite radial cacheado.
  */
 
+import { BRAND, BRAND_GRADIENT } from "@/lib/brand";
+
 const FONT_STACK = 'Sora, ui-sans-serif, system-ui, sans-serif';
 const TAU = Math.PI * 2;
-
 const CONVERGE_MS = 760;
 const SETTLE_MS = 1180;
 const DISSOLVE_MS = 1780;
@@ -208,16 +209,16 @@ function buildParticles(canvas: HTMLCanvasElement): BuiltSplash | null {
     cx + maxWidth / 2,
     0,
   );
-  gradient.addColorStop(0, "#7dd3fc");
-  gradient.addColorStop(0.55, "#38bdf8");
-  gradient.addColorStop(1, "#818cf8");
+  gradient.addColorStop(0, BRAND_GRADIENT[0]);
+  gradient.addColorStop(0.55, BRAND_GRADIENT[1]);
+  gradient.addColorStop(1, BRAND_GRADIENT[2]);
 
   octx.font = `700 ${Math.round(base)}px ${FONT_STACK}`;
   octx.fillStyle = gradient;
   octx.fillText("UP", cx, upBaseline);
 
   octx.font = `600 ${sub}px ${FONT_STACK}`;
-  octx.fillStyle = "#f1f5f9";
+  octx.fillStyle = BRAND.fg;
   octx.fillText("Spotify", cx, subBaseline);
 
   const bounds = {

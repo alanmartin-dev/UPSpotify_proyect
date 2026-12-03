@@ -46,7 +46,7 @@ export function SearchBar({
           submit(value);
         }}
         className={cn(
-          "flex items-center gap-2 rounded-2xl border border-line bg-surface/80 shadow-[0_24px_70px_-40px_rgba(56,189,248,0.7)] backdrop-blur transition focus-within:border-accent/60",
+          "flex items-center gap-2 rounded-2xl border border-line bg-surface/80 shadow-2xl shadow-accent/25 backdrop-blur transition focus-within:border-accent/60",
           size === "lg" ? "p-2 sm:p-2.5" : "p-1.5",
         )}
       >

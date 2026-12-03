@@ -44,7 +44,7 @@ export function SearchPage() {
   if (query.length < 2) {
     return (
       <section className="flex min-h-[55vh] flex-col items-center justify-center text-center">
-        <div className="grid h-16 w-16 place-items-center rounded-2xl border border-line bg-surface text-accent">
+        <div className="grid h-16 w-16 place-items-center rounded-2xl border border-line bg-surface text-highlight">
           <Search className="h-6 w-6" />
         </div>
         <h1 className="mt-5 font-display text-2xl font-bold sm:text-3xl">
@@ -77,7 +77,7 @@ export function SearchPage() {
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 sm:flex-1">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-accent">Resultados</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-highlight">Resultados</p>
           <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
             {data ? `${data.results.length} canciones` : "Canciones"} parecidas a{" "}
             <span className="text-gradient">«{query}»</span>

@@ -69,7 +69,7 @@ export function HomePage() {
             className="rounded-2xl border border-line/70 bg-surface/40 p-4 transition hover:border-accent/30"
           >
             <div className="flex items-center justify-between">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent/10 text-accent">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent/10 text-highlight">
                 <Icon className="h-4 w-4" />
               </span>
               <span className="font-display text-xs font-semibold text-muted/60">
