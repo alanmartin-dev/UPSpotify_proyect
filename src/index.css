@@ -87,6 +87,96 @@
   }
 }
 
+/* Splash: halo que acompaña al wordmark de partículas */
+.splash-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38rem 30rem at 50% 46%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(26rem 22rem at 62% 62%, rgba(99, 102, 241, 0.14), transparent 72%);
+  animation: splash-glow 2000ms var(--ease-out) both;
+}
+
+@keyframes splash-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  38% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* Entradas: hero y cascada de resultados */
+.reveal-up {
+  animation: reveal-up 420ms var(--ease-out) both;
+}
+
+.hero-in {
+  animation: hero-in 480ms var(--ease-out) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cambio de ruta */
+.route-in {
+  animation: route-in 200ms var(--ease-out) both;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Barra de similitud: se llena al montar */
+.similarity-fill {
+  transform-origin: left center;
+  animation: meter-in 520ms var(--ease-out) both;
+}
+
+@keyframes meter-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Aurora de fondo */
 .aurora-1 {
   animation: drift 18s ease-in-out infinite;
@@ -178,6 +268,14 @@
 
   .aurora-1,
   .aurora-2 {
+    animation: none;
+  }
+
+  .splash-glow,
+  .reveal-up,
+  .hero-in,
+  .route-in,
+  .similarity-fill {
     animation: none;
   }
 
