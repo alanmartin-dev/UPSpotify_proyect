@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Clock, Search } from "lucide-react";
 import { VoiceButton } from "@/components/search/VoiceButton";
+import { Button } from "@/components/ui/Button";
 import { addRecentSearch, getRecentSearches } from "@/lib/recentSearches";
 import { cn } from "@/lib/cn";
 
@@ -70,17 +71,18 @@ export function SearchBar({
             submit(text);
           }}
         />
-        <button
+        <Button
           type="submit"
+          size={size === "lg" ? "lg" : "md"}
           aria-label="Buscar"
           className={cn(
-            "grid shrink-0 cursor-pointer place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-strong font-semibold text-ink transition hover:brightness-110 active:scale-95",
-            size === "lg" ? "h-10 w-10 text-sm sm:w-auto sm:px-5" : "h-9 w-9 text-xs sm:w-auto sm:px-3",
+            "shrink-0 px-0",
+            size === "lg" ? "w-10 sm:w-auto sm:px-5" : "w-9 sm:w-auto sm:px-3",
           )}
         >
           <span className="hidden sm:inline">Buscar</span>
           <ArrowRight className="h-4 w-4 sm:hidden" />
-        </button>
+        </Button>
       </form>
 
       {showRecents && recents.length > 0 && (

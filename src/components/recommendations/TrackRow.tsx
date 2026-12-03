@@ -2,6 +2,7 @@ import { ChevronDown, Pause, Play } from "lucide-react";
 import { SimilarityMeter } from "@/components/recommendations/SimilarityMeter";
 import { SimilarTracks } from "@/components/recommendations/SimilarTracks";
 import { Cover } from "@/components/ui/Cover";
+import { Button } from "@/components/ui/Button";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
@@ -84,18 +85,16 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
 
         <FavoriteButton track={track} className="hidden sm:grid" />
 
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={onToggle}
           aria-expanded={expanded}
           aria-label={expanded ? "Ocultar similares" : "Ver similares"}
-          className={cn(
-            "grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg",
-            expanded && "bg-elevated text-fg",
-          )}
+          className={cn("shrink-0", expanded && "bg-elevated text-fg")}
         >
           <ChevronDown className={cn("h-4 w-4 transition-transform", expanded && "rotate-180")} />
-        </button>
+        </Button>
       </div>
 
       {expanded && <SimilarTracks seed={track} tracks={related} queue={relatedQueue} />}

@@ -8,6 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Cover } from "@/components/ui/Cover";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
@@ -84,39 +85,41 @@ export function PlayerBar() {
         {/* Controles */}
         <div className="flex shrink-0 flex-col items-center gap-1 sm:flex-1">
           <div className="flex items-center gap-1.5 sm:gap-3">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={prev}
               disabled={disabled}
               aria-label="Canción anterior"
-              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
+              className="disabled:opacity-30"
             >
               <SkipBack className="h-4 w-4 fill-current" />
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              size="icon"
               onClick={toggle}
               disabled={disabled || !canPlay}
               aria-label={isPlaying ? "Pausar" : "Reproducir"}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-gradient-to-br from-accent to-accent-strong text-ink shadow-lg shadow-accent/25 transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+              className="h-10 w-10 shadow-accent/25"
             >
               {isPlaying ? (
                 <Pause className="h-4 w-4 fill-current" />
               ) : (
                 <Play className="ml-0.5 h-4 w-4 fill-current" />
               )}
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={next}
               disabled={disabled}
               aria-label="Siguiente canción"
-              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
+              className="disabled:opacity-30"
             >
               <SkipForward className="h-4 w-4 fill-current" />
-            </button>
+            </Button>
           </div>
 
           <div className="hidden w-full max-w-md items-center gap-2 text-[11px] tabular-nums text-muted sm:flex">
@@ -139,17 +142,15 @@ export function PlayerBar() {
 
         {/* Volumen */}
         <div className="hidden shrink-0 items-center justify-end gap-2 sm:flex sm:w-[30%]">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={toggleMute}
             aria-label={muted ? "Activar sonido" : "Silenciar"}
-            className={cn(
-              "grid h-8 w-8 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg",
-              muted && "text-accent",
-            )}
+            className={cn(muted && "text-accent hover:text-accent")}
           >
             {muted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
+          </Button>
           <input
             type="range"
             className="slider w-24"

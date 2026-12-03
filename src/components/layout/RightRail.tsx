@@ -1,5 +1,6 @@
 import { Disc3 } from "lucide-react";
 import { Cover } from "@/components/ui/Cover";
+import { Chip } from "@/components/ui/Chip";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { cn } from "@/lib/cn";
 import { coverGlow } from "@/lib/cover";
@@ -46,12 +47,7 @@ function NowPlaying() {
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {current.genres.map((genre) => (
-          <span
-            key={genre}
-            className="rounded-full border border-line/80 bg-surface/60 px-2 py-0.5 text-[11px] text-muted"
-          >
-            {genre}
-          </span>
+          <Chip key={genre}>{genre}</Chip>
         ))}
       </div>
     </div>

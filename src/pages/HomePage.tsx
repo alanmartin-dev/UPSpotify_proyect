@@ -2,6 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, Music2, Sparkles, Wand2 } from "lucide-react";
 import { SongCard } from "@/components/recommendations/SongCard";
 import { SearchBar } from "@/components/search/SearchBar";
+import { Button } from "@/components/ui/Button";
+import { ChipButton } from "@/components/ui/Chip";
 import { addRecentSearch } from "@/lib/recentSearches";
 import { MOCK_TRACKS } from "@/services/mock/mockData";
 
@@ -77,14 +79,9 @@ export function HomePage() {
 
           <div className="mt-4 flex flex-wrap gap-2">
             {SUGGESTIONS.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                onClick={() => goToSearch(suggestion)}
-                className="cursor-pointer rounded-full border border-line/80 bg-ink/40 px-3 py-1.5 text-xs text-muted transition hover:border-accent/50 hover:text-fg"
-              >
+              <ChipButton key={suggestion} onClick={() => goToSearch(suggestion)}>
                 {suggestion}
-              </button>
+              </ChipButton>
             ))}
           </div>
         </div>
@@ -96,13 +93,14 @@ export function HomePage() {
             <h2 className="font-display text-xl font-semibold sm:text-2xl">Populares ahora</h2>
             <p className="mt-1 text-sm text-muted">Un vistazo al catálogo de demostración.</p>
           </div>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => goToSearch("descubrir algo nuevo")}
-            className="hidden cursor-pointer items-center gap-1.5 text-xs font-medium text-accent transition hover:text-fg sm:flex"
+            className="hidden font-medium text-accent hover:bg-transparent hover:text-fg sm:inline-flex"
           >
             Explorar <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          </Button>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

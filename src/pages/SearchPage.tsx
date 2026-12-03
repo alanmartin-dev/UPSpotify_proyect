@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Loader2, Play, RotateCcw, Search } from "lucide-react";
 import { TrackRow } from "@/components/recommendations/TrackRow";
 import { SearchBar } from "@/components/search/SearchBar";
+import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSearchRecommendations } from "@/hooks/useSearchRecommendations";
 import { usePlayerStore } from "@/store/playerStore";
@@ -87,14 +88,14 @@ export function SearchPage() {
         </div>
 
         {data && data.results.length > 0 && (
-          <button
-            type="button"
+          <Button
+            size="lg"
             onClick={() => playTrack(data.results[0].track, queue)}
-            className="flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-xl bg-gradient-to-br from-accent to-accent-strong px-4 py-2.5 text-sm font-semibold text-ink shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-95 sm:self-auto"
+            className="shrink-0 self-start sm:self-auto"
           >
             <Play className="h-4 w-4 fill-current" />
             Reproducir top 10
-          </button>
+          </Button>
         )}
       </div>
 
@@ -115,14 +116,15 @@ export function SearchPage() {
         <div className="mt-6 rounded-2xl border border-red-400/30 bg-red-500/5 p-6 text-center">
           <p className="text-sm font-medium">No se pudieron cargar las recomendaciones.</p>
           <p className="mt-1 text-xs text-muted">Revisa tu conexión e inténtalo de nuevo.</p>
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => void refetch()}
-            className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-elevated px-3 py-2 text-xs font-medium transition hover:border-accent/50"
+            className="mt-4 bg-elevated font-medium"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reintentar
-          </button>
+          </Button>
         </div>
       )}
 
