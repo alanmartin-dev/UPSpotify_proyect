@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.domain.models import Lyrics, TrackMeta
+from app.domain.models import Lyrics, Query, SongRecord, TrackMeta
 
 
 class MusicSource(Protocol):
@@ -18,10 +18,16 @@ class Preprocessor(Protocol):
 
     def query(self, text: str) -> list[str]: ...
 
+    def query_all(self, text: str) -> list[str]: ...
+
 
 class Retriever(Protocol):
-    """Modelo de recuperación: puntúa cada canción frente a los términos de una consulta."""
+    """Modelo de recuperación: puntúa cada canción frente a una consulta."""
 
     song_ids: list[int]
 
-    def scores(self, terms: list[str]): ...  # np.ndarray alineado con song_ids, valores en [0, 1]
+    def scores(self, query: Query): ...  # np.ndarray alineado con song_ids, valores en [0, 1]
+
+
+class SongRepository(Protocol):
+    def get_many(self, ids: list[int]) -> dict[int, SongRecord]: ...

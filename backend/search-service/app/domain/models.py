@@ -23,3 +23,58 @@ class TrackMeta:
 class Lyrics:
     text: str | None
     instrumental: bool
+
+
+@dataclass(frozen=True)
+class Query:
+    """Consulta lista para cualquier retriever.
+
+    text        texto original (lo necesitarán los embeddings, F8)
+    terms       stems sin stopwords (con fallback si todo eran stopwords)  → documento completo
+    full_terms  stems de TODAS las palabras                               → título (indexado completo)
+    """
+
+    text: str
+    terms: list[str]
+    full_terms: list[str]
+
+
+@dataclass(frozen=True)
+class SongRecord:
+    """Canción del corpus tal como la necesita la búsqueda (sin columnas internas de la BD)."""
+
+    id: int
+    title: str
+    artist: str
+    album: str | None
+    genre: str
+    year: int | None
+    duration_ms: int | None
+    cover_url: str | None
+    preview_url: str | None
+    external_url: str | None
+    lyrics: str
+    language: str
+
+
+@dataclass(frozen=True)
+class RankedSong:
+    song: SongRecord
+    score: float  # coseno en [0, 1]
+    snippet: str  # 2–4 líneas de la letra original
+
+
+NO_MATCH_MESSAGE = "No se encontraron canciones relacionadas"
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    """Hasta k canciones con score > 0. Si ninguna comparte palabras con la consulta: no_match."""
+
+    query: str
+    terms: list[str]
+    results: list[RankedSong]
+    model: str
+    took_ms: float
+    candidates: int
+    no_match: bool = False

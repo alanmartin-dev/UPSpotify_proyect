@@ -21,7 +21,7 @@ def engine():
     with Session(eng) as s:
         for ext, clean in [("a", "numb linkin park tire want"), ("b", "corazon rot amor amor"), ("c", None)]:
             s.add(Song(source="itunes", external_id=ext, title=ext, artist="x", genre="rock", lyrics="l",
-                       content_hash=ext, clean_text=clean))
+                       language="es", content_hash=ext, clean_text=clean))
         s.commit()
     yield eng
     eng.dispose()
@@ -36,6 +36,13 @@ def test_build_index_uses_preprocessed_songs_and_saves_a_loadable_artifact(engin
     assert "amor" in idx.terms and "numb" in idx.terms
     assert idx.meta["corpus_sha256"] == summary["corpus_sha256"]
     assert idx.scores(["amor"]).argmax() == 1
+
+
+def test_build_index_also_saves_an_aligned_title_index(engine, tmp_path):
+    build_index(engine, tmp_path)
+    doc, title = TfidfIndex.load(tmp_path), TfidfIndex.load(tmp_path, name="tfidf_title")
+    assert title.song_ids == doc.song_ids
+    assert set(title.terms) <= {"a", "b"}  # títulos de las canciones de prueba
 
 
 def test_build_index_is_deterministic(engine, tmp_path):

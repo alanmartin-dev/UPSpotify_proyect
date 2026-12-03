@@ -1,0 +1,56 @@
+"""F4 — Caso de uso de búsqueda: consulta → top k canciones por coseno + fragmento de letra.
+
+Depende solo de puertos (Retriever, Preprocessor, SongRepository): sirve igual para TF-IDF (F3)
+y para embeddings (F8).
+"""
+
+import time
+
+import numpy as np
+
+from app.domain.models import Query, RankedSong, SearchResult
+from app.domain.ports import Preprocessor, Retriever, SongRepository
+from app.retrieval.snippet import SnippetExtractor
+
+
+def top_k(song_ids: list[int], scores: np.ndarray, k: int) -> list[tuple[int, float]]:
+    """Hasta k canciones con score > 0, por score descendente; empates por id ascendente.
+
+    Score 0 = la canción no comparte ninguna palabra con la consulta: nunca se devuelve
+    (antes se rellenaba hasta k con las de id más bajo, sin relación).
+    """
+    ids = np.asarray(song_ids)
+    order = [i for i in np.lexsort((ids, -scores)) if scores[i] > 0][:k]
+    return [(int(ids[i]), float(scores[i])) for i in order]
+
+
+class SearchService:
+    def __init__(self, retriever: Retriever, preprocessor: Preprocessor, songs: SongRepository,
+                 snippets: SnippetExtractor, model_name: str):
+        self.retriever = retriever
+        self.preprocessor = preprocessor
+        self.songs = songs
+        self.snippets = snippets
+        self.model_name = model_name
+
+    def build_query(self, text: str) -> Query:
+        return Query(text=text, terms=self.preprocessor.query(text), full_terms=self.preprocessor.query_all(text))
+
+    def search(self, query: str, k: int = 10) -> SearchResult:
+        start = time.perf_counter()
+        q = self.build_query(query)
+        terms = q.terms
+        scores = np.clip(np.asarray(self.retriever.scores(q), dtype=float), 0.0, 1.0)
+        ranked = top_k(self.retriever.song_ids, scores, k)
+        if not ranked:
+            return SearchResult(query=query, terms=terms, results=[], model=self.model_name,
+                                took_ms=(time.perf_counter() - start) * 1000,
+                                candidates=len(self.retriever.song_ids), no_match=True)
+        songs = self.songs.get_many([song_id for song_id, _ in ranked])
+        results = [
+            RankedSong(song=songs[song_id], score=score,
+                       snippet=self.snippets.extract(songs[song_id].lyrics, songs[song_id].language, terms))
+            for song_id, score in ranked
+        ]
+        return SearchResult(query=query, terms=terms, results=results, model=self.model_name,
+                            took_ms=(time.perf_counter() - start) * 1000, candidates=len(self.retriever.song_ids))

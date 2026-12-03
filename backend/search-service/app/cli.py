@@ -208,6 +208,129 @@ def cmd_tfidf_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def make_tfidf_search_service(models_dir: str = MODELS_DIR):
+    """Composición de dependencias de la búsqueda TF-IDF (el único lugar que conoce las clases concretas)."""
+    from app.infra.db import make_engine
+    from app.infra.repositories import PostgresSongRepository
+    from app.nlp.preprocess import TextPreprocessor
+    from app.retrieval.snippet import SnippetExtractor
+    from app.retrieval.tfidf import TfidfIndex
+    from app.retrieval.title_boost import DEFAULT_ALPHA, TitleBoostedRetriever
+    from app.services.search_service import SearchService
+
+    pp = TextPreprocessor()
+    retriever = TitleBoostedRetriever(TfidfIndex.load(Path(models_dir)),
+                                      TfidfIndex.load(Path(models_dir), name="tfidf_title"), alpha=DEFAULT_ALPHA)
+    return SearchService(retriever, pp, PostgresSongRepository(make_engine()), SnippetExtractor(pp),
+                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}")
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    service = make_tfidf_search_service(args.models)
+    result = service.search(args.query, k=args.k)
+    print(f"Consulta: {result.query!r} → términos {result.terms}")
+    print(f"Modelo: {result.model} · {result.candidates} candidatas · {result.took_ms:.1f} ms\n")
+    if result.no_match:
+        from app.domain.models import NO_MATCH_MESSAGE
+
+        print(f"{NO_MATCH_MESSAGE} (ninguna palabra de la consulta aparece en el corpus).")
+        return 0
+    if len(result.results) < args.k:
+        print(f"{len(result.results)} canciones relacionadas (las demás no comparten ninguna palabra con la consulta).\n")
+    for pos, r in enumerate(result.results, 1):
+        print(f"{pos:2d}. [{r.score:.4f}] {r.song.title} — {r.song.artist} ({r.song.genre}, {r.song.language})")
+        for line in r.snippet.split("\n"):
+            print(f"        │ {line}")
+    return 0
+
+
+def _all_songs(service):
+    return list(service.songs.get_many(list(service.retriever.song_ids)).values())
+
+
+def _resolve_song(service, ref: str):
+    """Canción por id o por texto (título/artista, sin importar mayúsculas)."""
+    songs = _all_songs(service)
+    if ref.isdigit():
+        return [s for s in songs if s.id == int(ref)]
+    needle = ref.casefold()
+    exact = [s for s in songs if s.title.casefold() == needle]
+    return exact or [s for s in songs if needle in s.title.casefold() or needle in s.artist.casefold()]
+
+
+def cmd_songs(args: argparse.Namespace) -> int:
+    from sqlalchemy import or_, select
+    from sqlalchemy.orm import Session
+
+    from app.infra.db import make_engine
+    from app.infra.orm import Song
+
+    pattern = f"%{args.text}%"
+    with Session(make_engine()) as s:
+        rows = s.execute(select(Song.id, Song.title, Song.artist, Song.genre, Song.language)
+                         .where(or_(Song.title.ilike(pattern), Song.artist.ilike(pattern)))
+                         .order_by(Song.artist, Song.title).limit(args.limit)).all()
+    for r in rows:
+        print(f"{r.id:5d}  {r.title} — {r.artist}  ({r.genre}, {r.language})")
+    print(f"\n{len(rows)} canciones" + (" (límite alcanzado: usa --limit)" if len(rows) == args.limit else ""))
+    return 0
+
+
+def cmd_check_song(args: argparse.Namespace) -> int:
+    from app.services.evaluation import KINDS, query_for, song_rank
+
+    service = make_tfidf_search_service(args.models)
+    matches = _resolve_song(service, args.song)
+    if len(matches) != 1:
+        print(f"{len(matches)} canciones coinciden con {args.song!r}; usa el id (python -m app.cli songs \"{args.song}\"):")
+        for s in matches[:15]:
+            print(f"  {s.id:5d}  {s.title} — {s.artist}")
+        return 1
+    song = matches[0]
+    print(f"Canción: [{song.id}] {song.title} — {song.artist} ({song.genre}, {song.language})\n")
+    for kind in KINDS:
+        text = query_for(song, kind, args.seed)
+        if text is None:
+            print(f"  {kind:17s} (la letra no tiene una línea de ≥ 6 palabras)")
+            continue
+        rank = song_rank(service, text, song.id)
+        mark = "✅ top 1" if rank == 1 else ("✅ top 10" if rank <= 10 else "❌ fuera del top 10")
+        print(f"  {kind:17s} puesto {rank:4d}  {mark:20s} consulta: {text!r}")
+    if args.show:
+        print()
+        for pos, r in enumerate(service.search(song.title).results, 1):
+            print(f"  {pos:2d}. [{r.score:.4f}] {r.song.title} — {r.song.artist}{'   ← esta' if r.song.id == song.id else ''}")
+    return 0
+
+
+def cmd_corpus_eval(args: argparse.Namespace) -> int:
+    import json
+    import random
+    import time
+
+    from app.services.evaluation import evaluate_songs
+
+    service = make_tfidf_search_service(args.models)
+    songs = sorted(_all_songs(service), key=lambda s: s.id)
+    if args.sample:
+        songs = random.Random(args.seed).sample(songs, args.sample)
+    t0 = time.perf_counter()
+    report = evaluate_songs(service, songs, seed=args.seed)
+    print(f"Evaluación sobre {len(songs)} canciones de tu corpus (seed {args.seed}, {service.model_name}) · "
+          f"{time.perf_counter() - t0:.1f} s\n")
+    print(f"  {'consulta':17s} {'n':>5s} {'top 1':>7s} {'top 10':>7s} {'MRR':>6s}  fuera del top 10")
+    for kind, st in report.items():
+        print(f"  {kind:17s} {st['n']:5d} {st['top1']:7.1%} {st['top10']:7.1%} {st['mrr']:6.3f}  {len(st['misses'])}")
+    for kind, st in report.items():
+        if st["misses"]:
+            print(f"\n  Peores por {kind} (puesto · canción · consulta):")
+            for m in st["misses"][: args.show]:
+                print(f"    {m['rank']:5d} · {m['title']} — {m['artist']} · {m['query'][:60]!r}")
+    if args.out:
+        Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli", description="UPSpotify search-service")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -274,6 +397,32 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--models", default=MODELS_DIR)
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_tfidf_report)
+
+    p = sub.add_parser("search", help="F4: top k canciones por coseno TF-IDF con fragmento de letra")
+    p.add_argument("query")
+    p.add_argument("--k", type=int, default=10)
+    p.add_argument("--models", default=MODELS_DIR)
+    p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("songs", help="lista canciones del corpus por título o artista")
+    p.add_argument("text")
+    p.add_argument("--limit", type=int, default=50)
+    p.set_defaults(func=cmd_songs)
+
+    p = sub.add_parser("check-song", help="¿en qué puesto queda una canción buscada por título, título+artista y verso?")
+    p.add_argument("song", help="id o título/artista")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--show", action="store_true", help="muestra también el top 10 buscando su título")
+    p.add_argument("--models", default=MODELS_DIR)
+    p.set_defaults(func=cmd_check_song)
+
+    p = sub.add_parser("corpus-eval", help="evalúa la búsqueda sobre las canciones del corpus")
+    p.add_argument("--sample", type=int, default=0, help="0 = todas")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--show", type=int, default=10, help="cuántas canciones fuera del top 10 listar por tipo")
+    p.add_argument("--out", help="guardar el informe completo en JSON")
+    p.add_argument("--models", default=MODELS_DIR)
+    p.set_defaults(func=cmd_corpus_eval)
 
     args = parser.parse_args(argv)
     return args.func(args)

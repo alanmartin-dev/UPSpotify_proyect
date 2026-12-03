@@ -76,20 +76,20 @@ class TfidfIndex:
         """Coseno de la consulta contra cada canción (mismo orden que song_ids)."""
         return np.clip((self.matrix @ self.query_vector(terms).T).toarray().ravel(), 0.0, 1.0)
 
-    def save(self, directory: Path, corpus_sha256: str) -> None:
+    def save(self, directory: Path, corpus_sha256: str, name: str = "tfidf") -> None:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
-        sparse.save_npz(directory / "tfidf.npz", self.matrix, compressed=True)
+        sparse.save_npz(directory / f"{name}.npz", self.matrix, compressed=True)
         meta = {**self.meta, "corpus_sha256": corpus_sha256,
                 "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         payload = {"meta": meta, "terms": self.terms, "idf": self.idf.tolist(), "df": self.df.tolist(),
                    "song_ids": self.song_ids}
-        (directory / "tfidf.json").write_text(json.dumps(payload, ensure_ascii=False))
+        (directory / f"{name}.json").write_text(json.dumps(payload, ensure_ascii=False))
 
     @classmethod
-    def load(cls, directory: Path) -> "TfidfIndex":
+    def load(cls, directory: Path, name: str = "tfidf") -> "TfidfIndex":
         directory = Path(directory)
-        payload = json.loads((directory / "tfidf.json").read_text())
-        matrix = sparse.load_npz(directory / "tfidf.npz").tocsr()
+        payload = json.loads((directory / f"{name}.json").read_text())
+        matrix = sparse.load_npz(directory / f"{name}.npz").tocsr()
         return cls(matrix, payload["terms"], np.array(payload["idf"]), np.array(payload["df"]),
                    payload["song_ids"], payload["meta"])
