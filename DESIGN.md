@@ -117,14 +117,20 @@ Tokens definidos en `src/index.css` (`@theme`):
 | Duración | Uso |
 |---|---|
 | `150ms` | Hover de color, foco, cambios de icono |
-| `200ms` | Aparición de play, transición de borde/fondo |
-| `300ms` | Expansión de similares, entrada de paneles |
+| `200ms` | Aparición de play, transición de borde/fondo, cambio de ruta |
+| `300ms` | Zoom de portada, expansión de similares |
+| `420–520ms` | Entradas (hero, cascada de resultados, barra de similitud) |
+
+Keyframes en `src/index.css`: `hero-in`, `reveal-up`, `route-in`, `meter-in`,
+`splash-glow`. El splash usa una línea de tiempo propia en JS (ver §6.1).
 
 **Reglas**
 - Entradas usan `ease-out`; salidas, `ease-in` (más cortas).
 - Animar `transform` y `opacity`; evitar `height` cuando sea posible (usar
   `grid-template-rows` o `clip-path`).
 - Nada de `scale(0)`; partir de `scale(0.96)` como mínimo.
+- Nada de bucles decorativos nuevos: la aurora del shell es la única animación
+  ambiental permanente. Todo lo demás ocurre una vez o responde a una acción.
 - `prefers-reduced-motion` ya está cubierto globalmente en `index.css`; toda
   animación nueva debe respetarlo.
 - La fase 3 (`emil-design-eng` / `animate`) es la única que puede añadir
@@ -136,6 +142,36 @@ Tokens definidos en `src/index.css` (`@theme`):
 
 Primitivos en `src/components/ui/`. Ningún componente de feature repite clases
 de botón, chip o tooltip.
+
+### Splash «UPSmoke» (`onboarding/SplashScreen.tsx`)
+
+Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app:
+`AppRouter` ya está montado debajo desde el primer frame.
+
+- Wordmark apilado: `UP` grande con gradiente cian→índigo y `Spotify` debajo en
+  blanco. Se dibuja en un canvas offscreen, se muestrean sus píxeles y cada
+  muestra es una partícula con sprite radial cacheado (`lib/smokeSplash.ts`).
+- Línea de tiempo: convergencia (760ms) → asentamiento (1180ms) → disolución
+  (1780ms) → fin a 1990ms. El overlay empieza a desvanecerse a 1560ms.
+- Presupuesto: ~4600 partículas en desktop, ~2400 en móvil, DPR máximo 2,
+  sprites con `drawImage` (nunca `shadowBlur` por partícula).
+- Se omite con `prefers-reduced-motion`, `?nosplash=1`, `?splash=always` fuerza
+  la reproducción (debug) y `sessionStorage` evita repetirlo.
+- Fallback: si no hay canvas o falla el muestreo, el overlay se cierra solo;
+  un temporizador de 2.6s garantiza que nunca tape la app.
+- `role="status"` con texto para lectores de pantalla; el canvas es decorativo.
+
+### HomeHero (`home/HomeHero.tsx` + `home/HeroDeck.tsx`)
+
+- Escena con gradientes radiales, rejilla enmascarada y hairline superior; la
+  atmósfera es estática (sin bucles).
+- Dos columnas solo a partir de `1440px`; por debajo, una columna sin deck.
+- El titular usa `clamp(2.05rem, 10.5cqw, 2.95rem)` dentro de un `@container`:
+  se adapta al ancho real de la columna, no al viewport.
+- `HeroDeck` abanica tres portadas reales del catálogo; se separan 6px en hover.
+  Es decorativo (`aria-hidden`), nunca un control duplicado.
+- Entrada escalonada de 70ms entre kicker, titular, párrafo, buscador, chips y
+  métricas; una sola vez al montar.
 
 ### Button (`ui/Button.tsx`)
 
@@ -210,6 +246,7 @@ El vacío del buscador («¿Qué quieres escuchar?») es el ejemplo canónico.
 | `sm` | 640px | Aparecen barras de similitud y volumen |
 | `lg` | 1024px | Sidebar fija; desaparece el header móvil |
 | `xl` | 1280px | Panel derecho «Sonando ahora» + cola |
+| `min-[1440px]` | 1440px | El hero de Home pasa a dos columnas con `HeroDeck` |
 
 Sin scroll horizontal en ningún tamaño. El player nunca tapa contenido: `main`
 tiene su propio scroll y `pb-12`.
@@ -239,6 +276,7 @@ siguiente, con motivo:
 | Tipografía Righteous + Poppins | ❌ Descartada | Sora + Inter ya implementadas y aprobadas; Righteous resta legibilidad en listas |
 | Estructura de landing (hero con mockup, carrusel, reviews) | ❌ Descartada | Es una app *Operate*, no una landing; ver `AGENTS.md` |
 | «One section per screen» | ❌ Descartada | Rompería el shell con sidebar + player persistente |
+| React Bits Pro (`smoke-type`, `hero-50`) | ❌ No se copia | Es de pago y © reservado; se construyeron equivalentes originales (splash en canvas y hero propio) |
 
 Se conserva del MASTER: la escala de espaciado de 4px, la profundidad de sombras
 (en versión azulada) y el checklist de entrega (iconos SVG, cursor, foco,

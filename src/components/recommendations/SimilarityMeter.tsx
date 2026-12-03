@@ -15,7 +15,7 @@ export function SimilarityMeter({ value, className }: SimilarityMeterProps) {
       aria-label={`Similitud ${Math.round(value * 100)}%`}
     >
       <div
-        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-soft"
+        className="similarity-fill h-full rounded-full bg-gradient-to-r from-accent to-accent-soft"
         style={{ width: `${percent}%` }}
       />
     </div>

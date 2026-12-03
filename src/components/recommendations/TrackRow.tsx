@@ -30,8 +30,9 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
 
   return (
     <li
+      style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
       className={cn(
-        "group overflow-hidden rounded-xl border transition-colors",
+        "reveal-up group overflow-hidden rounded-xl border transition-colors",
         isCurrent
           ? "border-accent/40 bg-accent/[0.06]"
           : "border-transparent hover:bg-surface/60",
