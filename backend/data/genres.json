@@ -1,0 +1,14 @@
+{
+  "rock": {"moods": ["energetico", "rebelde"], "description": "rock, guitarra electrica, banda, rock and roll"},
+  "pop": {"moods": ["alegre", "romantico", "ligero"], "description": "pop, pop romantico, musica ligera, exito"},
+  "hiphop": {"moods": ["urbano", "energetico"], "description": "hip hop, rap, trap, urbano"},
+  "electronic": {"moods": ["fiesta", "energetico"], "description": "electronica, edm, techno, club"},
+  "balada": {"moods": ["romantico", "triste", "suave"], "description": "balada, romantico, suave, desamor"},
+  "reggaeton": {"moods": ["fiesta", "baile", "urbano"], "description": "reggaeton, perreo, urbano, fiesta"},
+  "indie": {"moods": ["melancolico", "relajado"], "description": "indie, alternativo, melancolico"},
+  "latin": {"moods": ["fiesta", "baile", "romantico"], "description": "latino, salsa, cumbia, baile"},
+  "acoustic": {"moods": ["relajado", "suave", "acustico"], "description": "acustico, guitarra, suave, relajante"},
+  "salsa": {"moods": ["fiesta", "baile"], "description": "salsa, latina, baile, fiesta"},
+  "cumbia": {"moods": ["fiesta", "baile"], "description": "cumbia, latina, baile, fiesta"},
+  "jazz": {"moods": ["relajado", "elegante"], "description": "jazz, blues, swing, elegante"}
+}

@@ -1,0 +1,21 @@
+fastapi
+uvicorn[standard]
+python-multipart
+scikit-learn
+numpy
+scipy
+joblib
+nltk
+langdetect
+requests
+pydantic
+
+# Opcional (embeddings reales, recomendado para el híbrido):
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+# pip install sentence-transformers
+
+# Opcional (bonus de búsqueda por audio):
+# pip install faster-whisper
+
+# Opcional (embeddings por API compatible con OpenAI / Ollama):
+# ver UPS_EMBEDDER en README

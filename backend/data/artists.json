@@ -1,0 +1,14 @@
+{
+  "rock": ["Soda Stereo", "Los Prisioneros", "Maná", "Queen", "AC/DC"],
+  "pop": ["Shakira", "Juanes", "Dua Lipa", "Coldplay", "Rosalía"],
+  "hiphop": ["Residente", "Canserbero", "Eminem", "Kendrick Lamar", "JAY-Z"],
+  "electronic": ["Daft Punk", "The Chemical Brothers", "Calvin Harris", "Alan Walker", "Bomba Estéreo"],
+  "balada": ["Luis Miguel", "Alejandro Sanz", "Camilo", "Sebastián Yatra", "Mon Laferte"],
+  "reggaeton": ["Bad Bunny", "Karol G", "Daddy Yankee", "Ozuna", "J Balvin"],
+  "indie": ["Zoé", "Vetusta Morla", "Arctic Monkeys", "Tame Impala", "The xx"],
+  "latin": ["Marc Anthony", "Celia Cruz", "Romeo Santos", "Carlos Vives", "Gloria Estefan"],
+  "acoustic": ["Ed Sheeran", "Passenger", "José González", "Damien Rice", "Jack Johnson"],
+  "salsa": ["Héctor Lavoe", "Willie Colón", "Rubén Blades", "Fania All-Stars", "La Sonora Ponceña"],
+  "cumbia": ["Los Ángeles Azules", "Selena", "La Sonora Dinamita", "Los Mirlos", "Chico Che"],
+  "jazz": ["Frank Sinatra", "Norah Jones", "Michael Bublé", "Ella Fitzgerald", "Louis Armstrong"]
+}

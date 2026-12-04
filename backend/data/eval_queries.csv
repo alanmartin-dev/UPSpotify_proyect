@@ -1,0 +1,17 @@
+query,genres
+musica ligera,pop|balada|acoustic|indie
+rock,rock
+pop romantico,pop|balada
+musica triste,balada|indie|pop
+para bailar,reggaeton|latin|pop|electronic
+reggaeton,reggaeton|latin
+musica relajante,acoustic|balada|indie|pop
+guitarra electrica,rock
+rap,hiphop
+electronica,electronic
+musica para estudiar,acoustic|indie|electronic
+amor,pop|balada
+fiesta,reggaeton|latin|pop|electronic
+salsa,salsa|latin
+cumbia,cumbia|latin
+indie,indie

@@ -1,0 +1,8 @@
+.venv
+__pycache__
+*.pyc
+data/cache
+data/*.joblib
+data/sample/*.joblib
+.git
+.env
