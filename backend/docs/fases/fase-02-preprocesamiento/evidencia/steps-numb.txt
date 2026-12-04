@@ -1,0 +1,7 @@
+$ python -m app.cli nlp-steps [Chorus] I'm tired of being what you want me to be Feeling so faithless, lost under the surface --lang en
+original       [Chorus] I'm tired of being what you want me to be Feeling so faithless, lost under the surface
+normalizado    i m tired of being what you want me to be feeling so faithless lost under the surface
+tokens         ['i', 'm', 'tired', 'of', 'being', 'what', 'you', 'want', 'me', 'to', 'be', 'feeling', 'so', 'faithless', 'lost', 'under', 'the', 'surface']
+sin_stopwords  ['tired', 'want', 'feeling', 'faithless', 'lost', 'surface']
+stemming       ['tire', 'want', 'feel', 'faithless', 'lost', 'surfac']
+consulta       ['tir', 'tire', 'want', 'feeling', 'feel', 'faithless', 'lost', 'surfac']   (stems es ∪ en, como se procesa una búsqueda)

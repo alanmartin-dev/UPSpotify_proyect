@@ -1,0 +1,5 @@
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_api.py ______________________
+ImportError while importing test module '/workspace/search-service/tests/test_api.py'.
+E   ModuleNotFoundError: No module named 'app.api'
+ERROR tests/test_api.py

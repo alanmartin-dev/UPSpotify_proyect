@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+[31m[1m__________________ ERROR collecting tests/test_preprocess.py ___________________[0m
+[31mImportError while importing test module '/workspace/search-service/tests/test_preprocess.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_preprocess.py:3: in <module>
+    from app.nlp.preprocess import TextPreprocessor, document_text, normalize
+E   ModuleNotFoundError: No module named 'app.nlp.preprocess'[0m
+[31m[1m_______________ ERROR collecting tests/test_preprocess_songs.py ________________[0m
+[31mImportError while importing test module '/workspace/search-service/tests/test_preprocess_songs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_preprocess_songs.py:12: in <module>
+    from app.nlp.preprocess import TextPreprocessor
+E   ModuleNotFoundError: No module named 'app.nlp.preprocess'[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mERROR[0m tests/test_preprocess.py
+[31mERROR[0m tests/test_preprocess_songs.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+[31m[31m[1m2 errors[0m[31m in 0.41s[0m[0m

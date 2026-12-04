@@ -1,0 +1,4 @@
+$ python -m app.cli preprocess --all   # recalcula todo (título completo)
+Preprocesamiento → songs.clean_text: processed=2100  pending_before=0
+$ python -m app.cli preprocess   # 2.ª vez: nada pendiente
+Preprocesamiento → songs.clean_text: processed=0  pending_before=0

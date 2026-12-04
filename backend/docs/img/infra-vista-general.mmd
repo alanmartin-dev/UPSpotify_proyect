@@ -1,0 +1,17 @@
+flowchart LR
+    user([Usuario]) --> front["frontend (dueño del repo)<br/>Vite :5173"]
+    front -->|"GET/POST /api/search<br/>POST /api/search/audio"| search
+
+    subgraph docker["docker compose (local)"]
+        search["search-service<br/>FastAPI :8000<br/>NLP · TF-IDF · coseno · Qwen3 · Whisper"]
+        pg[("postgres 16 + pgvector<br/>songs · song_embeddings<br/>search_log · experiment_runs")]
+        indexer["indexer (job CLI)<br/>CSV → DB → TF-IDF → embeddings"]
+        models[["volumen models/<br/>tfidf.joblib"]]
+    end
+
+    apis["iTunes Search API<br/>LRCLIB"] -. "build-dataset (F1)" .-> csv[["data/canciones.csv"]]
+    csv --> indexer
+    indexer --> pg
+    indexer --> models
+    models --> search
+    search --> pg

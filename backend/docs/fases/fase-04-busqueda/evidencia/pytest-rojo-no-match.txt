@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+[31m[1m________________ ERROR collecting tests/test_search_service.py _________________[0m
+[31mImportError while importing test module '/workspace/search-service/tests/test_search_service.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_search_service.py:3: in <module>
+    from app.domain.models import NO_MATCH_MESSAGE, SongRecord
+E   ImportError: cannot import name 'NO_MATCH_MESSAGE' from 'app.domain.models' (/workspace/search-service/app/domain/models.py)[0m
+[36m[1m=========================== short test summary info ============================[0m
+[31mERROR[0m tests/test_search_service.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[31m[31m[1m1 error[0m[31m in 0.23s[0m[0m

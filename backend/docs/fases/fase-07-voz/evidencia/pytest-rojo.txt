@@ -1,0 +1,44 @@
+ Container backend-postgres-1 Running 
+ Container backend-postgres-1 Waiting 
+ Container backend-postgres-1 Healthy 
+ Container backend-search-service-run-4c5722d7f256 Creating 
+ Container backend-search-service-run-4c5722d7f256 Created 
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_api_audio.py ___________________
+ImportError while importing test module '/workspace/search-service/tests/test_api_audio.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_api_audio.py:9: in <module>
+    from app.api.main import MAX_AUDIO_BYTES, create_app
+E   ImportError: cannot import name 'MAX_AUDIO_BYTES' from 'app.api.main' (/workspace/search-service/app/api/main.py)
+____________________ ERROR collecting tests/test_speech.py _____________________
+ImportError while importing test module '/workspace/search-service/tests/test_speech.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_speech.py:9: in <module>
+    from app.speech.whisper import WhisperTranscriber, pick_language
+E   ModuleNotFoundError: No module named 'app.speech'
+__________________ ERROR collecting tests/test_voice_eval.py ___________________
+ImportError while importing test module '/workspace/search-service/tests/test_voice_eval.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_voice_eval.py:4: in <module>
+    from app.benchmarks.voice import evaluate_clips, sample_by_genre, summarize_voice
+E   ModuleNotFoundError: No module named 'app.benchmarks.voice'
+=========================== short test summary info ============================
+ERROR tests/test_api_audio.py
+ERROR tests/test_speech.py
+ERROR tests/test_voice_eval.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 1.84s
+

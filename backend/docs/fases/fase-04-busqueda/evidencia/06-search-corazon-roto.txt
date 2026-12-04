@@ -1,0 +1,44 @@
+$ python -m app.cli search corazón roto
+Consulta: 'corazón roto' → términos ['corazon', 'rot', 'roto']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 38.9 ms
+
+ 1. [0.1793] Labios Rotos — Zoé (rock, es)
+        │ Regálame tu corazón
+        │ Déjame entrar a ese lugar
+        │ Donde nacen las flores
+ 2. [0.0888] Eres Mi Religión — Maná (rock, es)
+        │ Con las alas rotas
+        │ Ay, amor, apareciste en mi vida y me curaste las heridas
+        │ Ay, amor, eres mi luna, eres mi sol, eres mi pan de cada día
+ 3. [0.0816] Cómo Te Extraño Corazón — Maná (rock, es)
+        │ Y repleto el corazón de amor
+        │ Fuiste mi profunda vida
+        │ Fuiste mi profunda herida
+ 4. [0.0812] Aviéntame — Caifanes (rock, es)
+        │ El silicón le ha roto el corazón
+        │ Y ahora llora como Ernesto
+        │ Que se ha castrado por falta de amor
+ 5. [0.0768] Corazones Rojos — Los Prisioneros (rock, es)
+        │ Corazones rojos
+        │ Corazones fuertes
+        │ Espaldas débiles de mujer
+ 6. [0.0761] Interlude: I'm Not Angry Anymore — Paramore (rock, en)
+        │ I'll rot your teeth down to their core
+        │ If I'm really happy
+        │ It depends on the day
+ 7. [0.0715] Corazón Delator — Soda Stereo (rock, es)
+        │ Oh, mi corazón se vuelve delator traicionándome
+        │ Por descuido, fui víctima de todo alguna vez
+        │ Ella lo puede percibir, ya nada puede impedir
+ 8. [0.0652] En Brazos de la Fiebre — Héroes del Silencio (rock, es)
+        │ Mis alas volvieron rotas
+        │ Y entre otras cosas, ya no escriben con tinta de luz
+        │ El paraíso deviene en infierno
+ 9. [0.0621] Tomb of the Boom (feat. Konkrete, Big Gipp & Ludacris) — Outkast (hiphop, en)
+        │ Roto Rooter, addicted to follies
+        │ Like brown collies, stay soft fro
+        │ Swimming in the fallopian of an Ethiopian
+10. [0.0606] Geek Stink Breath — Green Day (rock, en)
+        │ And it's rotting out my teeth
+        │ I'm on a roll, no self-control
+        │ I'm blowin' off steam with methamphetamine

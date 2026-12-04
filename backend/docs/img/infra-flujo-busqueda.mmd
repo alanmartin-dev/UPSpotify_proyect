@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant F as frontend
+    participant S as search-service
+    participant P as postgres+pgvector
+
+    F->>S: GET /api/search?q=...&topK=10&relatedK=3[&model=tfidf|embed]
+    S->>S: preprocess(q) (misma función que el corpus)
+    alt model=tfidf
+        S->>S: vector TF-IDF de q · coseno contra matriz en memoria
+    else model=embed
+        S->>S: Qwen3 encode(q, prompt de consulta)
+        S->>P: ORDER BY embedding <=> $q LIMIT 10 (exacto)
+    end
+    S->>S: top 10 + snippet de letra
+    S->>S: 3 recomendaciones por canción (fuera del top 10, sin repetir)
+    S->>P: INSERT search_log
+    S-->>F: SearchResponse (contrato del front)

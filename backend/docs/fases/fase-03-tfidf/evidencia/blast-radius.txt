@@ -1,0 +1,7 @@
+Blast radius F3 (2100 canciones; tras corregir los duplicados entre artistas semilla de la F1)
+
+1) Cada canción buscada con su propio clean_text:
+   única con coseno 1.0: 2100/2100 · empates en 1.0: 0 [] · no queda primera: 0
+2) Cada título como consulta puntúa > 0 en SU canción: 2100/2100
+3) Título + artista como consulta → posición de la canción correcta: top 1 74.9% · top 10 96.0% · mediana 1 · peor 63
+4) idf de interjecciones vs. contenido: yeah=0.49 · oh=0.51 · love=0.51 · amor=1.21 · corazon=1.29 · numb=2.09

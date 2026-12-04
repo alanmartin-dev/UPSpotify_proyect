@@ -1,0 +1,23 @@
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart LR
+    subgraph J["JamendoLyrics"]
+        J1["metadata.jsonl<br/>20 es + 20 en<br/>letra por líneas"]
+    end
+    subgraph M["Million Song Dataset"]
+        M1["musiXmatch<br/>bolsa de palabras"]
+        M2["mxm matches<br/>título, artista"]
+        M3["Last.fm<br/>similares"]
+    end
+    U[("canciones.csv<br/>2100 distractoras")]
+    J1 --> L["datasets.py<br/>SongRecord"]
+    M1 --> L
+    M2 --> L
+    U --> L
+    L --> Q["queries.py<br/>título · artista<br/>verso · verso corto<br/>palabras"]
+    L --> P["pipeline.py<br/>F2 a F5 sin cambios<br/>TF-IDF + título α 0,9<br/>TfidfRecommender"]
+    Q --> P
+    P --> R1["búsqueda<br/>puesto de la<br/>canción correcta<br/>R@1 · R@10 · MRR"]
+    P --> R2["recomendación<br/>3 por canción<br/>vs Last.fm<br/>vs azar"]
+    M3 --> R2
+    R1 --> O[["experiments/results<br/>metrics.json<br/>timings.csv<br/>fallos.csv · log.txt<br/>experiment_runs"]]
+    R2 --> O

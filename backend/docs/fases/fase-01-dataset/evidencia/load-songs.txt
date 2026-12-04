@@ -1,0 +1,6 @@
+$ python -m app.cli load-songs   # 1.ª vez
+Corpus → tabla songs (/workspace/data/canciones.csv): inserted=2100  updated=0  unchanged=0  deleted=0
+
+$ python -m app.cli load-songs   # 2.ª vez (idempotente)
+Corpus → tabla songs (/workspace/data/canciones.csv): inserted=0  updated=0  unchanged=2100  deleted=0
+sha256 CSV antes=c72a5c8d0f3611be después=c72a5c8d0f3611be

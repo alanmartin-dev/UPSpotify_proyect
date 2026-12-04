@@ -1,0 +1,15 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
+flowchart TD
+    F["front · micrófono (MediaRecorder)<br/>POST /api/search/audio<br/>multipart: file + topK, relatedK, genre"] --> V["FastAPI · app/api/main.py<br/>vacío → 400 · #gt; 10 MB → 413<br/>género desconocido → 422<br/>sin Whisper cargado → 503"]
+    V --> W["WhisperTranscriber · app/speech/whisper.py<br/>decodifica en memoria (PyAV, 16 kHz)<br/>idioma: el más probable entre es / en<br/>faster-whisper CPU int8 · beam 5"]
+    W -->|"audio ilegible → 422"| V
+    W --> T["Transcription<br/>text · language · duration_s"]
+    T --> S["SearchService.search(text, …)<br/>la misma búsqueda de la F6"]
+    S --> C["contract.py → SearchResponse<br/>+ transcription<br/>+ meta.language, transcribeMs, audioSeconds"]
+    S --> L[("Postgres · search_log<br/>origin=voice + transcription")]
+    C --> J[["200 OK · si no entendió nada:<br/>transcription vacía + noMatch"]]
+    J --> F

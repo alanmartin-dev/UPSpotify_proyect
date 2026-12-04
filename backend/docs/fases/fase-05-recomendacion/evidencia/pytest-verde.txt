@@ -1,0 +1,179 @@
+$ pytest -v --color=yes -p no:cacheprovider
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/search-service
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+[1mcollecting ... [0mcollected 174 items / 6 deselected / 168 selected
+
+tests/test_audit.py::test_audit_passes_a_clean_dataset [32mPASSED[0m[32m            [  0%][0m
+tests/test_audit.py::test_audit_allows_missing_year_but_not_missing_duration [32mPASSED[0m[32m [  1%][0m
+tests/test_audit.py::test_audit_flags_each_problem_found_in_the_real_dataset [32mPASSED[0m[32m [  1%][0m
+tests/test_build_dataset.py::test_build_dataset_writes_clean_balanced_csv_with_contract_columns [32mPASSED[0m[32m [  2%][0m
+tests/test_build_dataset.py::test_build_dataset_is_reproducible [32mPASSED[0m[32m   [  2%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[Steam machine\nSteam machine\nSteam machine\nSteam machine-en] [32mPASSED[0m[32m [  3%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[Set me free\nSet me free\nSet me free\nSet me free\nSet me free-en] [32mPASSED[0m[32m [  4%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[Love, Love, Make Love\nLove, Love, Make Love\nLove, Love, Make Love-en] [32mPASSED[0m[32m [  4%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[You can feel\nYou can feel\nOh, oh, oh\nYou can feel\nYou can feel-en] [32mPASSED[0m[32m [  5%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[Cae el sol, y en la ciudad se apagan las luces de la noche que me lleva-es] [32mPASSED[0m[32m [  5%][0m
+tests/test_build_dataset.py::test_detect_language_chooses_between_spanish_and_english[I'm tired of being what you want me to be, feeling so faithless-en] [32mPASSED[0m[32m [  6%][0m
+tests/test_build_dataset.py::test_detect_language_never_returns_other_languages [32mPASSED[0m[32m [  7%][0m
+tests/test_build_dataset.py::test_the_same_song_reached_from_two_seed_artists_is_kept_once [32mPASSED[0m[32m [  7%][0m
+tests/test_build_index.py::test_build_index_uses_preprocessed_songs_and_saves_a_loadable_artifact [32mPASSED[0m[32m [  8%][0m
+tests/test_build_index.py::test_build_index_also_saves_an_aligned_title_index [32mPASSED[0m[32m [  8%][0m
+tests/test_build_index.py::test_build_index_is_deterministic [32mPASSED[0m[32m      [  9%][0m
+tests/test_capture.py::test_render_png_writes_an_image_with_the_console_text [32mPASSED[0m[32m [ 10%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Rock-rock] [32mPASSED[0m[32m [ 10%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Hard Rock-rock] [32mPASSED[0m[32m [ 11%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Alternative-rock] [32mPASSED[0m[32m [ 11%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Metal-rock] [32mPASSED[0m[32m [ 12%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Rock y Alternativo-rock] [32mPASSED[0m[32m [ 13%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Electronic-electronic] [32mPASSED[0m[32m [ 13%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Dance-electronic] [32mPASSED[0m[32m [ 14%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[House-electronic] [32mPASSED[0m[32m [ 14%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Techno-electronic] [32mPASSED[0m[32m [ 15%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Hip-Hop/Rap-hiphop] [32mPASSED[0m[32m [ 16%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Rap-hiphop] [32mPASSED[0m[32m [ 16%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Hip-Hop-hiphop] [32mPASSED[0m[32m [ 17%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Urbano latino-hiphop] [32mPASSED[0m[32m [ 17%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Soundtrack-None] [32mPASSED[0m[32m [ 18%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[Pop-None] [32mPASSED[0m[32m [ 19%][0m
+tests/test_cleaning.py::test_genre_family_groups_itunes_subgenres[None-None] [32mPASSED[0m[32m [ 19%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[What I've Done (Live)] [32mPASSED[0m[32m [ 20%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Papercut (Live at Milton Keynes)] [32mPASSED[0m[32m [ 20%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Bleed It Out (NerF 2012 Remix)] [32mPASSED[0m[32m [ 21%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Pts.Of.Athrty (The Crystal Method Remix)] [32mPASSED[0m[32m [ 22%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Numb (Acoustic Version)] [32mPASSED[0m[32m [ 22%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[In the End (Demo)] [32mPASSED[0m[32m [ 23%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Faint (Instrumental)] [32mPASSED[0m[32m [ 23%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Crawling - Radio Edit] [32mPASSED[0m[32m [ 24%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Numb (Karaoke)] [32mPASSED[0m[32m [ 25%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Step Up (Live) [Bonus Track]] [32mPASSED[0m[32m [ 25%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Feel So Close (Nero Dub)] [32mPASSED[0m[32m [ 26%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Forever Yours (Tim\u2019s 2016 Ibiza Version)] [32mPASSED[0m[32m [ 26%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Danza Rota (Me Ver\xe1s Volver Gira 2007)] [32mPASSED[0m[32m [ 27%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Levels (VIP)] [32mPASSED[0m[32m [ 27%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Song (Extended)] [32mPASSED[0m[32m [ 28%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Persiana Americana (Unplugged)] [32mPASSED[0m[32m [ 29%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Song (Versi\xf3n Ac\xfastica)] [32mPASSED[0m[32m [ 29%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Who I Am (Acapella)] [32mPASSED[0m[32m [ 30%][0m
+tests/test_cleaning.py::test_is_variant_detects_non_original_versions[Song (A Capella)] [32mPASSED[0m[32m [ 30%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Numb] [32mPASSED[0m[32m     [ 31%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Good Goodbye (feat. Pusha T & Stormzy)] [32mPASSED[0m[32m [ 32%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[My December (Bonus Track)] [32mPASSED[0m[32m [ 32%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Liver] [32mPASSED[0m[32m    [ 33%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Remember the Name] [32mPASSED[0m[32m [ 33%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Numb (Album Version)] [32mPASSED[0m[32m [ 34%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Paint It Black (Remastered 2011)] [32mPASSED[0m[32m [ 35%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Crawling (Single Version)] [32mPASSED[0m[32m [ 35%][0m
+tests/test_cleaning.py::test_is_variant_keeps_originals[Touring Song] [32mPASSED[0m[32m [ 36%][0m
+tests/test_cleaning.py::test_normalize_title_ignores_parentheses_brackets_and_case [32mPASSED[0m[32m [ 36%][0m
+tests/test_cleaning.py::test_matches_artist_rejects_other_artists[LINKIN PARK-True] [32mPASSED[0m[32m [ 37%][0m
+tests/test_cleaning.py::test_matches_artist_rejects_other_artists[JA\u0178-Z & LINKIN PARK-True] [32mPASSED[0m[32m [ 38%][0m
+tests/test_cleaning.py::test_matches_artist_rejects_other_artists[Busta Rhymes-False] [32mPASSED[0m[32m [ 38%][0m
+tests/test_cleaning.py::test_matches_artist_rejects_other_artists[Mistah Nerf-False] [32mPASSED[0m[32m [ 39%][0m
+tests/test_cleaning.py::test_dedupe_keeps_earliest_release_per_artist_and_title [32mPASSED[0m[32m [ 39%][0m
+tests/test_cleaning.py::test_dedupe_ignores_how_itunes_spells_the_collaboration [32mPASSED[0m[32m [ 40%][0m
+tests/test_cleaning.py::test_usable_lyrics_rejects_missing_short_and_instrumental [32mPASSED[0m[32m [ 41%][0m
+tests/test_cleaning.py::test_balanced_sample_is_reproducible_with_seed_and_balanced [32mPASSED[0m[32m [ 41%][0m
+tests/test_dataset_report.py::test_write_report_creates_one_png_per_chart [32mPASSED[0m[32m [ 42%][0m
+tests/test_env_info.py::test_collect_env_reports_machine_specs_and_versions [32mPASSED[0m[32m [ 42%][0m
+tests/test_evaluation.py::test_song_rank_is_the_position_of_the_song_in_the_full_ranking [32mPASSED[0m[32m [ 43%][0m
+tests/test_evaluation.py::test_pick_verse_is_reproducible_and_long_enough [32mPASSED[0m[32m [ 44%][0m
+tests/test_evaluation.py::test_evaluate_songs_reports_hit_rates_and_the_misses [32mPASSED[0m[32m [ 44%][0m
+tests/test_load_songs.py::test_first_load_inserts_every_row_with_typed_columns [32mPASSED[0m[32m [ 45%][0m
+tests/test_load_songs.py::test_second_load_of_the_same_csv_changes_nothing [32mPASSED[0m[32m [ 45%][0m
+tests/test_load_songs.py::test_changed_lyrics_update_the_hash_and_reset_clean_text [32mPASSED[0m[32m [ 46%][0m
+tests/test_load_songs.py::test_rows_removed_from_the_csv_are_deleted_from_the_db [32mPASSED[0m[32m [ 47%][0m
+tests/test_nlp_report.py::test_corpus_stats_counts_tokens_and_vocabulary_at_each_stage [32mPASSED[0m[32m [ 47%][0m
+tests/test_nlp_report.py::test_write_report_saves_json_and_charts [32mPASSED[0m[32m [ 48%][0m
+tests/test_orm.py::test_init_db_creates_the_four_tables_and_pgvector [32mPASSED[0m[32m [ 48%][0m
+tests/test_orm.py::test_init_db_is_idempotent [32mPASSED[0m[32m                     [ 49%][0m
+tests/test_orm.py::test_song_is_unique_per_source_and_external_id [32mPASSED[0m[32m [ 50%][0m
+tests/test_orm.py::test_embeddings_are_searchable_by_cosine_distance [32mPASSED[0m[32m [ 50%][0m
+tests/test_orm.py::test_search_log_and_experiment_run_store_arrays_and_json [32mPASSED[0m[32m [ 51%][0m
+tests/test_preprocess.py::test_normalize_lowercases_and_removes_section_tags_accents_and_punctuation [32mPASSED[0m[32m [ 51%][0m
+tests/test_preprocess.py::test_normalize_keeps_digits [32mPASSED[0m[32m             [ 52%][0m
+tests/test_preprocess.py::test_tokenize_removes_spanish_and_english_stopwords_and_single_letters [32mPASSED[0m[32m [ 52%][0m
+tests/test_preprocess.py::test_stopwords_are_removed_with_or_without_accents [32mPASSED[0m[32m [ 53%][0m
+tests/test_preprocess.py::test_document_is_stemmed_with_the_song_language[canciones de amor-es-expected0] [32mPASSED[0m[32m [ 54%][0m
+tests/test_preprocess.py::test_document_is_stemmed_with_the_song_language[Coraz\xf3n part\xedo-es-expected1] [32mPASSED[0m[32m [ 54%][0m
+tests/test_preprocess.py::test_document_is_stemmed_with_the_song_language[feeling so faithless expecting-en-expected2] [32mPASSED[0m[32m [ 55%][0m
+tests/test_preprocess.py::test_document_is_stemmed_with_the_song_language[99 Problems-en-expected3] [32mPASSED[0m[32m [ 55%][0m
+tests/test_preprocess.py::test_query_without_accents_or_enie_matches_the_document [32mPASSED[0m[32m [ 56%][0m
+tests/test_preprocess.py::test_query_is_stemmed_with_both_languages [32mPASSED[0m[32m [ 57%][0m
+tests/test_preprocess.py::test_every_document_term_is_reachable_from_a_query_with_the_same_words[I'm tired of being what you want me to be, feeling so faithless-en] [32mPASSED[0m[32m [ 57%][0m
+tests/test_preprocess.py::test_every_document_term_is_reachable_from_a_query_with_the_same_words[Vivo por amarte y no me canso de so\xf1ar contigo cada noche-es] [32mPASSED[0m[32m [ 58%][0m
+tests/test_preprocess.py::test_query_keeps_repeated_terms_for_term_frequency [32mPASSED[0m[32m [ 58%][0m
+tests/test_preprocess.py::test_lyrics_made_only_of_stopwords_give_no_terms [32mPASSED[0m[32m [ 59%][0m
+tests/test_preprocess.py::test_document_text_joins_title_artist_and_lyrics [32mPASSED[0m[32m [ 60%][0m
+tests/test_preprocess.py::test_steps_show_every_stage_of_the_pipeline [32mPASSED[0m[32m [ 60%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[Only You-Yazoo-en] [32mPASSED[0m[32m [ 61%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[I'll Be There-Mariah Carey-en] [32mPASSED[0m[32m [ 61%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[T\xfa-Man\xe1-es] [32mPASSED[0m[32m [ 62%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[Sintiendo-Canserbero-es] [32mPASSED[0m[32m [ 63%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[Nada-Zo\xe9-es] [32mPASSED[0m[32m [ 63%][0m
+tests/test_preprocess.py::test_titles_made_only_of_stopwords_are_still_findable_by_title[7-Akapellah-es] [32mPASSED[0m[32m [ 64%][0m
+tests/test_preprocess.py::test_song_document_keeps_every_title_word_but_filters_lyrics [32mPASSED[0m[32m [ 64%][0m
+tests/test_preprocess.py::test_query_falls_back_to_unfiltered_words_only_when_everything_is_a_stopword [32mPASSED[0m[32m [ 65%][0m
+tests/test_preprocess_songs.py::test_fills_clean_text_with_title_artist_and_lyrics_in_the_song_language [32mPASSED[0m[32m [ 66%][0m
+tests/test_preprocess_songs.py::test_second_run_only_processes_songs_still_pending [32mPASSED[0m[32m [ 66%][0m
+tests/test_preprocess_songs.py::test_reprocess_all_recomputes_every_song [32mPASSED[0m[32m [ 67%][0m
+tests/test_recommender.py::test_recommends_the_three_most_similar_by_cosine [32mPASSED[0m[32m [ 67%][0m
+tests/test_recommender.py::test_never_recommends_a_song_from_the_top_or_the_song_itself [32mPASSED[0m[32m [ 68%][0m
+tests/test_recommender.py::test_the_first_result_chooses_first_and_groups_never_repeat [32mPASSED[0m[32m [ 69%][0m
+tests/test_recommender.py::test_only_songs_with_cosine_above_zero_are_recommended [32mPASSED[0m[32m [ 69%][0m
+tests/test_recommender.py::test_ties_are_broken_by_song_id [32mPASSED[0m[32m        [ 70%][0m
+tests/test_recommender.py::test_result_order_follows_the_top_order [32mPASSED[0m[32m [ 70%][0m
+tests/test_repositories.py::test_postgres_and_in_memory_repositories_return_the_same_records [32mPASSED[0m[32m [ 71%][0m
+tests/test_search_service.py::test_returns_exactly_k_results_sorted_by_score_descending [32mPASSED[0m[32m [ 72%][0m
+tests/test_search_service.py::test_ties_are_broken_by_song_id_so_results_are_deterministic [32mPASSED[0m[32m [ 72%][0m
+tests/test_search_service.py::test_songs_with_score_zero_are_never_returned [32mPASSED[0m[32m [ 73%][0m
+tests/test_search_service.py::test_no_song_related_gives_no_match_and_skips_the_database [32mPASSED[0m[32m [ 73%][0m
+tests/test_search_service.py::test_empty_query_gives_no_match [32mPASSED[0m[32m     [ 74%][0m
+tests/test_search_service.py::test_scores_are_in_zero_one_and_results_carry_song_data_and_snippet [32mPASSED[0m[32m [ 75%][0m
+tests/test_search_service.py::test_query_is_preprocessed_with_the_query_pipeline_and_metadata_is_reported [32mPASSED[0m[32m [ 75%][0m
+tests/test_search_service.py::test_k_larger_than_the_corpus_returns_every_song [32mPASSED[0m[32m [ 76%][0m
+tests/test_search_service.py::test_each_result_carries_its_recommendations_with_song_data [32mPASSED[0m[32m [ 76%][0m
+tests/test_search_service.py::test_no_match_has_no_recommendations [32mPASSED[0m[32m [ 77%][0m
+tests/test_search_service.py::test_without_recommender_related_is_empty [32mPASSED[0m[32m [ 77%][0m
+tests/test_snippet.py::test_snippet_centers_on_the_line_with_the_query_terms [32mPASSED[0m[32m [ 78%][0m
+tests/test_snippet.py::test_snippet_matches_ignoring_accents_and_case [32mPASSED[0m[32m [ 79%][0m
+tests/test_snippet.py::test_snippet_prefers_the_line_with_more_distinct_query_terms [32mPASSED[0m[32m [ 79%][0m
+tests/test_snippet.py::test_snippet_falls_back_to_the_first_lines_when_nothing_matches [32mPASSED[0m[32m [ 80%][0m
+tests/test_snippet.py::test_snippet_near_the_end_still_has_at_least_two_lines [32mPASSED[0m[32m [ 80%][0m
+tests/test_snippet.py::test_snippet_of_short_lyrics_returns_what_exists [32mPASSED[0m[32m [ 81%][0m
+tests/test_sources.py::test_cached_http_hits_network_once_per_request_and_persists_to_disk [32mPASSED[0m[32m [ 82%][0m
+tests/test_sources.py::test_cached_http_caches_not_found_too [32mPASSED[0m[32m      [ 82%][0m
+tests/test_sources.py::test_itunes_source_parses_songs_of_the_requested_artist_only [32mPASSED[0m[32m [ 83%][0m
+tests/test_sources.py::test_lrclib_source_returns_plain_lyrics [32mPASSED[0m[32m    [ 83%][0m
+tests/test_sources.py::test_lrclib_source_returns_none_when_not_found [32mPASSED[0m[32m [ 84%][0m
+tests/test_sources.py::test_cached_http_does_not_persist_invalid_responses_and_refreshes_them [32mPASSED[0m[32m [ 85%][0m
+tests/test_sources.py::test_itunes_refetches_a_cached_response_where_no_song_has_a_preview [32mPASSED[0m[32m [ 85%][0m
+tests/test_sources.py::test_itunes_retries_with_an_equivalent_url_when_the_response_is_degraded [32mPASSED[0m[32m [ 86%][0m
+tests/test_sources.py::test_itunes_does_not_retry_healthy_responses [32mPASSED[0m[32m [ 86%][0m
+tests/test_tfidf.py::test_vocabulary_df_and_idf_match_the_hand_calculation [32mPASSED[0m[32m [ 87%][0m
+tests/test_tfidf.py::test_document_vectors_match_the_hand_calculation [32mPASSED[0m[32m [ 88%][0m
+tests/test_tfidf.py::test_document_vectors_are_unit_length [32mPASSED[0m[32m        [ 88%][0m
+tests/test_tfidf.py::test_query_is_weighted_with_the_same_formula_and_ignores_unknown_terms [32mPASSED[0m[32m [ 89%][0m
+tests/test_tfidf.py::test_query_without_known_terms_scores_zero_everywhere [32mPASSED[0m[32m [ 89%][0m
+tests/test_tfidf.py::test_a_document_is_most_similar_to_itself [32mPASSED[0m[32m    [ 90%][0m
+tests/test_tfidf.py::test_scores_are_cosines_between_zero_and_one [32mPASSED[0m[32m [ 91%][0m
+tests/test_tfidf.py::test_term_in_every_document_has_zero_idf [32mPASSED[0m[32m     [ 91%][0m
+tests/test_tfidf.py::test_empty_document_stays_a_zero_vector [32mPASSED[0m[32m      [ 92%][0m
+tests/test_tfidf.py::test_matches_the_pure_list_version_of_the_script_on_a_random_corpus [32mPASSED[0m[32m [ 92%][0m
+tests/test_tfidf.py::test_save_and_load_round_trip_gives_identical_scores [32mPASSED[0m[32m [ 93%][0m
+tests/test_tfidf_report.py::test_lowest_idf_lists_the_terms_present_in_most_songs [32mPASSED[0m[32m [ 94%][0m
+tests/test_tfidf_report.py::test_distinctive_terms_are_the_ones_with_the_highest_tfidf_weight_in_some_song [32mPASSED[0m[32m [ 94%][0m
+tests/test_tfidf_report.py::test_write_report_creates_the_idf_charts [32mPASSED[0m[32m [ 95%][0m
+tests/test_title_boost.py::test_score_is_alpha_times_document_plus_rest_times_title [32mPASSED[0m[32m [ 95%][0m
+tests/test_title_boost.py::test_document_gets_content_terms_and_title_gets_every_word [32mPASSED[0m[32m [ 96%][0m
+tests/test_title_boost.py::test_rejects_indexes_that_are_not_aligned_song_by_song [32mPASSED[0m[32m [ 97%][0m
+tests/test_title_boost.py::test_alpha_must_be_between_zero_and_one [32mPASSED[0m[32m [ 97%][0m
+tests/test_title_boost.py::test_query_all_keeps_stopwords_with_both_stemmers [32mPASSED[0m[32m [ 98%][0m
+tests/test_title_boost.py::test_title_terms_are_the_title_part_of_the_song_document [32mPASSED[0m[32m [ 98%][0m
+tests/test_title_boost.py::test_a_title_match_lifts_the_song_above_a_lyrics_only_match [32mPASSED[0m[32m [ 99%][0m
+tests/test_title_boost.py::test_index_can_be_saved_and_loaded_under_another_name [32mPASSED[0m[32m [100%][0m
+
+[32m====================== [32m[1m168 passed[0m, [33m6 deselected[0m[32m in 4.87s[0m[32m =======================[0m

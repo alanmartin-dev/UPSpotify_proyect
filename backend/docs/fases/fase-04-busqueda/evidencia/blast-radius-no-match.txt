@@ -1,0 +1,23 @@
+Blast radius: score > 0 y no_match, sobre el corpus real
+
+1) Consultas reportadas por el usuario y casos límite:
+   '99'                         6 resultados · mín score 0.0865 · 1.º 99 Problems
+   'revolution 99'              10 resultados · mín score 0.0656 · 1.º Revolution
+   '123'                        NO MATCH → 'No se encontraron canciones relacionadas'
+   'xyzqerty'                   NO MATCH → 'No se encontraron canciones relacionadas'
+   ''                           NO MATCH → 'No se encontraron canciones relacionadas'
+   '🎵🎶'                         NO MATCH → 'No se encontraron canciones relacionadas'
+   'corridos tumbados'          10 resultados · mín score 0.0747 · 1.º Cuéntame Tu Vida
+   'receta de pollo al horno'   10 resultados · mín score 0.0401 · 1.º Jericho (Remastered)
+   'De Música Ligera'           10 resultados · mín score 0.0820 · 1.º De Música Ligera
+
+2) Las 2100 canciones buscadas por su título → no_match: 0 []
+
+3) Invariantes sobre 898 consultas (seed 42):
+   [OK] más de 10: 0
+   [OK] no ordenados desc: 0
+   [OK] score fuera de (0,1]: 0
+   [OK] canción repetida: 0
+   [OK] sin previewUrl: 0
+   [OK] snippet no está en la letra: 0
+   consultas con menos de 10 resultados: 51 · sin resultados (no_match): 4

@@ -1,0 +1,1 @@
+F2 con lru_cache en los stemmers: clean_text recalculado idéntico al de la BD en 2100/2100 canciones

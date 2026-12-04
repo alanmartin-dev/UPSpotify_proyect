@@ -1,0 +1,4 @@
+docker 29.1.3
+Docker Compose version v5.7.0
+NAME                 IMAGE                    COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+backend-postgres-1   pgvector/pgvector:pg16   "docker-entrypoint.s…"   postgres   24 seconds ago   Up 23 seconds (healthy)   0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp

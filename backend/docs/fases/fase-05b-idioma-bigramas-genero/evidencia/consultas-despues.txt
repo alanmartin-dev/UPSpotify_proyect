@@ -1,0 +1,65 @@
+título            n=2100 top1=0.944 top10=1.000 mrr=0.969
+título + artista  n=2100 top1=0.960 top10=1.000 mrr=0.978
+verso             n=2055 top1=0.873 top10=0.971 mrr=0.911
+
+Q='corazon partio' n=10 terms=['es:corazon', 'es:parti', 'es:corazon_parti', 'en:corazon', 'en:partio', 'en:corazon_partio']
+  1. 0.072 [rock] Corazones Rojos — Los Prisioneros | La Llorona[rock], Labios Rotos[rock], Come, Come, Come[rock]
+  2. 0.071 [rock] Coma — Los Bunkers | Ven Aquí[rock], Afuera[rock], Los Templos[rock]
+  3. 0.071 [rock] Corazón Delator — Soda Stereo | De Música Ligera[rock], Te Lloré un Río[rock], Nada Personal[rock]
+
+Q='musica ligera' n=10 terms=['es:music', 'es:liger', 'es:music_liger', 'en:musica', 'en:ligera', 'en:musica_ligera']
+  1. 0.408 [rock] De Música Ligera — Soda Stereo | Corazón Delator[rock], Coral[rock], El Ritmo de Tus Ojos[rock]
+  2. 0.052 [rock] Vida De Perros — Los Bunkers | Solo Alguien Como Vo[rock], El Animal[rock], De Noche Todos los G[rock]
+  3. 0.038 [rock] Mariposa Traicionera — Maná | Rayando el Sol[rock], Ay! Dolores[rock], Ayi Dolores[rock]
+
+Q='99' n=6 terms=['es:99', 'en:99']
+  1. 0.101 [hiphop] 99 Problems — JAŸ-Z | What Up Gangsta[hiphop], 9 Shots[hiphop], Me and My B*tch[hiphop]
+  2. 0.051 [hiphop] The Story of O.J. — JAŸ-Z | Poor Lil Rich[hiphop], 1985 (Intro to "The [hiphop], H•a•m[hiphop]
+  3. 0.050 [hiphop] untitled 03 l 05.28.2013. — Kendrick Lamar | Mortal Man[hiphop], Hood Politics[hiphop], untitled 07 l 2014 -[hiphop]
+
+Q='only you' n=10 terms=['es:only', 'es:you', 'es:only_you', 'en:onli', 'en:you', 'en:onli_you']
+  1. 0.309 [electronic] Only You — Alesso & Sentinel | Jericho (Remastered)[electronic], Drive (feat. Wes Nel[electronic], City Lights[electronic]
+  2. 0.093 [electronic] Split (Only U) — Tiësto & The Chainsmoker | Want U 2[electronic], True Believer[electronic], Stars Come Out[electronic]
+  3. 0.089 [electronic] Only Us — Kygo & Haux | Darkside (feat. Au/R[electronic], Carry Me (feat. Juli[electronic], Silhouettes[electronic]
+
+Q='nada' n=10 terms=['es:nad', 'en:nada']
+  1. 0.168 [rock] Nada — Zoé | En el Borde[rock], Volver a Casa[rock], Huele a Tristeza[rock]
+  2. 0.139 [rock] Nada Personal — Soda Stereo | Dietético[rock], Deudas[rock], Cuando Pase el Tembl[rock]
+  3. 0.136 [rock] Aqui No Pasa Nada — Caifanes | Hace Tiempo[rock], Andén[rock], El Animal[rock]
+
+Q='suenos' n=10 terms=['es:suen', 'en:sueno']
+  1. 0.261 [electronic] Un Sueno — Robin Schulz | Lo Que Tengo Que Dec[electronic], Pa' Respirar[electronic], Sintiendo[electronic]
+  2. 0.155 [hiphop] Sueños — Cypress Hill & Coyote | Digo Lo Que Pienso[hiphop], De la Vida Como Pelí[hiphop], No Tengo Miedo[hiphop]
+  3. 0.108 [rock] Sueño Con Serpientes — Los Bunkers | Deudas[rock], Venus[rock], Eres Mi Religión[rock]
+
+Q='amor noche ciudad' n=10 terms=['es:amor', 'es:noch', 'es:ciud', 'es:amor_noch', 'es:noch_ciud', 'en:amor', 'en:noch', 'en:ciudad']
+  1. 0.094 [electronic] Baby (feat. MARINA & Luis Fonsi) — Clean Bandit | Found Another Love[electronic], I'll Be There[electronic], Leave a Little Love[electronic]
+  2. 0.082 [hiphop] Mi Ciudad — Cartel de Santa | Y en un Espejo Ví[hiphop], Cámbiate[hiphop], NTN[hiphop]
+  3. 0.077 [rock] Sumar Tiempo No Es Sumar Amor — Los Enanitos Verdes | Solo Alguien Como Vo[rock], La Vida No Es Eterna[rock], Qué Hacemos[rock]
+
+Q='te quiero' n=10 terms=['es:quier', 'en:quiero']
+  1. 0.092 [hiphop] Quieren — Vico C | Libro Controversial[hiphop], Con Poder[hiphop], Aquel Que Había Muer[hiphop]
+  2. 0.059 [rock] Quiero Descansar — Los Bunkers | Efecto Doppler[rock], El Duelo[rock], Dead[rock]
+  3. 0.056 [rock] Quieren Dinero — Los Prisioneros | Por Favor[rock], El Baile de los Que [rock], ¿Quién Mató a Marily[rock]
+
+Q='rock' n=10 terms=['es:rock', 'en:rock']
+  1. 0.154 [rock] Acomodado en el Rock and Roll — Los Prisioneros | Come, Come, Come[rock], Eterna Solédad[rock], Corazones Rojos[rock]
+  2. 0.130 [rock] Apuesta por el rock 'n' roll — Héroes del Silencio | Hace Tiempo[rock], Solo Alguien Como Vo[rock], Piel[rock]
+  3. 0.113 [electronic] Robot Rock — Daft Punk | Emotion[electronic], Make Love[electronic], Oh Yeah[electronic]
+
+Q='para bailar' n=10 terms=['es:bail', 'en:bailar']
+  1. 0.114 [rock] Guitarras Blancas — Los Enanitos Verdes | Con nombre de guerra[rock], Solo Quiero Estar Co[rock], Coma[rock]
+  2. 0.112 [electronic] Bailar Conmigo — Bomba Estéreo | Lo Que Tengo Que Dec[electronic], Pa' Respirar[electronic], Pájaros[electronic]
+  3. 0.109 [electronic] Playa Grande — SOFI TUKKER & Bomba Esté | Rocas (feat. Bnegao)[electronic], Zoriontasuna (La vid[electronic], El Alma Y El Cuerpo[electronic]
+
+Q='Chemical brothers' n=10 terms=['es:chemical', 'es:brothers', 'es:chemical_brothers', 'en:chemic', 'en:brother', 'en:chemic_brother']
+  1. 0.210 [electronic] Radiate — The Chemical Brothers | Light up the Sky[electronic], Faith (feat. Mr. Pro[electronic], EML Ritual[electronic]
+  2. 0.201 [electronic] It Doesn't Matter — The Chemical Brothers | K+D+B[electronic], The Weight[electronic], Surface To Air[electronic]
+  3. 0.187 [electronic] Just Bang — The Chemical Brothers | Bango[electronic], BANG BANG! (My Neuro[electronic], Shoot Down[electronic]
+
+Q='they rock me' n=10 terms=['es:rock', 'en:rock']
+  1. 0.146 [rock] Acomodado en el Rock and Roll — Los Prisioneros | Come, Come, Come[rock], Eterna Solédad[rock], Corazones Rojos[rock]
+  2. 0.123 [rock] Apuesta por el rock 'n' roll — Héroes del Silencio | Hace Tiempo[rock], Solo Alguien Como Vo[rock], Piel[rock]
+  3. 0.108 [hiphop] Quinto Elemento — Cartel de Santa | Super MC's[hiphop], Rima 3[hiphop], Déjate Caer[hiphop]
+
+recomendaciones del mismo género: 348/348 = 1.000

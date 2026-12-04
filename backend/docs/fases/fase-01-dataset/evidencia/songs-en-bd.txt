@@ -1,0 +1,20 @@
+ canciones | clean_text_pendiente 
+-----------+----------------------
+      2100 |                 2100
+(1 row)
+
+   genre    | language | count 
+------------+----------+-------
+ electronic | en       |   684
+ electronic | es       |    16
+ hiphop     | en       |   539
+ hiphop     | es       |   161
+ rock       | en       |   449
+ rock       | es       |   251
+(6 rows)
+
+  id  | external_id | title |   artist    | genre | language | year | duration_ms |     hash     |                       letra                        
+------+-------------+-------+-------------+-------+----------+------+-------------+--------------+----------------------------------------------------
+ 1634 | 1668485735  | Numb  | LINKIN PARK | rock  | en       | 2003 |      187508 | 448e5ced06e2 | I'm tired of being what you want me to be / Feelin
+(1 row)
+

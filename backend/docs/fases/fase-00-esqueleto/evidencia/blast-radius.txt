@@ -1,0 +1,10 @@
+## Blast radius F0: los tests no tocan la BD real (upspotify)
+1) inserto canción centinela en la BD real:
+1
+INSERT 0 1
+2) corro la suite completa (borra/recrea tablas en upspotify_test):
+7 passed in 0.91s
+3) la centinela sigue en la BD real:
+1
+4) limpio la centinela:
+DELETE 1

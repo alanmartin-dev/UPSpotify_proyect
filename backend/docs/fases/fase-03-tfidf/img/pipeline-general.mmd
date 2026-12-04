@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph idx["Indexación — app.cli index (una vez)"]
+        BD[("songs.clean_text<br/>2100 canciones")] --> TF["tf<br/>conteo término × canción"]
+        TF --> WTF["wtf = 1 + log10(tf)"]
+        TF --> DF["df = nº canciones<br/>con el término"]
+        DF --> IDF["idf = log10(N / df)"]
+        WTF --> W["w = wtf · idf"]
+        IDF --> W
+        W --> U["vector unitario<br/>w / ‖w‖₂"]
+        U --> ART[["models/tfidf.npz<br/>models/tfidf.json"]]
+    end
+    subgraph q["Consulta — en cada búsqueda (F4)"]
+        Q["términos de la consulta<br/>(F2: query)"] --> QW["misma fórmula:<br/>wtf · idf del índice"]
+        QW --> QU["vector unitario q̂"]
+        QU --> COS["coseno = q̂ · d̂<br/>contra las 2100"]
+    end
+    ART -->|"carga al arrancar<br/>(23 ms)"| COS
+    COS --> S[["2100 scores en [0, 1]"]]

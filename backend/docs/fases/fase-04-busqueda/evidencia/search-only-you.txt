@@ -1,0 +1,44 @@
+$ python -m app.cli search Only You
+Consulta: 'Only You' → términos ['only', 'onli', 'you']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 38.7 ms
+
+ 1. [0.3939] Only You — Alesso & Sentinel (electronic, en)
+        │ We know it's over but it's alright
+        │ We'll keep dancing in these bright lights
+        │ Boy, just take me for a night drive
+ 2. [0.2868] Split (Only U) — Tiësto & The Chainsmokers (electronic, en)
+        │ Move the crowd when the beat goes down
+        │ I rock the stage, they all know my sound
+        │ I rock the stage, they all know my sound
+ 3. [0.2630] Only Us — Kygo & Haux (electronic, en)
+        │ Stolen tears in the fast back
+        │ Telling lies 'til the lungs black
+        │ Silhouette, will you ride out
+ 4. [0.2039] The Only Exception — Paramore (rock, en)
+        │ When I was younger, I saw my daddy cry
+        │ And curse at the wind
+        │ He broke his own heart and I watched
+ 5. [0.1991] Only Way Is Up (feat. Izzy Bizu) — Robin Schulz (electronic, en)
+        │ I'm fallin' from great heights
+        │ But I can see from here
+        │ Up above, bird's-eye (oh-oh)
+ 6. [0.1528] Only One (feat. Paul McCartney) — Kanye West (hiphop, en)
+        │ As I lay me down to sleep
+        │ I hear her speak to me
+        │ Hello 'Mari, how ya doin'?
+ 7. [0.1453] The Only Way — Cypress Hill (hiphop, en)
+        │ Sometimes I think about the only way that I'll ever see life beyond L.A. is dying
+        │ Sometimes I think about the only way that I'll ever see life beyond L.A. is dying
+        │ Only way out is in a bag I figga
+ 8. [0.1231] For You — Swedish House Mafia (electronic, en)
+        │ For you
+        │ For you
+        │ For you
+ 9. [0.1148] Thinking 'Bout You (Interlude) — Disclosure (electronic, en)
+        │ Thinkin' 'bout you, baby
+        │ Thinkin' 'bout you, baby
+        │ Where do I go
+10. [0.1006] Praise You — Fatboy Slim (electronic, en)
+        │ We've come a long, long way together
+        │ Through the hard times and the good
+        │ I have to celebrate you, baby

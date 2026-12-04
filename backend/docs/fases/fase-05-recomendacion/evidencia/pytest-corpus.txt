@@ -1,0 +1,17 @@
+$ pytest -m corpus -v --color=yes -p no:cacheprovider
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/search-service
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+[1mcollecting ... [0mcollected 174 items / 168 deselected / 6 selected
+
+tests/test_corpus.py::test_every_song_is_evaluated [32mPASSED[0m[32m                [ 16%][0m
+tests/test_corpus.py::test_searching_by_title_finds_the_song_in_the_top_10 [32mPASSED[0m[32m [ 33%][0m
+tests/test_corpus.py::test_searching_by_title_and_artist_finds_the_song_in_the_top_10 [32mPASSED[0m[32m [ 50%][0m
+tests/test_corpus.py::test_searching_by_a_verse_of_the_lyrics_finds_the_song_in_the_top_10 [32mPASSED[0m[32m [ 66%][0m
+tests/test_corpus.py::test_every_result_gets_three_recommendations_outside_the_top_and_without_repeats [32mPASSED[0m[32m [ 83%][0m
+tests/test_corpus.py::test_recommendations_are_ordered_and_related [32mPASSED[0m[32m [100%][0m
+
+[32m====================== [32m[1m6 passed[0m, [33m168 deselected[0m[32m in 16.28s[0m[32m ======================[0m

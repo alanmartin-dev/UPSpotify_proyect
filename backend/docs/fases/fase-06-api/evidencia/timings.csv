@@ -1,0 +1,6 @@
+operacion,media_ms,desv_ms,n
+GET /api/health,4.05,0.40,20
+GET /api/search 'corazon partio',30.32,1.20,20
+GET /api/search 'musica ligera',29.03,0.39,20
+GET /api/search 'musica ligera' genre=rock,21.48,0.64,20
+GET /api/search 'xyzqerty' (noMatch),4.68,0.45,20

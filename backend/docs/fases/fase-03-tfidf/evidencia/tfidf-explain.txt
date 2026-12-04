@@ -1,0 +1,21 @@
+$ python -m app.cli tfidf-explain amor oh yeah numb rot --top 3
+'amor': df=129 de 2100 canciones · idf=log10(2100/129)=1.2116
+    peso=0.2013  Labios Rotos — Zoé
+    peso=0.2004  Sumar Tiempo No Es Sumar Amor — Los Enanitos Verdes
+    peso=0.1770  Ángel de Amor — Maná
+'oh': df=654 de 2100 canciones · idf=log10(2100/654)=0.5066
+    peso=0.2283  Found Another Love — Kygo
+    peso=0.2207  Believe — The Chemical Brothers
+    peso=0.2144  Morningside — Moby
+'yeah': df=677 de 2100 canciones · idf=log10(2100/677)=0.4916
+    peso=0.2115  Morningside — Moby
+    peso=0.2074  Tenderly — Disclosure
+    peso=0.2035  Levels — Avicii
+'numb': df=17 de 2100 canciones · idf=log10(2100/17)=2.0918
+    peso=0.4978  PROGRESSO — Alesso
+    peso=0.2715  Numb — LINKIN PARK
+    peso=0.2192  High on Life (feat. Bonn) — Martin Garrix
+'rot': df=18 de 2100 canciones · idf=log10(2100/18)=2.0669
+    peso=0.2131  Labios Rotos — Zoé
+    peso=0.1685  Interlude: I'm Not Angry Anymore — Paramore
+    peso=0.1444  En Brazos de la Fiebre — Héroes del Silencio

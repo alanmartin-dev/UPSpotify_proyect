@@ -1,0 +1,19 @@
+busqueda/palabras de la letra (6)/todas/recall@1                         0.6200 -> 0.4990
+busqueda/palabras de la letra (6)/todas/recall@10                        0.9080 -> 0.8630
+busqueda/palabras de la letra (6)/todas/mrr                              0.7160 -> 0.6267
+busqueda/título/todas/recall@1                                           0.5950 -> 0.8130
+busqueda/título/todas/recall@10                                          0.9200 -> 0.9970
+busqueda/título/todas/mrr                                                0.7103 -> 0.8863
+busqueda/título + artista/todas/recall@1                                 0.8250 -> 0.8960
+busqueda/título + artista/todas/recall@10                                0.9890 -> 0.9990
+busqueda/título + artista/todas/mrr                                      0.8872 -> 0.9418
+recomendacion/similares_por_semilla_media                                7.7175 -> 7.7175
+recomendacion/hit@3                                                      0.1080 -> 0.0635
+recomendacion/precision@3                                                0.0373 -> 0.0223
+recomendacion/precision@3_azar                                           0.0003 -> 0.0003
+recomendacion/mejora_sobre_azar                                          131.2992 -> 78.5450
+recomendacion/hit@3_azar                                                 0.0009 -> 0.0009
+recomendacion/recs_mismo_artista                                         0.4412 -> 0.2495
+recomendacion/precision@3_mismo_artista_azar                             0.0675 -> 0.0675
+recomendacion/hit@3_mismo_artista_azar                                   0.1890 -> 0.1890
+recomendacion/similares_lastfm_mismo_artista                             0.1853 -> 0.1853

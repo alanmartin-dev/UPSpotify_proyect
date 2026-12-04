@@ -1,0 +1,4 @@
+$ python -m app.cli index
+Índice TF-IDF → /workspace/models/tfidf.npz + tfidf.json
+  canciones=2100  términos=21018  valores no nulos=190700  densidad=0.4321%  pendientes de preprocesar=0
+  corpus sha256=9ef55ea431de9a17…  tiempo=389 ms

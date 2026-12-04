@@ -1,0 +1,16 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
+flowchart TD
+    F["front (localhost:5173)<br/>GET /api/search?q=...<br/>POST /api/search {query}"] -->|"CORS: solo orígenes<br/>de CORS_ORIGINS"| A["FastAPI · app/api/main.py<br/>valida q, topK, relatedK, genre<br/>(inválido → 422)"]
+    A --> S["SearchService.search(q, topK, genre, relatedK)<br/>(F4 + F5 + F5b, sin cambios de modelo)"]
+    S --> IX[("models/ tfidf + tfidf_title<br/>cargados una vez al arrancar")]
+    S --> PG[("Postgres · songs<br/>top + recomendaciones<br/>en una lectura")]
+    S --> R["SearchResult"]
+    R --> C["app/api/contract.py<br/>SearchResult → JSON de types.ts<br/>(+ snippet, noMatch, message)"]
+    R --> L["SearchLog.record(...)<br/>si falla: se registra el error<br/>y la búsqueda sigue"]
+    L --> SL[("Postgres · search_log<br/>query, términos, modelo,<br/>origin=text, ms, top_ids")]
+    C --> J[["200 OK · SearchResponse"]]
+    J --> F
