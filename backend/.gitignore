@@ -1,0 +1,19 @@
+# Harness local de Claude (no se sube al repo)
+.claude/
+CLAUDE.md
+
+# Documentación local (no se sube)
+docs/
+
+# Caché cruda de las APIs (reproducible con app.cli build-dataset)
+data/raw/
+
+# Scripts locales para generar imágenes de la documentación
+scripts/render-diagrams.sh
+scripts/mermaid-config.json
+
+# Artefactos del modelo (se regeneran con app.cli index)
+models/
+
+# Resultados de experimentos (se regeneran con app.cli experiment; pesados para el zip)
+experiments/results/

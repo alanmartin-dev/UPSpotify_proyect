@@ -1,0 +1,97 @@
+# F1 — Configuración del dataset de UPSpotify.
+# Fuente de metadatos: iTunes Search API · Letras: LRCLIB.
+# Reproducible: misma seed + misma caché en data/raw/ = mismo canciones.csv.
+seed: 42
+per_genre: 700        # máximo de canciones por género tras balancear (muestreo con seed)
+max_per_artist: 40    # máximo de canciones con letra por artista semilla
+min_words: 50         # letras más cortas se descartan
+out_csv: data/canciones.csv
+out_stats: data/stats.json
+
+artists:
+  rock:
+    # inglés
+    - Linkin Park
+    - Foo Fighters
+    - Red Hot Chili Peppers
+    - Nirvana
+    - Green Day
+    - Arctic Monkeys
+    - The Killers
+    - Muse
+    - Queen
+    - AC/DC
+    - Guns N' Roses
+    - Metallica
+    - Radiohead
+    - Pearl Jam
+    - Paramore
+    - Oasis
+    # español
+    - Soda Stereo
+    - Maná
+    - Héroes del Silencio
+    - Caifanes
+    - Los Prisioneros
+    - Enanitos Verdes
+    - Zoé
+    - Los Bunkers
+
+  electronic:
+    # inglés (artistas con voz)
+    - Calvin Harris
+    - Avicii
+    - David Guetta
+    - Zedd
+    - Kygo
+    - The Chainsmokers
+    - Martin Garrix
+    - Disclosure
+    - Clean Bandit
+    - Swedish House Mafia
+    - Alan Walker
+    - Major Lazer
+    - The Prodigy
+    - Faithless
+    - Moby
+    - Daft Punk
+    - Fatboy Slim
+    - The Chemical Brothers
+    - Tiësto
+    - Robin Schulz
+    - Marshmello
+    - Galantis
+    - Alesso
+    # español
+    - Bomba Estéreo
+    # Descartados tras la corrida 1 (≤ 3 canciones útiles):
+    #   Kinky, Miranda!     → iTunes devuelve sobre todo otros artistas (Miranda Lambert, ...)
+    #   Belanova, Nortec    → iTunes los etiqueta "Pop Latino"/"Latin", no electrónica
+
+  hiphop:
+    # inglés
+    - Eminem
+    - Kendrick Lamar
+    - Drake
+    - Kanye West
+    - Jay-Z
+    - 50 Cent
+    - 2Pac
+    - The Notorious B.I.G.
+    - Nas
+    - J. Cole
+    - Snoop Dogg
+    - Dr. Dre
+    - OutKast
+    - Lil Wayne
+    - Nicki Minaj
+    - Cypress Hill
+    # español
+    - Canserbero
+    - Residente
+    - Calle 13
+    - Cartel de Santa
+    - Akapellah
+    - Vico C
+    # Descartados tras la corrida 1 (≤ 3 canciones útiles):
+    #   Tiro de Gracia, Nach → iTunes devuelve sobre todo otros artistas
