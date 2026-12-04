@@ -66,7 +66,7 @@ export function SearchPage() {
   const explicitGenre = params.get("genre")?.toLowerCase() ?? null;
   const inferredGenre = detectGenreFromQuery(query);
   const activeGenre = explicitGenre ?? inferredGenre ?? "all";
-  const isAutoGenre = !explicitGenre && Boolean(inferredGenre);
+  const isAutoGenre = Boolean(inferredGenre) && activeGenre === inferredGenre;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showXRay, setShowXRay] = useState(false);
   const playTrack = usePlayerStore((state) => state.playTrack);
@@ -132,31 +132,41 @@ export function SearchPage() {
     <div>
       <SearchBar initialValue={query} />
 
-      {/* Filtros rápidos de género */}
+      {/* Filtros de género: si la consulta ya pide un género, mostramos solo ese filtro (con opción de quitarlo) */}
       <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por género">
-        {GENRE_FILTERS.map((g) => {
-          const selected = activeGenre === g.id;
-          return (
+        {isAutoGenre ? (
+          <>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/60 bg-accent/15 px-3 py-1 text-xs font-medium text-highlight">
+              Solo {GENRE_FILTERS.find((g) => g.id === activeGenre)?.label ?? activeGenre}
+            </span>
             <button
-              key={g.id}
               type="button"
-              onClick={() => setGenre(g.id)}
-              aria-pressed={selected}
-              className={cn(
-                "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition",
-                selected
-                  ? "border-accent/60 bg-accent/15 text-highlight shadow-sm shadow-accent/15"
-                  : "border-line/70 bg-surface/50 text-muted hover:border-accent/40 hover:text-fg",
-              )}
+              onClick={() => setGenre("all")}
+              className="cursor-pointer rounded-full border border-line/70 bg-surface/50 px-3 py-1 text-xs text-muted transition hover:border-accent/40 hover:text-fg"
             >
-              {g.label}
+              Ver todos los géneros
             </button>
-          );
-        })}
-        {isAutoGenre && (
-          <span className="ml-1 text-[11px] text-muted">
-            Filtro detectado automáticamente
-          </span>
+          </>
+        ) : (
+          GENRE_FILTERS.map((g) => {
+            const selected = activeGenre === g.id;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGenre(g.id)}
+                aria-pressed={selected}
+                className={cn(
+                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition",
+                  selected
+                    ? "border-accent/60 bg-accent/15 text-highlight shadow-sm shadow-accent/15"
+                    : "border-line/70 bg-surface/50 text-muted hover:border-accent/40 hover:text-fg",
+                )}
+              >
+                {g.label}
+              </button>
+            );
+          })
         )}
       </div>
 
