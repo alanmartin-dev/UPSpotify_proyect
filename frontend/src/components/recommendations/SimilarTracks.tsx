@@ -15,7 +15,7 @@ export function SimilarTracks({ seed, tracks, queue }: SimilarTracksProps) {
   const current = usePlayerStore((state) => state.current);
 
   return (
-    <div className="border-t border-line/60 px-3 pb-3 pt-2.5 sm:px-4">
+    <div className="reveal-up border-t border-line/60 px-3 pb-3 pt-2.5 sm:px-4">
       <p className="mb-2 text-[11px] uppercase tracking-[0.18em] text-muted">
         Porque te gustó <span className="normal-case tracking-normal text-accent">{seed.title}</span>
       </p>

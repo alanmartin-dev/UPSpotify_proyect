@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { Heart, Play, Search, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
 import { Cover } from "@/components/ui/Cover";
 import { Equalizer } from "@/components/ui/Equalizer";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
@@ -20,7 +22,7 @@ export function LibraryPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-accent">Tu biblioteca</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-highlight">Tu biblioteca</p>
           <h1 className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Favoritos</h1>
           <p className="mt-2 text-sm text-muted">
             {list.length === 0
@@ -31,22 +33,19 @@ export function LibraryPage() {
 
         {list.length > 0 && (
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => playTrack(list[0], list)}
-              className="flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-br from-accent to-accent-strong px-4 py-2.5 text-sm font-semibold text-ink shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-95"
-            >
+            <Button size="lg" onClick={() => playTrack(list[0], list)}>
               <Play className="h-4 w-4 fill-current" />
               Reproducir todo
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="danger"
+              size="icon"
               onClick={clear}
               aria-label="Vaciar favoritos"
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line text-muted transition hover:border-red-400/40 hover:text-red-300"
+              className="h-10 w-10 rounded-xl"
             >
               <Trash2 className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -105,9 +104,9 @@ export function LibraryPage() {
                     {track.album && <span className="hidden sm:inline"> · {track.album}</span>}
                   </p>
                 </div>
-                <span className="hidden rounded-full border border-line/70 bg-surface/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted sm:inline">
+                <Chip className="hidden border-line/70 bg-surface/60 px-2 py-0.5 text-[10px] uppercase tracking-wide sm:inline-flex">
                   {track.genres[0]}
-                </span>
+                </Chip>
                 <FavoriteButton track={track} />
               </li>
             );

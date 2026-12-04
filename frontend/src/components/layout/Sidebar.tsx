@@ -35,7 +35,7 @@ export function Sidebar() {
             <Icon className="h-4 w-4" />
             <span className="flex-1">{label}</span>
             {label === "Favoritos" && likedCount > 0 && (
-              <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+              <span className="rounded-full bg-signal/15 px-1.5 py-0.5 text-[10px] font-semibold text-signal">
                 {likedCount}
               </span>
             )}
@@ -44,7 +44,7 @@ export function Sidebar() {
       </nav>
 
       <div className="mt-auto rounded-2xl border border-line/70 bg-ink/50 p-3.5">
-        <div className="flex items-center gap-2 text-accent">
+        <div className="flex items-center gap-2 text-highlight">
           <Sparkles className="h-4 w-4" />
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em]">Motor</p>
         </div>

@@ -23,7 +23,7 @@ export function FavoriteButton({ track, className }: FavoriteButtonProps) {
       }}
       className={cn(
         "grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg",
-        liked && "text-accent hover:bg-accent/10 hover:text-accent",
+        liked && "text-signal hover:bg-signal/10 hover:text-signal",
         className,
       )}
     >

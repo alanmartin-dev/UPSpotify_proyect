@@ -30,7 +30,11 @@ export function SongCard({ track, queue, className }: SongCardProps) {
       )}
     >
       <div className="relative aspect-square w-full overflow-hidden rounded-xl">
-        <Cover track={track} size="fill" className="rounded-xl" />
+        <Cover
+          track={track}
+          size="fill"
+          className="rounded-xl transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
         <span
           className={cn(

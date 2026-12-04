@@ -26,16 +26,26 @@ class AudioEngine {
   }
 
   load(src: string) {
-    if (this.el.src === src) return;
-    this.el.src = src;
+    // `el.src` siempre expone la URL absoluta: hay que normalizar antes de comparar,
+    // si no una ruta relativa recargaría el audio en cada clic.
+    let absolute = src;
+    try {
+      absolute = new URL(src, window.location.href).href;
+    } catch {
+      // URL inválida: la dejamos tal cual y el elemento fallará por su cuenta.
+    }
+    if (this.el.src === absolute) return;
+    this.el.src = absolute;
     this.el.load();
   }
 
-  async play() {
+  /** Devuelve false cuando el navegador rechaza reproducir (autoplay, sin audio, etc.). */
+  async play(): Promise<boolean> {
     try {
       await this.el.play();
+      return true;
     } catch {
-      // El navegador puede bloquear el autoplay; el usuario puede reintentar.
+      return false;
     }
   }
 
