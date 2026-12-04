@@ -31,3 +31,7 @@ class Retriever(Protocol):
 
 class SongRepository(Protocol):
     def get_many(self, ids: list[int]) -> dict[int, SongRecord]: ...
+
+
+class Recommender(Protocol):
+    def recommend(self, top_ids: list[int], k: int = 3) -> dict[int, list[tuple[int, float]]]: ...

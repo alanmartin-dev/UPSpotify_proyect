@@ -214,15 +214,16 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     from app.infra.repositories import PostgresSongRepository
     from app.nlp.preprocess import TextPreprocessor
     from app.retrieval.snippet import SnippetExtractor
+    from app.retrieval.recommender import TfidfRecommender
     from app.retrieval.tfidf import TfidfIndex
     from app.retrieval.title_boost import DEFAULT_ALPHA, TitleBoostedRetriever
     from app.services.search_service import SearchService
 
     pp = TextPreprocessor()
-    retriever = TitleBoostedRetriever(TfidfIndex.load(Path(models_dir)),
-                                      TfidfIndex.load(Path(models_dir), name="tfidf_title"), alpha=DEFAULT_ALPHA)
+    document = TfidfIndex.load(Path(models_dir))
+    retriever = TitleBoostedRetriever(document, TfidfIndex.load(Path(models_dir), name="tfidf_title"), alpha=DEFAULT_ALPHA)
     return SearchService(retriever, pp, PostgresSongRepository(make_engine()), SnippetExtractor(pp),
-                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}")
+                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=TfidfRecommender(document))
 
 
 def cmd_search(args: argparse.Namespace) -> int:
@@ -241,6 +242,8 @@ def cmd_search(args: argparse.Namespace) -> int:
         print(f"{pos:2d}. [{r.score:.4f}] {r.song.title} — {r.song.artist} ({r.song.genre}, {r.song.language})")
         for line in r.snippet.split("\n"):
             print(f"        │ {line}")
+        for rel in result.related.get(r.song.id, []):
+            print(f"        ↳ recomendada [{rel.score:.4f}] {rel.song.title} — {rel.song.artist} ({rel.song.genre})")
     return 0
 
 

@@ -1,6 +1,6 @@
 """Modelos de dominio (sin dependencias de frameworks)."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,14 @@ class RankedSong:
     snippet: str  # 2–4 líneas de la letra original
 
 
+@dataclass(frozen=True)
+class RelatedSong:
+    """Recomendación: canción + coseno con la canción del top a la que acompaña."""
+
+    song: SongRecord
+    score: float
+
+
 NO_MATCH_MESSAGE = "No se encontraron canciones relacionadas"
 
 
@@ -78,3 +86,4 @@ class SearchResult:
     took_ms: float
     candidates: int
     no_match: bool = False
+    related: dict[int, list[RelatedSong]] = field(default_factory=dict)  # id del resultado → ≤ 3

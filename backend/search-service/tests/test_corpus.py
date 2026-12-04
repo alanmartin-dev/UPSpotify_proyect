@@ -37,3 +37,30 @@ def test_searching_by_title_and_artist_finds_the_song_in_the_top_10(report):
 
 def test_searching_by_a_verse_of_the_lyrics_finds_the_song_in_the_top_10(report):
     assert report["verso"]["top10"] >= 0.78
+
+
+@pytest.fixture(scope="module")
+def searches():
+    import random
+
+    from app.cli import _all_songs, make_tfidf_search_service
+
+    service = make_tfidf_search_service(str(MODELS))
+    songs = sorted(_all_songs(service), key=lambda s: s.id)
+    return [service.search(s.title) for s in random.Random(42).sample(songs, 200)]
+
+
+def test_every_result_gets_three_recommendations_outside_the_top_and_without_repeats(searches):
+    for result in searches:
+        top = {r.song.id for r in result.results}
+        recs = [rel.song.id for r in result.results for rel in result.related[r.song.id]]
+        assert all(len(result.related[r.song.id]) == 3 for r in result.results)
+        assert not top & set(recs)
+        assert len(recs) == len(set(recs))
+
+
+def test_recommendations_are_ordered_and_related(searches):
+    for result in searches:
+        for items in result.related.values():
+            scores = [rel.score for rel in items]
+            assert scores == sorted(scores, reverse=True) and all(0 < s <= 1 for s in scores)

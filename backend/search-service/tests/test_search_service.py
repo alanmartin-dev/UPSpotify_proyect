@@ -26,10 +26,21 @@ class FakeRetriever:
         return self._scores
 
 
-def _service(scores_by_id, songs=None):
+def _service(scores_by_id, songs=None, recommender=None):
     songs = songs or [_song(i, f"Canción {i}", f"letra {i}\nsegunda línea {i}") for i in scores_by_id]
     return SearchService(FakeRetriever(scores_by_id), TextPreprocessor(), InMemorySongRepository(songs),
-                         SnippetExtractor(TextPreprocessor()), model_name="fake")
+                         SnippetExtractor(TextPreprocessor()), model_name="fake", recommender=recommender)
+
+
+class FakeRecommender:
+    """Recomienda por cada canción del top las que le indique el test."""
+
+    def __init__(self, table):
+        self.table, self.calls = table, []
+
+    def recommend(self, top_ids, k=3):
+        self.calls.append((list(top_ids), k))
+        return {i: self.table.get(i, [])[:k] for i in top_ids}
 
 
 def test_returns_exactly_k_results_sorted_by_score_descending():
@@ -108,3 +119,30 @@ def test_query_is_preprocessed_with_the_query_pipeline_and_metadata_is_reported(
 
 def test_k_larger_than_the_corpus_returns_every_song():
     assert len(_service({1: 0.2, 2: 0.1}).search("x", k=10).results) == 2
+
+
+def test_each_result_carries_its_recommendations_with_song_data():
+    songs = [_song(i, f"Canción {i}", f"letra {i}") for i in range(1, 9)]
+    rec = FakeRecommender({1: [(5, 0.6), (6, 0.4), (7, 0.2)], 2: [(8, 0.3)]})
+    repo = RecordingRepo(songs)
+    svc = SearchService(FakeRetriever({1: 0.9, 2: 0.5, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0}),
+                        TextPreprocessor(), repo, SnippetExtractor(TextPreprocessor()), model_name="fake",
+                        recommender=rec)
+
+    result = svc.search("algo", k=10)
+
+    assert rec.calls == [([1, 2], 3)]
+    assert list(result.related) == [1, 2]
+    assert [(r.song.id, r.score) for r in result.related[1]] == [(5, 0.6), (6, 0.4), (7, 0.2)]
+    assert result.related[1][0].song.title == "Canción 5"
+    assert repo.calls == 1  # top + recomendaciones en una sola lectura
+
+
+def test_no_match_has_no_recommendations():
+    rec = FakeRecommender({})
+    result = _service({1: 0.0, 2: 0.0}, recommender=rec).search("xyzqerty")
+    assert result.no_match and result.related == {} and rec.calls == []
+
+
+def test_without_recommender_related_is_empty():
+    assert _service({1: 0.5}).search("x").related == {}

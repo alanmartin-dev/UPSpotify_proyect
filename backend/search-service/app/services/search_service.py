@@ -8,8 +8,8 @@ import time
 
 import numpy as np
 
-from app.domain.models import Query, RankedSong, SearchResult
-from app.domain.ports import Preprocessor, Retriever, SongRepository
+from app.domain.models import Query, RankedSong, RelatedSong, SearchResult
+from app.domain.ports import Preprocessor, Recommender, Retriever, SongRepository
 from app.retrieval.snippet import SnippetExtractor
 
 
@@ -26,7 +26,10 @@ def top_k(song_ids: list[int], scores: np.ndarray, k: int) -> list[tuple[int, fl
 
 class SearchService:
     def __init__(self, retriever: Retriever, preprocessor: Preprocessor, songs: SongRepository,
-                 snippets: SnippetExtractor, model_name: str):
+                 snippets: SnippetExtractor, model_name: str, recommender: Recommender | None = None,
+                 related_k: int = 3):
+        self.recommender = recommender
+        self.related_k = related_k
         self.retriever = retriever
         self.preprocessor = preprocessor
         self.songs = songs
@@ -46,11 +49,17 @@ class SearchService:
             return SearchResult(query=query, terms=terms, results=[], model=self.model_name,
                                 took_ms=(time.perf_counter() - start) * 1000,
                                 candidates=len(self.retriever.song_ids), no_match=True)
-        songs = self.songs.get_many([song_id for song_id, _ in ranked])
+        top_ids = [song_id for song_id, _ in ranked]
+        recs = self.recommender.recommend(top_ids, k=self.related_k) if self.recommender else {}
+        rec_ids = [i for items in recs.values() for i, _ in items]
+        songs = self.songs.get_many(top_ids + rec_ids)  # una sola lectura: top + recomendaciones
         results = [
             RankedSong(song=songs[song_id], score=score,
                        snippet=self.snippets.extract(songs[song_id].lyrics, songs[song_id].language, terms))
             for song_id, score in ranked
         ]
+        related = {song_id: [RelatedSong(song=songs[i], score=score) for i, score in items]
+                   for song_id, items in recs.items()}
         return SearchResult(query=query, terms=terms, results=results, model=self.model_name,
-                            took_ms=(time.perf_counter() - start) * 1000, candidates=len(self.retriever.song_ids))
+                            took_ms=(time.perf_counter() - start) * 1000, candidates=len(self.retriever.song_ids),
+                            related=related)
