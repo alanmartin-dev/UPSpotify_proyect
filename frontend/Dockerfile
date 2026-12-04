@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-# Vacío = MockMusicRepository. Con HttpMusicRepository: --build-arg VITE_API_BASE_URL=/
+# Vacío = datos mock. "/" = backend detrás de este nginx (/api → servicio api)
 ARG VITE_API_BASE_URL=
 RUN if [ -n "$VITE_API_BASE_URL" ]; then export VITE_API_BASE_URL; else unset VITE_API_BASE_URL; fi && npm run build
 

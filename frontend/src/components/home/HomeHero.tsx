@@ -76,7 +76,7 @@ export function HomeHero() {
             Cada una trae 3 recomendaciones extra que no están en el top-10.
           </p>
 
-          <div className="hero-in mt-6 max-w-xl" style={delay(210)}>
+          <div className="hero-in relative z-20 mt-6 max-w-xl" style={delay(210)}>
             <div className="rounded-2xl transition-shadow duration-300 ease-out focus-within:ring-1 focus-within:ring-accent/40 focus-within:shadow-2xl focus-within:shadow-accent/25">
               <SearchBar size="lg" showRecents />
             </div>

@@ -4,7 +4,7 @@ type SpeechEventLike = {
   results: ArrayLike<ArrayLike<{ transcript: string }>>;
 };
 
-type RecognitionLike = {
+export type RecognitionLike = {
   lang: string;
   interimResults: boolean;
   continuous: boolean;
@@ -15,9 +15,9 @@ type RecognitionLike = {
   onend: (() => void) | null;
 };
 
-type RecognitionCtor = new () => RecognitionLike;
+export type RecognitionCtor = new () => RecognitionLike;
 
-function getRecognitionCtor(): RecognitionCtor | undefined {
+export function getRecognitionCtor(): RecognitionCtor | undefined {
   if (typeof window === "undefined") return undefined;
   const candidate = window as unknown as {
     SpeechRecognition?: RecognitionCtor;
