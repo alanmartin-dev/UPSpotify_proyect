@@ -14,3 +14,6 @@ scripts/mermaid-config.json
 
 # Artefactos del modelo (se regeneran con app.cli index)
 models/
+
+# Resultados de experimentos (se regeneran con app.cli experiment; pesados para el zip)
+experiments/results/

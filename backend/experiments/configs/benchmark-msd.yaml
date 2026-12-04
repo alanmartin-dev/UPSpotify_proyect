@@ -1,0 +1,14 @@
+# Benchmark externo 2: Million Song Dataset — musiXmatch (letras, split de test) + Last.fm (similares, split de test).
+# Búsqueda de un elemento conocido y recomendación contra las canciones "similares" de Last.fm.
+name: benchmark-msd
+dataset: msd
+seed: 42
+repetitions: 5
+sample_queries: 1000          # canciones de las que salen las consultas (título, título + artista, palabras)
+bag_query_words: 6            # palabras de contenido por consulta (la letra no tiene orden: bolsa de palabras)
+sample_recommendations: 2000  # canciones semilla para evaluar las 3 recomendaciones
+lastfm_min_score: 0.0         # todo similar de Last.fm dentro del corpus cuenta como relevante
+paths:
+  mxm: data/raw/benchmarks/msd/mxm_dataset_test.txt.zip
+  matches: data/raw/benchmarks/msd/mxm_779k_matches.txt.zip
+  lastfm: data/raw/benchmarks/msd/lastfm_test.zip

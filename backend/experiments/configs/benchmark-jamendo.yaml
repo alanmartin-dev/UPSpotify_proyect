@@ -1,0 +1,12 @@
+# Benchmark externo 1: JamendoLyrics (Hugging Face jamendolyrics/jamendolyrics), subconjuntos es + en.
+# Búsqueda de un elemento conocido con el pipeline F2–F5, sola y con las 2100 canciones de UPSpotify como distractoras.
+name: benchmark-jamendo
+dataset: jamendo
+seed: 42
+repetitions: 5            # N para los tiempos (media ± desviación)
+languages: [es, en]
+min_verse_words: 6        # un verso es una línea con ≥ 6 palabras (igual que corpus-eval)
+short_verse_words: 4      # "verso corto": 4 palabras consecutivas de ese verso
+paths:
+  jamendo: data/raw/benchmarks/jamendo/metadata.jsonl
+  upspotify: data/canciones.csv

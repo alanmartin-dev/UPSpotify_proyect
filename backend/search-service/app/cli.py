@@ -334,6 +334,20 @@ def cmd_corpus_eval(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_experiment(args: argparse.Namespace) -> int:
+    from app.benchmarks.experiment import run_experiment
+
+    run_experiment(Path(args.config), Path(args.base))
+    return 0
+
+
+def cmd_benchmark_download(args: argparse.Namespace) -> int:
+    from app.benchmarks.download import download_all
+
+    download_all(Path(args.out))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli", description="UPSpotify search-service")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -426,6 +440,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="guardar el informe completo en JSON")
     p.add_argument("--models", default=MODELS_DIR)
     p.set_defaults(func=cmd_corpus_eval)
+
+    p = sub.add_parser("benchmark-download", help="F9: descarga JamendoLyrics y MSD (musiXmatch + Last.fm) y verifica sha256")
+    p.add_argument("--out", default="/workspace/data/raw/benchmarks")
+    p.set_defaults(func=cmd_benchmark_download)
+
+    p = sub.add_parser("experiment", help="F9: ejecuta un experimento reproducible desde su YAML")
+    p.add_argument("config")
+    p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
+    p.set_defaults(func=cmd_experiment)
 
     args = parser.parse_args(argv)
     return args.func(args)
