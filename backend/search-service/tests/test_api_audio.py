@@ -146,3 +146,13 @@ def test_a_transcriber_that_cannot_load_leaves_voice_off():
         raise RuntimeError("sin red para descargar el modelo")
 
     assert load_transcriber({}, broken) is None
+
+
+def test_audio_search_can_use_the_embedding_model():
+    from tests.test_embeddings import _service
+
+    service = build_search_service(SONGS, TextPreprocessor())
+    client = TestClient(create_app(service, FakeSearchLog(), cors_origins=[], transcriber=FakeTranscriber(),
+                                   embed_service=_service()[0]))
+    body = _post(client, model="embed").json()
+    assert body["meta"]["model"].startswith("embed-cosine") and body["transcription"] == "amor en la ciudad"

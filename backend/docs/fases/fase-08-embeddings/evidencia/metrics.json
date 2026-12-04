@@ -1,0 +1,530 @@
+{
+  "TF-IDF (literal 2)": {
+    "corpus": {
+      "título": {
+        "n": 2100,
+        "recall@1": 0.9438095238095238,
+        "recall@10": 1.0,
+        "mrr": 0.9691288737717308,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 2100,
+        "recall@1": 0.96,
+        "recall@10": 1.0,
+        "mrr": 0.9779960317460317,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 2055,
+        "recall@1": 0.8725060827250608,
+        "recall@10": 0.9708029197080292,
+        "mrr": 0.9110761753499069,
+        "no_encontrada": 0.00583941605839416
+      }
+    },
+    "otro idioma": {
+      "verso en el otro idioma": {
+        "n": 346,
+        "recall@1": 0.9075144508670521,
+        "recall@10": 0.9595375722543352,
+        "mrr": 0.9303870611622402,
+        "no_encontrada": 0.02601156069364162
+      }
+    },
+    "solo Jamendo": {
+      "título": {
+        "n": 40,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.9827044025157232,
+        "recall@10": 0.9968553459119497,
+        "mrr": 0.9880765199161425,
+        "no_encontrada": 0.0031446540880503146
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.800314465408805,
+        "recall@10": 0.949685534591195,
+        "mrr": 0.8542235018650114,
+        "no_encontrada": 0.04716981132075472
+      }
+    },
+    "Jamendo + 2100": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.925,
+        "recall@10": 1.0,
+        "mrr": 0.9625,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.9040880503144654,
+        "recall@10": 0.9779874213836478,
+        "mrr": 0.9325752055301989,
+        "no_encontrada": 0.0031446540880503146
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.5220125786163522,
+        "recall@10": 0.7421383647798742,
+        "mrr": 0.6025150186432843,
+        "no_encontrada": 0.04716981132075472
+      }
+    },
+    "por grupo (otro idioma)": {
+      "en→es": {
+        "n": 179,
+        "recall@1": 0.8938547486033519,
+        "recall@10": 0.9273743016759777,
+        "mrr": 0.906874803512859,
+        "no_encontrada": 0.0446927374301676
+      },
+      "es→en": {
+        "n": 167,
+        "recall@1": 0.9221556886227545,
+        "recall@10": 0.9940119760479041,
+        "mrr": 0.9555888223552893,
+        "no_encontrada": 0.005988023952095809
+      },
+      "todas": {
+        "n": 346,
+        "recall@1": 0.9075144508670521,
+        "recall@10": 0.9595375722543352,
+        "mrr": 0.9303870611622402,
+        "no_encontrada": 0.02601156069364162
+      }
+    },
+    "recomendacion mismo genero": {
+      "recomendaciones": 6300,
+      "mismo": 0.9995238095238095,
+      "azar": 0.3330157217722725
+    },
+    "umbral": {
+      "sin_relacion_max": 0.11007083775670341,
+      "sin_relacion_media": 0.06036193852409684,
+      "real_p05": 0.058869053020885805,
+      "real_p01": 0.006288626117189241
+    },
+    "consulta_ms": {
+      "media": 1.8223197819970665,
+      "desv": 0.03760660927961625
+    }
+  },
+  "MiniLM (BERT)": {
+    "corpus": {
+      "título": {
+        "n": 2100,
+        "recall@1": 0.5071428571428571,
+        "recall@10": 0.7123809523809523,
+        "mrr": 0.5810199260350263,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 2100,
+        "recall@1": 0.6442857142857142,
+        "recall@10": 0.8657142857142858,
+        "mrr": 0.7220577746425826,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 2055,
+        "recall@1": 0.1678832116788321,
+        "recall@10": 0.30364963503649633,
+        "mrr": 0.21518686376767682,
+        "no_encontrada": 0.004866180048661801
+      }
+    },
+    "otro idioma": {
+      "verso en el otro idioma": {
+        "n": 346,
+        "recall@1": 0.04335260115606936,
+        "recall@10": 0.11271676300578035,
+        "mrr": 0.07015763766979924,
+        "no_encontrada": 0.002890173410404624
+      }
+    },
+    "solo Jamendo": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.55,
+        "recall@10": 0.95,
+        "mrr": 0.6918984487734487,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 0.75,
+        "recall@10": 0.925,
+        "mrr": 0.8103819444444443,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.3223270440251572,
+        "recall@10": 0.7358490566037735,
+        "mrr": 0.4568456382249762,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.19811320754716982,
+        "recall@10": 0.6163522012578616,
+        "mrr": 0.32749217346256654,
+        "no_encontrada": 0.0
+      }
+    },
+    "Jamendo + 2100": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.35,
+        "recall@10": 0.5,
+        "mrr": 0.4043972071296486,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 0.575,
+        "recall@10": 0.675,
+        "mrr": 0.6180260687555094,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.1320754716981132,
+        "recall@10": 0.27672955974842767,
+        "mrr": 0.18353340806099347,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.05817610062893082,
+        "recall@10": 0.1289308176100629,
+        "mrr": 0.08652992483424102,
+        "no_encontrada": 0.0
+      }
+    },
+    "por grupo (otro idioma)": {
+      "en→es": {
+        "n": 179,
+        "recall@1": 0.027932960893854747,
+        "recall@10": 0.07262569832402235,
+        "mrr": 0.047861205189847315,
+        "no_encontrada": 0.0
+      },
+      "es→en": {
+        "n": 167,
+        "recall@1": 0.059880239520958084,
+        "recall@10": 0.15568862275449102,
+        "mrr": 0.09405620901058603,
+        "no_encontrada": 0.005988023952095809
+      },
+      "todas": {
+        "n": 346,
+        "recall@1": 0.04335260115606936,
+        "recall@10": 0.11271676300578035,
+        "mrr": 0.07015763766979924,
+        "no_encontrada": 0.002890173410404624
+      }
+    },
+    "recomendacion mismo genero": {
+      "recomendaciones": 6300,
+      "mismo": 1.0,
+      "azar": 0.3330157217722725
+    },
+    "umbral": {
+      "sin_relacion_max": 0.5447044372558594,
+      "sin_relacion_media": 0.33275614492595196,
+      "real_p05": 0.12655432224273683,
+      "real_p01": 0.0395905589312315
+    },
+    "consulta_ms": {
+      "media": 130.85991758599994,
+      "desv": 6.308755348470192
+    }
+  },
+  "Qwen3 · prompt canción": {
+    "corpus": {
+      "título": {
+        "n": 2100,
+        "recall@1": 0.8609523809523809,
+        "recall@10": 0.9661904761904762,
+        "mrr": 0.9009814679089818,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 2100,
+        "recall@1": 0.9261904761904762,
+        "recall@10": 0.9923809523809524,
+        "mrr": 0.9505617832697169,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 2055,
+        "recall@1": 0.2364963503649635,
+        "recall@10": 0.40389294403892945,
+        "mrr": 0.29301234044198965,
+        "no_encontrada": 0.0
+      }
+    },
+    "otro idioma": {
+      "verso en el otro idioma": {
+        "n": 346,
+        "recall@1": 0.1676300578034682,
+        "recall@10": 0.27167630057803466,
+        "mrr": 0.2048280177516905,
+        "no_encontrada": 0.0
+      }
+    },
+    "solo Jamendo": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.95,
+        "recall@10": 1.0,
+        "mrr": 0.975,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.4276729559748428,
+        "recall@10": 0.8254716981132075,
+        "mrr": 0.5555067691070591,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.2562893081761006,
+        "recall@10": 0.7169811320754716,
+        "mrr": 0.39738410301133825,
+        "no_encontrada": 0.0
+      }
+    },
+    "Jamendo + 2100": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.7,
+        "recall@10": 0.9,
+        "mrr": 0.7852404731117981,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 0.975,
+        "recall@10": 1.0,
+        "mrr": 0.98125,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.14150943396226415,
+        "recall@10": 0.2610062893081761,
+        "mrr": 0.1822884874847965,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.04716981132075472,
+        "recall@10": 0.11635220125786164,
+        "mrr": 0.0737961200805394,
+        "no_encontrada": 0.0
+      }
+    },
+    "por grupo (otro idioma)": {
+      "en→es": {
+        "n": 179,
+        "recall@1": 0.24581005586592178,
+        "recall@10": 0.3407821229050279,
+        "mrr": 0.28238917307460554,
+        "no_encontrada": 0.0
+      },
+      "es→en": {
+        "n": 167,
+        "recall@1": 0.08383233532934131,
+        "recall@10": 0.19760479041916168,
+        "mrr": 0.12169360575886529,
+        "no_encontrada": 0.0
+      },
+      "todas": {
+        "n": 346,
+        "recall@1": 0.1676300578034682,
+        "recall@10": 0.27167630057803466,
+        "mrr": 0.2048280177516905,
+        "no_encontrada": 0.0
+      }
+    },
+    "recomendacion mismo genero": {
+      "recomendaciones": 6300,
+      "mismo": 1.0,
+      "azar": 0.3330157217722725
+    },
+    "umbral": {
+      "sin_relacion_max": 0.49810314178466797,
+      "sin_relacion_media": 0.4125804305076599,
+      "real_p05": 0.30444315671920774,
+      "real_p01": 0.26054984867572784
+    },
+    "consulta_ms": {
+      "media": 335.28994682600023,
+      "desv": 0.9661243499670634
+    }
+  },
+  "Qwen3 · sin instrucción": {
+    "corpus": {
+      "título": {
+        "n": 2100,
+        "recall@1": 0.5333333333333333,
+        "recall@10": 0.7719047619047619,
+        "mrr": 0.617739931741196,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 2100,
+        "recall@1": 0.8080952380952381,
+        "recall@10": 0.9414285714285714,
+        "mrr": 0.8571966329995147,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 2055,
+        "recall@1": 0.18491484184914841,
+        "recall@10": 0.30121654501216544,
+        "mrr": 0.22749519745301786,
+        "no_encontrada": 0.0
+      }
+    },
+    "otro idioma": {
+      "verso en el otro idioma": {
+        "n": 346,
+        "recall@1": 0.18208092485549132,
+        "recall@10": 0.28901734104046245,
+        "mrr": 0.22023134902625977,
+        "no_encontrada": 0.0
+      }
+    },
+    "solo Jamendo": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.925,
+        "recall@10": 1.0,
+        "mrr": 0.9583333333333333,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.36792452830188677,
+        "recall@10": 0.7908805031446541,
+        "mrr": 0.49923914974345174,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.21226415094339623,
+        "recall@10": 0.6022012578616353,
+        "mrr": 0.3366243935411446,
+        "no_encontrada": 0.0
+      }
+    },
+    "Jamendo + 2100": {
+      "título": {
+        "n": 40,
+        "recall@1": 0.4,
+        "recall@10": 0.65,
+        "mrr": 0.5089728330440376,
+        "no_encontrada": 0.0
+      },
+      "título + artista": {
+        "n": 40,
+        "recall@1": 0.75,
+        "recall@10": 0.95,
+        "mrr": 0.821620670995671,
+        "no_encontrada": 0.0
+      },
+      "verso": {
+        "n": 636,
+        "recall@1": 0.12264150943396226,
+        "recall@10": 0.2138364779874214,
+        "mrr": 0.1597580234255477,
+        "no_encontrada": 0.0
+      },
+      "verso corto (4 palabras)": {
+        "n": 636,
+        "recall@1": 0.0330188679245283,
+        "recall@10": 0.0959119496855346,
+        "mrr": 0.055538513415657555,
+        "no_encontrada": 0.0
+      }
+    },
+    "por grupo (otro idioma)": {
+      "en→es": {
+        "n": 179,
+        "recall@1": 0.20670391061452514,
+        "recall@10": 0.26256983240223464,
+        "mrr": 0.2298881336830068,
+        "no_encontrada": 0.0
+      },
+      "es→en": {
+        "n": 167,
+        "recall@1": 0.15568862275449102,
+        "recall@10": 0.31736526946107785,
+        "mrr": 0.20988066367561473,
+        "no_encontrada": 0.0
+      },
+      "todas": {
+        "n": 346,
+        "recall@1": 0.18208092485549132,
+        "recall@10": 0.28901734104046245,
+        "mrr": 0.22023134902625977,
+        "no_encontrada": 0.0
+      }
+    },
+    "recomendacion mismo genero": {
+      "recomendaciones": 6300,
+      "mismo": 1.0,
+      "azar": 0.3330157217722725
+    },
+    "umbral": {
+      "sin_relacion_max": 0.5266668796539307,
+      "sin_relacion_media": 0.443611778318882,
+      "real_p05": 0.26699106097221376,
+      "real_p01": 0.21254664540290832
+    },
+    "consulta_ms": {
+      "media": 266.3698078919988,
+      "desv": 1.9388049458303076
+    }
+  }
+}

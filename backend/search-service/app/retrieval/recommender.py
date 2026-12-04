@@ -10,20 +10,22 @@ qué grupo se busca antes (la lista final se muestra por coseno ↓), para que u
 
 import numpy as np
 
-from app.retrieval.tfidf import TfidfIndex
 
 
 class TfidfRecommender:
-    def __init__(self, index: TfidfIndex, genres: dict[int, str] | None = None):
+    def __init__(self, index, genres: dict[int, str] | None = None):  # TfidfIndex o EmbeddingIndex
         self.index = index
         self.genres = genres
         self._ids = np.asarray(index.song_ids)
         self._row = {song_id: row for row, song_id in enumerate(index.song_ids)}
 
     def similar(self, song_id: int) -> np.ndarray:
-        """Coseno de la canción con todas las del corpus (orden de song_ids)."""
-        m = self.index.matrix
-        return np.clip((m @ m.getrow(self._row[song_id]).T).toarray().ravel(), 0.0, 1.0)
+        """Coseno de la canción con todas las del corpus (orden de song_ids).
+        Sirve igual para la matriz TF-IDF (dispersa) y para la de embeddings (densa, F8)."""
+        m, row = self.index.matrix, self._row[song_id]
+        if isinstance(m, np.ndarray):
+            return np.clip(m @ m[row], 0.0, 1.0).astype(float)
+        return np.clip((m @ m.getrow(row).T).toarray().ravel(), 0.0, 1.0)
 
     def recommend(self, top_ids: list[int], k: int = 3) -> dict[int, list[tuple[int, float]]]:
         used = set(top_ids)

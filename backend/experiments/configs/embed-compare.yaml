@@ -1,0 +1,34 @@
+# F8: TF-IDF (literal 2) vs embeddings. MiniLM = BERT (comparación), Qwen3-Embedding-0.6B = LLM (el bono).
+# Mismas consultas que la F5b/F9: corpus (título, título + artista, verso), los 346 versos en el otro idioma
+# de su canción, JamendoLyrics es/en solo y con las 2100 como distractoras.
+name: embed-compare
+seed: 42
+repetitions: 5            # N para los tiempos de consulta (media ± desviación)
+batch: 4                  # lote al codificar las canciones de Jamendo
+languages: [es, en]
+min_verse_words: 6
+short_verse_words: 4
+paths:
+  jamendo: data/raw/benchmarks/jamendo/metadata.jsonl
+models:
+  - {key: minilm, label: "MiniLM (BERT)"}
+  - {key: qwen3, label: "Qwen3 · prompt canción", prompt: song}
+  - {key: qwen3, label: "Qwen3 · sin instrucción", prompt: none}
+# Consultas sin relación con ninguna canción: su mejor coseno marca el umbral `min_score`.
+out_of_domain:
+  - receta de lasaña con espinacas y queso ricotta
+  - cómo cambiar el aceite del motor de un auto
+  - horario del banco el sábado por la mañana
+  - teorema de pitágoras explicado para niños
+  - precio del dólar hoy en el mercado
+  - instrucciones para armar una mesa de ikea
+  - síntomas de la gripe y cómo tratarla
+  - tabla periódica de los elementos químicos
+  - how to file a tax return online
+  - best way to repot a cactus plant
+  - quarterly earnings report of a tech company
+  - python list comprehension syntax example
+  - weather forecast for tomorrow in london
+  - asdfgh qwerty zxcvb
+  - lorem ipsum dolor sit amet
+  - 12345 67890

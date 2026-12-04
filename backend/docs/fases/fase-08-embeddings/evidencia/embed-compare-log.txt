@@ -1,0 +1,54 @@
+experimento embed-compare · seed=42 · corpus 2100 canciones · Jamendo 40 · corpus: 6255 consultas · otro idioma: 346 consultas · jamendo: 1352 consultas
+  [TF-IDF (literal 2)] corpus          título                     n=2100  R@1=0.944  R@10=1.000  MRR=0.969  no encontrada=0.000
+  [TF-IDF (literal 2)] corpus          título + artista           n=2100  R@1=0.960  R@10=1.000  MRR=0.978  no encontrada=0.000
+  [TF-IDF (literal 2)] corpus          verso                      n=2055  R@1=0.873  R@10=0.971  MRR=0.911  no encontrada=0.006
+  [TF-IDF (literal 2)] otro idioma     verso en el otro idioma    n= 346  R@1=0.908  R@10=0.960  MRR=0.930  no encontrada=0.026
+  [TF-IDF (literal 2)] solo Jamendo    título                     n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [TF-IDF (literal 2)] solo Jamendo    título + artista           n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [TF-IDF (literal 2)] solo Jamendo    verso                      n= 636  R@1=0.983  R@10=0.997  MRR=0.988  no encontrada=0.003
+  [TF-IDF (literal 2)] solo Jamendo    verso corto (4 palabras)   n= 636  R@1=0.800  R@10=0.950  MRR=0.854  no encontrada=0.047
+  [TF-IDF (literal 2)] Jamendo + 2100  título                     n=  40  R@1=0.925  R@10=1.000  MRR=0.963  no encontrada=0.000
+  [TF-IDF (literal 2)] Jamendo + 2100  título + artista           n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [TF-IDF (literal 2)] Jamendo + 2100  verso                      n= 636  R@1=0.904  R@10=0.978  MRR=0.933  no encontrada=0.003
+  [TF-IDF (literal 2)] Jamendo + 2100  verso corto (4 palabras)   n= 636  R@1=0.522  R@10=0.742  MRR=0.603  no encontrada=0.047
+  [TF-IDF (literal 2)] recomendación mismo género 100.0% · sin relación máx 0.110 · verso real p05 0.059 · consulta 1.8 ± 0.0 ms
+  [MiniLM (BERT)] corpus          título                     n=2100  R@1=0.507  R@10=0.712  MRR=0.581  no encontrada=0.000
+  [MiniLM (BERT)] corpus          título + artista           n=2100  R@1=0.644  R@10=0.866  MRR=0.722  no encontrada=0.000
+  [MiniLM (BERT)] corpus          verso                      n=2055  R@1=0.168  R@10=0.304  MRR=0.215  no encontrada=0.005
+  [MiniLM (BERT)] otro idioma     verso en el otro idioma    n= 346  R@1=0.043  R@10=0.113  MRR=0.070  no encontrada=0.003
+  [MiniLM (BERT)] solo Jamendo    título                     n=  40  R@1=0.550  R@10=0.950  MRR=0.692  no encontrada=0.000
+  [MiniLM (BERT)] solo Jamendo    título + artista           n=  40  R@1=0.750  R@10=0.925  MRR=0.810  no encontrada=0.000
+  [MiniLM (BERT)] solo Jamendo    verso                      n= 636  R@1=0.322  R@10=0.736  MRR=0.457  no encontrada=0.000
+  [MiniLM (BERT)] solo Jamendo    verso corto (4 palabras)   n= 636  R@1=0.198  R@10=0.616  MRR=0.327  no encontrada=0.000
+  [MiniLM (BERT)] Jamendo + 2100  título                     n=  40  R@1=0.350  R@10=0.500  MRR=0.404  no encontrada=0.000
+  [MiniLM (BERT)] Jamendo + 2100  título + artista           n=  40  R@1=0.575  R@10=0.675  MRR=0.618  no encontrada=0.000
+  [MiniLM (BERT)] Jamendo + 2100  verso                      n= 636  R@1=0.132  R@10=0.277  MRR=0.184  no encontrada=0.000
+  [MiniLM (BERT)] Jamendo + 2100  verso corto (4 palabras)   n= 636  R@1=0.058  R@10=0.129  MRR=0.087  no encontrada=0.000
+  [MiniLM (BERT)] recomendación mismo género 100.0% · sin relación máx 0.545 · verso real p05 0.127 · consulta 130.9 ± 6.3 ms
+  [Qwen3 · prompt canción] corpus          título                     n=2100  R@1=0.861  R@10=0.966  MRR=0.901  no encontrada=0.000
+  [Qwen3 · prompt canción] corpus          título + artista           n=2100  R@1=0.926  R@10=0.992  MRR=0.951  no encontrada=0.000
+  [Qwen3 · prompt canción] corpus          verso                      n=2055  R@1=0.236  R@10=0.404  MRR=0.293  no encontrada=0.000
+  [Qwen3 · prompt canción] otro idioma     verso en el otro idioma    n= 346  R@1=0.168  R@10=0.272  MRR=0.205  no encontrada=0.000
+  [Qwen3 · prompt canción] solo Jamendo    título                     n=  40  R@1=0.950  R@10=1.000  MRR=0.975  no encontrada=0.000
+  [Qwen3 · prompt canción] solo Jamendo    título + artista           n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [Qwen3 · prompt canción] solo Jamendo    verso                      n= 636  R@1=0.428  R@10=0.825  MRR=0.556  no encontrada=0.000
+  [Qwen3 · prompt canción] solo Jamendo    verso corto (4 palabras)   n= 636  R@1=0.256  R@10=0.717  MRR=0.397  no encontrada=0.000
+  [Qwen3 · prompt canción] Jamendo + 2100  título                     n=  40  R@1=0.700  R@10=0.900  MRR=0.785  no encontrada=0.000
+  [Qwen3 · prompt canción] Jamendo + 2100  título + artista           n=  40  R@1=0.975  R@10=1.000  MRR=0.981  no encontrada=0.000
+  [Qwen3 · prompt canción] Jamendo + 2100  verso                      n= 636  R@1=0.142  R@10=0.261  MRR=0.182  no encontrada=0.000
+  [Qwen3 · prompt canción] Jamendo + 2100  verso corto (4 palabras)   n= 636  R@1=0.047  R@10=0.116  MRR=0.074  no encontrada=0.000
+  [Qwen3 · prompt canción] recomendación mismo género 100.0% · sin relación máx 0.498 · verso real p05 0.304 · consulta 335.3 ± 1.0 ms
+  [Qwen3 · sin instrucción] corpus          título                     n=2100  R@1=0.533  R@10=0.772  MRR=0.618  no encontrada=0.000
+  [Qwen3 · sin instrucción] corpus          título + artista           n=2100  R@1=0.808  R@10=0.941  MRR=0.857  no encontrada=0.000
+  [Qwen3 · sin instrucción] corpus          verso                      n=2055  R@1=0.185  R@10=0.301  MRR=0.227  no encontrada=0.000
+  [Qwen3 · sin instrucción] otro idioma     verso en el otro idioma    n= 346  R@1=0.182  R@10=0.289  MRR=0.220  no encontrada=0.000
+  [Qwen3 · sin instrucción] solo Jamendo    título                     n=  40  R@1=0.925  R@10=1.000  MRR=0.958  no encontrada=0.000
+  [Qwen3 · sin instrucción] solo Jamendo    título + artista           n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [Qwen3 · sin instrucción] solo Jamendo    verso                      n= 636  R@1=0.368  R@10=0.791  MRR=0.499  no encontrada=0.000
+  [Qwen3 · sin instrucción] solo Jamendo    verso corto (4 palabras)   n= 636  R@1=0.212  R@10=0.602  MRR=0.337  no encontrada=0.000
+  [Qwen3 · sin instrucción] Jamendo + 2100  título                     n=  40  R@1=0.400  R@10=0.650  MRR=0.509  no encontrada=0.000
+  [Qwen3 · sin instrucción] Jamendo + 2100  título + artista           n=  40  R@1=0.750  R@10=0.950  MRR=0.822  no encontrada=0.000
+  [Qwen3 · sin instrucción] Jamendo + 2100  verso                      n= 636  R@1=0.123  R@10=0.214  MRR=0.160  no encontrada=0.000
+  [Qwen3 · sin instrucción] Jamendo + 2100  verso corto (4 palabras)   n= 636  R@1=0.033  R@10=0.096  MRR=0.056  no encontrada=0.000
+  [Qwen3 · sin instrucción] recomendación mismo género 100.0% · sin relación máx 0.527 · verso real p05 0.267 · consulta 266.4 ± 1.9 ms
+resultados → /workspace/experiments/results/embed-compare/20261204T194724Z
