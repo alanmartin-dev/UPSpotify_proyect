@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.domain.models import Lyrics, Query, SearchLogEntry, SongRecord, TrackMeta
+from app.domain.models import Lyrics, Query, SearchLogEntry, SongRecord, TrackMeta, Transcription
 
 
 class MusicSource(Protocol):
@@ -41,3 +41,11 @@ class Recommender(Protocol):
 
 class SearchLog(Protocol):
     def record(self, entry: SearchLogEntry) -> None: ...
+
+
+class Transcriber(Protocol):
+    """Reconocimiento de voz: bytes de un audio (wav, mp3, m4a, webm…) → texto. ValueError si no se puede leer."""
+
+    model_name: str
+
+    def transcribe(self, audio: bytes) -> Transcription: ...

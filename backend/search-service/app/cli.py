@@ -347,6 +347,13 @@ def cmd_experiment(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_voice_eval(args: argparse.Namespace) -> int:
+    from app.benchmarks.voice import run_voice_eval
+
+    run_voice_eval(Path(args.config), Path(args.base))
+    return 0
+
+
 def cmd_benchmark_download(args: argparse.Namespace) -> int:
     from app.benchmarks.download import download_all
 
@@ -456,6 +463,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("config")
     p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
     p.set_defaults(func=cmd_experiment)
+
+    p = sub.add_parser("voice-eval", help="F7: fragmentos de iTunes → Whisper → búsqueda (top 1 / top 10 / tiempos)")
+    p.add_argument("config")
+    p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
+    p.set_defaults(func=cmd_voice_eval)
 
     args = parser.parse_args(argv)
     return args.func(args)

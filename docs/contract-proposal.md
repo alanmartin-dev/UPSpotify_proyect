@@ -24,21 +24,26 @@ POST /api/search { "query": "...", "topK": 10, "relatedK": 3, "model": "embed" }
 ```
 `meta.model` indica el modelo usado (`"tfidf-cosine"` o `"qwen3-embedding-0.6b-cosine"`).
 
-## 3. Búsqueda por voz (bono 5)
+## 3. Búsqueda por voz (bono 5) — implementado en la F7
 
-El PDF pide buscar "tomando como entrada un fragmento de una canción" con speech recognition. El reconocimiento del navegador funciona mal con música, así que se propone transcribir en el backend con Whisper:
+El PDF pide buscar "tomando como entrada un fragmento de una canción" con speech recognition. El reconocimiento del navegador funciona mal con música, así que se transcribe en el backend con Whisper (`small`):
 ```
 POST /api/search/audio
 Content-Type: multipart/form-data
-  file: <audio webm/wav/mp3, ≤ 30 s>
-  model: tfidf | embed   (opcional)
-  topK, relatedK         (opcionales)
+  file: <audio webm/wav/mp3/m4a, ≤ 10 MB (≈ 30 s alcanza)>
+  topK, relatedK, genre  (opcionales, mismos límites que /api/search)
 ```
 Respuesta: el mismo `SearchResponse` más:
 ```ts
-transcription?: string;   // texto reconocido, para mostrarlo al usuario
+transcription: string;      // texto reconocido, para mostrarlo al usuario ("" si no entendió nada → noMatch)
+meta.transcriber: string;   // "whisper-small"
+meta.language: "es" | "en" | null;
+meta.transcribeMs: number;  // tarda segundos (≈ 4 s por 10 s de audio en CPU): mostrar un estado "escuchando…"
+meta.audioSeconds: number;
 ```
-Frontend: grabar con `MediaRecorder` desde `VoiceButton` y enviar el blob.
+Errores: `400` archivo vacío · `413` más de 10 MB · `422` no es audio, género desconocido o campos inválidos · `503` la voz no está disponible (la búsqueda por texto sigue funcionando). `GET /api/health` trae `voice: "whisper-small" | null` para mostrar u ocultar el micrófono.
+
+Frontend: grabar con `MediaRecorder` desde `VoiceButton` y enviar el blob como `file` (probado con webm/opus de 10 s: transcribe en ≈ 4 s y encuentra la canción).
 
 ## 4. Solo resultados con relación real (cambia "exactamente topK")
 

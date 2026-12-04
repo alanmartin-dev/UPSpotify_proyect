@@ -10,7 +10,7 @@ import psutil
 
 PACKAGES = (
     "sqlalchemy", "psycopg", "pgvector", "numpy", "scipy", "nltk", "langdetect",
-    "fastapi", "sentence-transformers", "torch", "faster-whisper",
+    "fastapi", "uvicorn", "sentence-transformers", "torch", "faster-whisper", "ctranslate2", "av",
 )
 
 
