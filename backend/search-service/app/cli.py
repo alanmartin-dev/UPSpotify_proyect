@@ -347,6 +347,53 @@ def cmd_experiment(args: argparse.Namespace) -> int:
     return 0
 
 
+def make_embed_search_service(key: str = "qwen3", min_score: float | None = None):
+    """El mismo proceso del literal 2 (top k por coseno + recomendaciones), con los embeddings de `key` (F8)."""
+    from app.embeddings.index import EmbeddingRetriever
+    from app.embeddings.model import MODELS, load_embedder
+    from app.embeddings.store import load_index
+    from app.infra.db import make_engine
+    from app.infra.repositories import PostgresSongRepository
+    from app.nlp.preprocess import TextPreprocessor
+    from app.retrieval.recommender import TfidfRecommender
+    from app.retrieval.snippet import SnippetExtractor
+    from app.services.search_service import SearchService
+
+    spec = MODELS[key]
+    engine = make_engine()
+    index = load_index(engine, spec.hf_id)  # LookupError si faltan vectores (antes de cargar el modelo)
+    songs, pp = PostgresSongRepository(engine), TextPreprocessor()
+    retriever = EmbeddingRetriever(index, load_embedder(key), min_score=spec.min_score if min_score is None else min_score)
+    return SearchService(retriever, pp, songs, SnippetExtractor(pp), model_name=f"embed-cosine · {spec.hf_id.split('/')[-1]}",
+                         recommender=TfidfRecommender(index, genres=songs.genres()))
+
+
+def cmd_embed(args: argparse.Namespace) -> int:
+    import time
+
+    from app.embeddings.model import load_embedder
+    from app.embeddings.store import build_embeddings
+    from app.infra.db import init_db, make_engine
+
+    engine = make_engine()
+    init_db(engine)
+    t0 = time.perf_counter()
+    embedder = load_embedder(args.model)
+    print(f"modelo {embedder.model_name} cargado en {time.perf_counter() - t0:.1f} s (máx. {embedder.max_tokens} tokens)",
+          flush=True)
+    out = build_embeddings(engine, embedder, batch_size=args.batch, log=lambda m: print(m, flush=True))
+    print(f"song_embeddings ({out['model']}): total={out['total']} calculadas={out['computed']} "
+          f"sin cambios={out['skipped']} · {(time.perf_counter() - t0) / 60:.1f} min")
+    return 0
+
+
+def cmd_embed_eval(args: argparse.Namespace) -> int:
+    from app.benchmarks.embed_eval import run_embed_eval
+
+    run_embed_eval(Path(args.config), Path(args.base))
+    return 0
+
+
 def cmd_voice_eval(args: argparse.Namespace) -> int:
     from app.benchmarks.voice import run_voice_eval
 
@@ -464,10 +511,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
     p.set_defaults(func=cmd_experiment)
 
+    p = sub.add_parser("embed", help="F8: vectores de las canciones con un modelo de embeddings → song_embeddings")
+    p.add_argument("--model", default="qwen3", help="qwen3 (LLM, el del bono) | minilm (BERT, comparación)")
+    p.add_argument("--batch", type=int, default=4)
+    p.set_defaults(func=cmd_embed)
+
     p = sub.add_parser("voice-eval", help="F7: fragmentos de iTunes → Whisper → búsqueda (top 1 / top 10 / tiempos)")
     p.add_argument("config")
     p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
     p.set_defaults(func=cmd_voice_eval)
+
+    p = sub.add_parser("embed-eval", help="F8: TF-IDF vs MiniLM vs Qwen3 con las mismas consultas (top 1/10, umbral, tiempos)")
+    p.add_argument("config")
+    p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
+    p.set_defaults(func=cmd_embed_eval)
 
     args = parser.parse_args(argv)
     return args.func(args)

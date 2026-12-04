@@ -1,0 +1,37 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_embeddings.py ___________________
+ImportError while importing test module '/workspace/search-service/tests/test_embeddings.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_embeddings.py:12: in <module>
+    from app.embeddings.index import EmbeddingIndex, EmbeddingRetriever, embedding_text
+E   ModuleNotFoundError: No module named 'app.embeddings'
+________________ ERROR collecting tests/test_embedding_store.py ________________
+ImportError while importing test module '/workspace/search-service/tests/test_embedding_store.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_embedding_store.py:10: in <module>
+    from app.embeddings.index import EmbeddingIndex
+E   ModuleNotFoundError: No module named 'app.embeddings'
+=========================== short test summary info ============================
+ERROR tests/test_embeddings.py
+ERROR tests/test_embedding_store.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.39s
+
+=========================== short test summary info ============================
+FAILED tests/test_embeddings.py::test_model_embed_answers_with_the_same_contract_and_its_model_name
+FAILED tests/test_embeddings.py::test_default_model_is_still_tfidf - TypeErro...
+FAILED tests/test_embeddings.py::test_unknown_model_is_a_422_and_missing_embed_is_a_503
+FAILED tests/test_embeddings.py::test_embed_searches_are_logged_with_their_model
+FAILED tests/test_embeddings.py::test_health_lists_the_available_models - Typ...
+FAILED tests/test_api_audio.py::test_audio_search_can_use_the_embedding_model
+6 failed, 25 passed in 5.49s
+

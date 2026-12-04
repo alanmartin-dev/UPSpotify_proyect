@@ -42,6 +42,8 @@ services:
       HF_HOME: /workspace/models/hf
       WHISPER_MODEL: ${WHISPER_MODEL:-small}
       WHISPER_VAD: ${WHISPER_VAD:-0}
+      EMBED_MODEL: ${EMBED_MODEL:-qwen3}
+      EMBED_MIN_SCORE: ${EMBED_MIN_SCORE:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
     working_dir: /workspace/search-service
     volumes:
