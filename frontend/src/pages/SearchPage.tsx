@@ -94,7 +94,7 @@ export function SearchPage() {
             className="shrink-0 self-start sm:self-auto"
           >
             <Play className="h-4 w-4 fill-current" />
-            Reproducir top 10
+            Reproducir top {data.results.length}
           </Button>
         )}
       </div>
@@ -128,7 +128,21 @@ export function SearchPage() {
         </div>
       )}
 
-      {data && (
+      {data && (data.meta.noMatch || data.results.length === 0) && (
+        <div className="mt-6 rounded-2xl border border-line/70 bg-surface/50 p-8 text-center">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-elevated text-highlight">
+            <Search className="h-5 w-5" />
+          </div>
+          <p className="mt-4 text-base font-semibold">
+            {data.meta.message ?? "No se encontraron canciones relacionadas"}
+          </p>
+          <p className="mt-1.5 text-sm text-muted">
+            Prueba con otro título, artista, género (rock, hiphop, electronic) o un verso de la letra.
+          </p>
+        </div>
+      )}
+
+      {data && !data.meta.noMatch && data.results.length > 0 && (
         <ol className="mt-5 space-y-1.5">
           {data.results.map((ranked, index) => (
             <TrackRow
@@ -144,7 +158,7 @@ export function SearchPage() {
         </ol>
       )}
 
-      {data && (
+      {data && !data.meta.noMatch && data.results.length > 0 && (
         <p className="mt-5 text-center text-[11px] leading-relaxed text-muted/60">
           Similitud coseno normalizada. Los resultados y sus relacionados no comparten canciones.
         </p>

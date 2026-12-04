@@ -15,23 +15,26 @@ export type Track = {
 export type RankedTrack = {
   track: Track;
   score: number;
+  snippet?: string;
 };
 
 export type SearchMeta = {
   model: string;
   tookMs: number;
   candidates: number;
+  noMatch?: boolean;
+  message?: string;
 };
 
 export type SearchResponse = {
   query: string;
-  /** Exactamente 10, ordenadas de mayor a menor similitud. */
+  /** Hasta 10 canciones con similitud > 0, ordenadas de mayor a menor. */
   results: RankedTrack[];
-  /** trackId -> exactamente 3 relacionadas, fuera del top-10. */
+  /** trackId -> hasta 3 relacionadas, fuera del top-10. */
   related: Record<string, RankedTrack[]>;
   meta: SearchMeta;
 };
 
 export interface MusicRepository {
-  search(query: string): Promise<SearchResponse>;
+  search(query: string, genre?: string): Promise<SearchResponse>;
 }

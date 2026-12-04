@@ -1,19 +1,15 @@
+import { HttpMusicRepository } from "@/services/http/httpMusicRepository";
 import { MockMusicRepository } from "@/services/mock/mockMusicRepository";
 import type { MusicRepository } from "@/services/types";
 
-const baseUrl = import.meta.env.VITE_API_BASE_URL as string | undefined;
+const baseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
 
 /**
  * Punto único de conexión con los datos.
  *
- * Hoy usa el mock. Cuando exista el backend, basta con definir
- * VITE_API_BASE_URL y crear HttpMusicRepository: los componentes no cambian.
+ * Si VITE_API_BASE_URL está definido (ej. http://localhost:8000), habla con el backend real.
+ * Si está vacío, usa MockMusicRepository para que el prototipo funcione sin backend.
  */
-export const musicRepository: MusicRepository = new MockMusicRepository();
-
-if (baseUrl) {
-  // Intencionalmente visible: recuerda que el mock sigue activo hasta conectar el back.
-  console.info(
-    `[UPSpotify] VITE_API_BASE_URL definido (${baseUrl}), pero el prototipo usa MockMusicRepository.`,
-  );
-}
+export const musicRepository: MusicRepository = baseUrl
+  ? new HttpMusicRepository(baseUrl)
+  : new MockMusicRepository();

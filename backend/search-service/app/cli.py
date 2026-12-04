@@ -165,9 +165,9 @@ def cmd_index(args: argparse.Namespace) -> int:
 
     t0 = time.perf_counter()
     r = build_index(make_engine(), Path(args.out))
-    print(f"Índices TF-IDF → {args.out}/tfidf y tfidf_title (.npz + .json)")
-    print(f"  canciones={r['n_docs']}  términos={r['n_terms']}  valores no nulos={r['nnz']}  "
-          f"densidad={r['density']:.4%}  pendientes de preprocesar={r['pending_preprocess']}")
+    print(f"Índices TF-IDF → {args.out}/tfidf, tfidf_title, tfidf_char (.npz + .json) y exact_texts.json")
+    print(f"  canciones={r['n_docs']}  términos={r['n_terms']}  char_ngrams={r['n_char_terms']}  "
+          f"valores no nulos={r['nnz']}  densidad={r['density']:.4%}  pendientes={r['pending_preprocess']}")
     print(f"  corpus sha256={r['corpus_sha256'][:16]}…  tiempo={(time.perf_counter() - t0) * 1000:.0f} ms")
     return 0
 
@@ -209,12 +209,25 @@ def cmd_tfidf_report(args: argparse.Namespace) -> int:
 
 
 def make_tfidf_search_service(models_dir: str = MODELS_DIR):
-    """Composición de dependencias de la búsqueda TF-IDF (el único lugar que conoce las clases concretas)."""
+    """Composición de dependencias de la búsqueda (el único lugar que conoce las clases concretas).
+
+    Si existen los artefactos híbridos (`tfidf_char.npz` y `exact_texts.json`), usa HybridRetriever
+    (0.75 letra 1-2 gramas + 0.25 título/artista char 3-5 gramas + 0.20 frase exacta).
+    En caso contrario, cae limpiamente a TitleBoostedRetriever hasta que se ejecute `cli index`.
+    """
     from app.infra.db import make_engine
     from app.infra.repositories import PostgresSongRepository
     from app.nlp.preprocess import TextPreprocessor
-    from app.retrieval.snippet import SnippetExtractor
+    from app.retrieval.hybrid import (
+        DEFAULT_EXACT_BONUS,
+        DEFAULT_W_CHAR,
+        DEFAULT_W_WORD,
+        EXACT_TEXTS_FILE,
+        HybridRetriever,
+        load_exact_texts,
+    )
     from app.retrieval.recommender import TfidfRecommender
+    from app.retrieval.snippet import SnippetExtractor
     from app.retrieval.tfidf import TfidfIndex
     from app.retrieval.title_boost import DEFAULT_ALPHA, TitleBoostedRetriever
     from app.services.search_service import SearchService
@@ -222,10 +235,18 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     pp = TextPreprocessor()
     models, songs = Path(models_dir), PostgresSongRepository(make_engine())
     document = TfidfIndex.load(models)
-    retriever = TitleBoostedRetriever(document, TfidfIndex.load(models, name="tfidf_title"), alpha=DEFAULT_ALPHA)
-    recommender = TfidfRecommender(document, genres=songs.genres())
-    return SearchService(retriever, pp, songs, SnippetExtractor(pp),
-                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=recommender)
+    if (models / "tfidf_char.npz").exists() and (models / EXACT_TEXTS_FILE).exists():
+        char_index = TfidfIndex.load(models, name="tfidf_char")
+        _, exact_texts = load_exact_texts(models)
+        retriever = HybridRetriever(document, char_index, exact_texts=exact_texts)
+        model_name = (
+            f"hybrid-lexical · word={DEFAULT_W_WORD} · char3-5={DEFAULT_W_CHAR} · exact=+{DEFAULT_EXACT_BONUS}"
+        )
+    else:
+        retriever = TitleBoostedRetriever(document, TfidfIndex.load(models, name="tfidf_title"), alpha=DEFAULT_ALPHA)
+        model_name = f"tfidf-cosine · título α={DEFAULT_ALPHA}"
+    recommender = TfidfRecommender(document, genres=songs.genres(), artists=songs.artists(), max_per_artist=1)
+    return SearchService(retriever, pp, songs, SnippetExtractor(pp), model_name=model_name, recommender=recommender)
 
 
 def cmd_search(args: argparse.Namespace) -> int:

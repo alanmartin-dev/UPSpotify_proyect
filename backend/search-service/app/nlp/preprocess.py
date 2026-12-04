@@ -41,6 +41,21 @@ def normalize(text: str) -> str:
     return text.strip()
 
 
+def char_ngrams(text: str, min_n: int = 3, max_n: int = 5) -> list[str]:
+    """N-gramas de caracteres (3-5) por palabra (estilo char_wb), tolerantes a typos y símbolos."""
+    norm = normalize(text)
+    if not norm:
+        return []
+    grams: list[str] = []
+    for token in norm.split():
+        padded = f" {token} "
+        length = len(padded)
+        for n in range(min_n, max_n + 1):
+            if length >= n:
+                grams.extend(padded[i : i + n] for i in range(length - n + 1))
+    return grams
+
+
 def document_text(title: str, artist: str, lyrics: str) -> str:
     """Texto que representa a una canción en el modelo vectorial."""
     return f"{title}\n{artist}\n{lyrics}"
