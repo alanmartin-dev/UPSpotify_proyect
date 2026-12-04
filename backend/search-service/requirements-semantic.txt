@@ -1,0 +1,5 @@
+# Dependencias opcionales para F8 (embeddings semánticos SBERT en CPU).
+# Instalar en Docker o entorno local con: pip install -r requirements-semantic.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers

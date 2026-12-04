@@ -20,18 +20,27 @@ class TfidfRecommender:
         genres: dict[int, str] | None = None,
         artists: dict[int, str] | None = None,
         max_per_artist: int | None = None,
+        semantic_matrix: np.ndarray | None = None,
+        semantic_weight: float = 0.5,
     ):
         self.index = index
         self.genres = genres
         self.artists = artists
         self.max_per_artist = max_per_artist
+        self.semantic_matrix = semantic_matrix
+        self.semantic_weight = semantic_weight
         self._ids = np.asarray(index.song_ids)
         self._row = {song_id: row for row, song_id in enumerate(index.song_ids)}
 
     def similar(self, song_id: int) -> np.ndarray:
-        """Coseno de la canción con todas las del corpus (orden de song_ids)."""
+        """Coseno de la canción con todas las del corpus (combinando TF-IDF y SBERT si existe)."""
+        row = self._row[song_id]
         m = self.index.matrix
-        return np.clip((m @ m.getrow(self._row[song_id]).T).toarray().ravel(), 0.0, 1.0)
+        lex = np.clip((m @ m.getrow(row).T).toarray().ravel(), 0.0, 1.0)
+        if self.semantic_matrix is None or self.semantic_weight == 0:
+            return lex
+        sem = np.clip((self.semantic_matrix @ self.semantic_matrix[row]).astype(float), 0.0, 1.0)
+        return np.clip((1.0 - self.semantic_weight) * lex + self.semantic_weight * sem, 0.0, 1.0)
 
     def _pick_diverse(self, ranked: list[tuple[int, float]], k: int) -> list[tuple[int, float]]:
         if not self.artists or not self.max_per_artist:

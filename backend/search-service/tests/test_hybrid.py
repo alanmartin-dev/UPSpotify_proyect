@@ -4,6 +4,7 @@ import pytest
 from app.domain.models import Query, SongRecord
 from app.infra.repositories import InMemorySongRepository
 from app.nlp.preprocess import TextPreprocessor, char_ngrams
+from app.retrieval.embeddings import EmbeddingIndex
 from app.retrieval.hybrid import HybridRetriever, load_exact_texts, save_exact_texts
 from app.retrieval.recommender import TfidfRecommender
 from app.retrieval.snippet import SnippetExtractor
@@ -122,3 +123,54 @@ def test_recommender_limits_repetitions_of_same_artist():
     assert len(picks) == 3
     picked_artists = [artists[i] for i in picks]
     assert len(set(picked_artists)) == 3  # 3 artistas distintos
+
+
+class FakeEncoder:
+    def __init__(self, table: dict[str, list[float]]):
+        self.table = table
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        return np.asarray([self.table.get(t, [0.0, 0.0, 1.0]) for t in texts], dtype=np.float32)
+
+
+def test_embedding_index_filters_low_similarity_noise_and_ranks_mood_queries():
+    # Canción 1 = mood triste [1, 0, 0], canción 2 = fiesta [0, 1, 0]
+    matrix = np.asarray([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float32)
+    enc = FakeEncoder({"musica triste": [0.95, 0.1, 0.0], "123": [0.1, 0.1, 0.98]})
+    emb = EmbeddingIndex(matrix, [1, 2], encoder=enc, min_similarity=0.25)
+
+    # '123' queda por debajo del umbral anti-ruido -> todo 0 (no_match)
+    assert emb.scores("123").tolist() == [0.0, 0.0]
+    # 'musica triste' recupera la canción 1 aunque no comparta palabras
+    s = emb.scores("musica triste")
+    assert s[0] > 0.9 and s[1] == 0.0
+
+
+def test_hybrid_retriever_4_branches_finds_semantic_match_without_shared_words():
+    songs = [
+        (1, "Lágrimas", "Banda Triste", "lloro en silencio cuando te vas", "es"),
+        (2, "Party Night", "DJ Feliz", "dance jump celebrate tonight", "en"),
+    ]
+    ids = [1, 2]
+    doc_idx = TfidfIndex.fit([pp.song_document(t, a, l, lang) for _, t, a, l, lang in songs], ids)
+    char_idx = TfidfIndex.fit([char_ngrams(f"{t} {a}") for _, t, a, _, _ in songs], ids)
+    emb = EmbeddingIndex(
+        np.asarray([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+        ids,
+        encoder=FakeEncoder({"cancion melancolica": [1.0, 0.0]}),
+        min_similarity=0.25,
+    )
+    retriever = HybridRetriever(doc_idx, char_idx, exact_texts=[f"{t} {a} {l}" for _, t, a, l, _ in songs], semantic=emb)
+    scores = retriever.scores(_query("cancion melancolica"))
+    assert scores[0] == pytest.approx(0.30, abs=1e-4)  # entra por la 4.ª rama semántica (w=0.30)
+    assert scores[1] == 0.0
+
+
+def test_recommender_blends_semantic_and_lexical_similarity():
+    docs = [["es:sol"], ["es:luna"], ["es:nube"]]
+    ids = [1, 2, 3]
+    # Léxicamente no comparten palabras, pero semánticamente 1 y 3 son casi idénticas
+    sem_matrix = np.asarray([[1.0, 0.0], [0.0, 1.0], [0.95, 0.31]], dtype=np.float32)
+    rec = TfidfRecommender(TfidfIndex.fit(docs, ids), semantic_matrix=sem_matrix, semantic_weight=0.5)
+    picks = [i for i, _ in rec.recommend([1], k=2)[1]]
+    assert picks[0] == 3

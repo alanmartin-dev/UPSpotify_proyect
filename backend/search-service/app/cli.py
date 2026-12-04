@@ -208,19 +208,41 @@ def cmd_tfidf_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_embed(args: argparse.Namespace) -> int:
+    import time
+
+    from app.infra.db import init_db, make_engine
+    from app.retrieval.embeddings import build_embeddings
+
+    engine = make_engine()
+    init_db(engine)
+    t0 = time.perf_counter()
+    r = build_embeddings(engine, model_name=args.model, batch_size=args.batch_size)
+    print(f"Embeddings → tabla song_embeddings ({r['model']})")
+    print(f"  total={r['total']}  calculados={r['computed']}  omitidos={r['skipped']}  tiempo={time.perf_counter() - t0:.1f} s")
+    return 0
+
+
 def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     """Composición de dependencias de la búsqueda (el único lugar que conoce las clases concretas).
 
-    Si existen los artefactos híbridos (`tfidf_char.npz` y `exact_texts.json`), usa HybridRetriever
-    (0.75 letra 1-2 gramas + 0.25 título/artista char 3-5 gramas + 0.20 frase exacta).
-    En caso contrario, cae limpiamente a TitleBoostedRetriever hasta que se ejecute `cli index`.
+    - Si existen `tfidf_char.npz` y `exact_texts.json`, usa HybridRetriever (3 ramas léxicas).
+    - Si además existen embeddings en `song_embeddings` y está instalado `sentence-transformers`,
+      activa automáticamente la 4.ª rama semántica (SBERT) en búsqueda y recomendaciones.
+    - Si aún no se reconstruye el índice, cae limpiamente a TitleBoostedRetriever.
     """
+    import os
+
     from app.infra.db import make_engine
     from app.infra.repositories import PostgresSongRepository
     from app.nlp.preprocess import TextPreprocessor
+    from app.retrieval.embeddings import DEFAULT_EMBEDDING_MODEL, EmbeddingIndex
     from app.retrieval.hybrid import (
         DEFAULT_EXACT_BONUS,
+        DEFAULT_SEMANTIC_W_CHAR,
+        DEFAULT_SEMANTIC_W_WORD,
         DEFAULT_W_CHAR,
+        DEFAULT_W_SEMANTIC,
         DEFAULT_W_WORD,
         EXACT_TEXTS_FILE,
         HybridRetriever,
@@ -233,19 +255,41 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     from app.services.search_service import SearchService
 
     pp = TextPreprocessor()
-    models, songs = Path(models_dir), PostgresSongRepository(make_engine())
+    engine = make_engine()
+    models, songs = Path(models_dir), PostgresSongRepository(engine)
     document = TfidfIndex.load(models)
+
+    semantic = None
+    emb_model = os.getenv("EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    try:
+        semantic = EmbeddingIndex.load_from_db(engine, document.song_ids, model_name=emb_model)
+    except Exception:
+        semantic = None
+
     if (models / "tfidf_char.npz").exists() and (models / EXACT_TEXTS_FILE).exists():
         char_index = TfidfIndex.load(models, name="tfidf_char")
         _, exact_texts = load_exact_texts(models)
-        retriever = HybridRetriever(document, char_index, exact_texts=exact_texts)
-        model_name = (
-            f"hybrid-lexical · word={DEFAULT_W_WORD} · char3-5={DEFAULT_W_CHAR} · exact=+{DEFAULT_EXACT_BONUS}"
-        )
+        retriever = HybridRetriever(document, char_index, exact_texts=exact_texts, semantic=semantic)
+        if semantic is not None:
+            model_name = (
+                f"hybrid-ensemble · word={DEFAULT_SEMANTIC_W_WORD} · char3-5={DEFAULT_SEMANTIC_W_CHAR} "
+                f"· sbert={DEFAULT_W_SEMANTIC} · exact=+{DEFAULT_EXACT_BONUS}"
+            )
+        else:
+            model_name = (
+                f"hybrid-lexical · word={DEFAULT_W_WORD} · char3-5={DEFAULT_W_CHAR} · exact=+{DEFAULT_EXACT_BONUS}"
+            )
     else:
         retriever = TitleBoostedRetriever(document, TfidfIndex.load(models, name="tfidf_title"), alpha=DEFAULT_ALPHA)
         model_name = f"tfidf-cosine · título α={DEFAULT_ALPHA}"
-    recommender = TfidfRecommender(document, genres=songs.genres(), artists=songs.artists(), max_per_artist=1)
+
+    recommender = TfidfRecommender(
+        document,
+        genres=songs.genres(),
+        artists=songs.artists(),
+        max_per_artist=1,
+        semantic_matrix=semantic.matrix if semantic is not None else None,
+    )
     return SearchService(retriever, pp, songs, SnippetExtractor(pp), model_name=model_name, recommender=recommender)
 
 
@@ -427,9 +471,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_nlp_report)
 
-    p = sub.add_parser("index", help="F3: construye el índice TF-IDF desde songs.clean_text")
+    p = sub.add_parser("index", help="F3: construye los índices TF-IDF (letra, título, char 3-5) y exact_texts")
     p.add_argument("--out", default=MODELS_DIR)
     p.set_defaults(func=cmd_index)
+
+    from app.retrieval.embeddings import DEFAULT_EMBEDDING_MODEL
+
+    p = sub.add_parser("embed", help="F8: calcula y guarda embeddings SBERT en song_embeddings (idempotente)")
+    p.add_argument("--model", default=DEFAULT_EMBEDDING_MODEL)
+    p.add_argument("--batch-size", type=int, default=64)
+    p.set_defaults(func=cmd_embed)
 
     p = sub.add_parser("tfidf-explain", help="df, idf y canciones con más peso de uno o más términos")
     p.add_argument("terms", nargs="+")
