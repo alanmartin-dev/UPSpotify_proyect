@@ -69,3 +69,13 @@ class SongDetailOut(BaseModel):
     preview_url: str | None = None
     external_url: str | None = None
     recommendations: list[RecommendationOut] = Field(default_factory=list)
+
+class VoiceSearchResponse(BaseModel):
+    transcription: str
+    detected_language: str | None = None
+    audio_duration_sec: float = 0.0
+    genre: str | None = None
+    total: int
+    latency_ms: float
+    terms: list[str]
+    results: list[SongSearchResultOut]

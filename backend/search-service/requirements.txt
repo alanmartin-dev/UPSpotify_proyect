@@ -51,3 +51,8 @@ webencodings==0.6.1
 scikit-learn
 fastapi
 uvicorn[standard]
+httpx
+pytest
+faster-whisper
+python-multipart
+av<14
