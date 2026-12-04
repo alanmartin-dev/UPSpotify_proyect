@@ -1,0 +1,6 @@
+config,carga_modelo_ms,transcribe_ms_media,transcribe_ms_desv,n
+base · vad=no · idioma=es/en,647.7,4291.3,3639.8,60
+base · vad=sí · idioma=es/en,509.4,1282.4,895.3,60
+small · vad=no · idioma=es/en,45553.2,9834.0,8771.5,60
+small · vad=sí · idioma=es/en,807.3,3797.7,5030.1,60
+small · vad=no · idioma=auto,705.7,11893.6,12253.3,60

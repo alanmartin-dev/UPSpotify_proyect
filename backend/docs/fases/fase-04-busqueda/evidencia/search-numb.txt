@@ -1,0 +1,44 @@
+$ python -m app.cli search numb
+Consulta: 'numb' → términos ['numb']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 40.0 ms
+
+ 1. [0.4480] PROGRESSO — Alesso (electronic, en)
+        │ Oh, got me numb on this feeling
+        │ Sometimes I need to breathe in
+        │ Won't you come and save me now, save me now?
+ 2. [0.3443] Numb — LINKIN PARK (rock, en)
+        │ I've become so numb, I can't feel you there
+        │ I've become so tired; so much more aware
+        │ I'm becoming this, all I want to do
+ 3. [0.1973] High on Life (feat. Bonn) — Martin Garrix (electronic, en)
+        │ Numb out to escape my feels
+        │ And friendships only pass by
+        │ Show up, gone, like strobe lights
+ 4. [0.1951] Supernovacane — Marshmello (electronic, en)
+        │ I only feel calm when I'm numb
+        │ That's why it's nice drippin' now
+        │ I only feel alone when I'm done
+ 5. [0.1882] Numb / Encore — JAŸ-Z & LINKIN PARK (rock, en)
+        │ I've become so numb, I can't feel you there
+        │ Become so tired, so much more aware
+        │ I'm becoming this, all I want to do
+ 6. [0.1719] Won’t Let You Go — Martin Garrix, Matisse & Sadko & John Martin (electronic, en)
+        │ I'll be here to numb your pain
+        │ When your skies fill with clouds
+        │ There's no need to turn around
+ 7. [0.1618] Body Moving — Eliza Rose & Calvin Harris (electronic, en)
+        │ My body heats up as my figure goes numb
+        │ Toing and froing, bodies are flowing
+        │ The beams of the moon let the sun in (go in)
+ 8. [0.1609] Love Dies Young — Foo Fighters (rock, en)
+        │ Leaves you numb with a nasty reputation
+        │ When you lose your head and lights go out
+        │ You'll never be the same
+ 9. [0.1431] Sorry — Guns N' Roses (rock, en)
+        │ They're numb and naïve
+        │ Truth is the truth hurts
+        │ Don't you agree?
+10. [0.1411] Lay Your Head On Me (feat. Marcus Mumford) — Major Lazer (electronic, en)
+        │ When you're numb to the touch
+        │ You cannot chase this ghost away
+        │ And this too shall pass, this too shall pass

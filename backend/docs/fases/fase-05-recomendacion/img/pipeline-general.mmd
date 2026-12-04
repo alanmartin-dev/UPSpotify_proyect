@@ -1,0 +1,12 @@
+flowchart TD
+    S["SearchService (F4)<br/>top ≤ 10 con score > 0"] --> T["ids del top<br/>(en orden)"]
+    T --> U["usadas ← ids del top"]
+    U --> L{"para cada canción c<br/>del top, en orden"}
+    L --> C["coseno(c, x) para las 2100<br/>= M · M[c]ᵀ<br/>(índice TF-IDF de la F3)"]
+    C --> O["ordenar: coseno ↓,<br/>empate por id ↑"]
+    O --> P["tomar las 3 primeras con<br/>coseno > 0, x ≠ c, x ∉ usadas"]
+    P --> A["usadas ← usadas ∪ recs(c)"]
+    A --> L
+    L -->|"fin"| DB[("Postgres · songs<br/>una sola lectura:<br/>top + recomendaciones")]
+    DB --> R[["SearchResult.related<br/>id del top → ≤ 3 × (canción, coseno)"]]
+    NM["no_match (F4)"] -.->|"sin recomendaciones"| R

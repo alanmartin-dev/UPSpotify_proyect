@@ -1,0 +1,5 @@
+$ python -m app.cli search 123
+Consulta: '123' → términos ['123']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 2.5 ms
+
+No se encontraron canciones relacionadas (ninguna palabra de la consulta aparece en el corpus).

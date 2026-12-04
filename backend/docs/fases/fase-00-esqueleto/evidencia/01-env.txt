@@ -1,0 +1,24 @@
+$ python -m app.cli env
+{
+  "cpu": {
+    "model": "AMD Ryzen 7 7730U with Radeon Graphics",
+    "physical_cores": 8,
+    "logical_cores": 16
+  },
+  "ram_gb": 36.0,
+  "os": {
+    "name": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "7.0.0-43-generic",
+    "arch": "x86_64"
+  },
+  "in_docker": true,
+  "docker_image": "upspotify-search:dev (python:3.12-slim)",
+  "python": "3.12.16",
+  "packages": {
+    "sqlalchemy": "2.1.9",
+    "psycopg": "3.3.9",
+    "pgvector": "0.5.1",
+    "numpy": "2.5.5"
+  },
+  "git_commit": null
+}

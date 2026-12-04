@@ -1,0 +1,39 @@
+$ python -m app.cli search numb --k 5
+Consulta: 'numb' → términos ['numb']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 41.0 ms
+
+ 1. [0.4480] PROGRESSO — Alesso (electronic, en)
+        │ Oh, got me numb on this feeling
+        │ Sometimes I need to breathe in
+        │ Won't you come and save me now, save me now?
+        ↳ recomendada [0.1983] Levels — Avicii (electronic)
+        ↳ recomendada [0.1518] Love Dies Young — Foo Fighters (rock)
+        ↳ recomendada [0.1426] Lose Somebody — Kygo & OneRepublic (electronic)
+ 2. [0.3443] Numb — LINKIN PARK (rock, en)
+        │ I've become so numb, I can't feel you there
+        │ I've become so tired; so much more aware
+        │ I'm becoming this, all I want to do
+        ↳ recomendada [0.1557] Don't Stay — LINKIN PARK (rock)
+        ↳ recomendada [0.1411] Run — Becky Hill & Galantis (electronic)
+        ↳ recomendada [0.1169] Lost Control — Alan Walker & Sorana (electronic)
+ 3. [0.1973] High on Life (feat. Bonn) — Martin Garrix (electronic, en)
+        │ Numb out to escape my feels
+        │ And friendships only pass by
+        │ Show up, gone, like strobe lights
+        ↳ recomendada [0.2039] Home (feat. Bonn) — Martin Garrix (electronic)
+        ↳ recomendada [0.1629] Moving On — Marshmello (electronic)
+        ↳ recomendada [0.1622] Kill 'Em With the Love — Galantis (electronic)
+ 4. [0.1951] Supernovacane — Marshmello (electronic, en)
+        │ I only feel calm when I'm numb
+        │ That's why it's nice drippin' now
+        │ I only feel alone when I'm done
+        ↳ recomendada [0.1428] Alone — Marshmello (electronic)
+        ↳ recomendada [0.1086] Know Me — Marshmello (electronic)
+        ↳ recomendada [0.0844] Want U 2 — Marshmello (electronic)
+ 5. [0.1882] Numb / Encore — JAŸ-Z & LINKIN PARK (rock, en)
+        │ I've become so numb, I can't feel you there
+        │ Become so tired, so much more aware
+        │ I'm becoming this, all I want to do
+        ↳ recomendada [0.1266] Where I'm From — JAŸ-Z (hiphop)
+        ↳ recomendada [0.1060] Monster (feat. JAŸ-Z, Rick Ross, Nicki Minaj & Bon Iver) — Kanye West, JAŸ-Z, Rick Ross, Nicki Minaj & Bon Iver (hiphop)
+        ↳ recomendada [0.0988] Forever (with Drake, Kanye West & Lil Wayne) — Drake, Kanye West, Lil Wayne & Eminem (hiphop)

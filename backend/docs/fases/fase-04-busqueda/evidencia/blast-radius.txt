@@ -1,0 +1,16 @@
+Blast radius F4: invariantes del contrato sobre 898 consultas reales (seed 42), SearchService completo
+
+  [OK] no son exactamente 10: 0
+  [OK] no ordenados desc: 0
+  [OK] score fuera de [0,1]: 0
+  [OK] canción repetida: 0
+  [OK] sin previewUrl: 0
+  [OK] snippet vacío: 0
+  [OK] snippet no está en la letra: 0
+
+La canción buscada aparece en el resultado (muestra de 300 canciones, seed 42):
+  título             top 1 = 84.0% · top 10 = 100.0%  (n=300)
+  título + artista   top 1 = 94.3% · top 10 = 100.0%  (n=300)
+  verso              top 1 = 47.9% · top 10 = 80.7%  (n=290)
+
+Determinismo: 'amor eterno' 5 veces → mismo top 10: True

@@ -1,0 +1,16 @@
+flowchart LR
+    U["consulta del usuario<br/>'vivo por amarte'"] --> P["Preprocessor (F2)"]
+    P --> T["terms<br/>sin stopwords<br/>[viv, vivo, amart]"]
+    P --> FT["full_terms<br/>todas las palabras<br/>[viv, vivo, por, amart]"]
+    T --> Q["Query<br/>(texto, terms, full_terms)"]
+    FT --> Q
+    Q --> R["TitleBoostedRetriever<br/>0,9 · coseno(canción) + 0,1 · coseno(título)"]
+    I1[("models/tfidf<br/>canción completa")] --> R
+    I2[("models/tfidf_title<br/>solo título")] --> R
+    R --> S["2100 scores en [0, 1]"]
+    S --> F{"¿alguna canción<br/>con score > 0?"}
+    F -->|no| NM[["no_match<br/>'No se encontraron<br/>canciones relacionadas'"]]
+    F -->|sí| K["hasta 10 con score > 0<br/>score ↓, empate por id ↑"]
+    K --> DB[("Postgres · songs<br/>SongRepository")]
+    DB --> SN["fragmento: 3 líneas<br/>desde la línea con más<br/>términos de la consulta"]
+    SN --> OUT[["SearchResult<br/>≤ 10 × (canción, score, fragmento)<br/>+ modelo, ms, candidatas"]]

@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
+flowchart TD
+    Q["consulta<br/>'corazon partio'"] --> N["normalizar y<br/>quitar stopwords<br/>(F2, sin cambios)"]
+    N --> E["stem español<br/>es:corazon<br/>es:parti"]
+    N --> I["stem inglés<br/>en:corazon<br/>en:partio"]
+    E --> B1["+ bigrama<br/>es:corazon_parti"]
+    I --> B2["+ bigrama<br/>en:corazon_partio"]
+    B1 --> QV["vector de<br/>la consulta"]
+    B2 --> QV
+    S["canción<br/>título + artista + letra<br/>(idioma de la canción)"] --> D["stems con prefijo<br/>+ bigramas por línea"]
+    D --> IX[("models/<br/>tfidf + tfidf_title")]
+    QV --> C["score =<br/>0,9 · coseno(canción)<br/>+ 0,1 · coseno(título)"]
+    IX --> C
+    C --> G{"¿--genre?"}
+    G -->|"sí"| F["solo canciones<br/>de ese género"]
+    G -->|"no"| T["todas<br/>compiten"]
+    F --> TOP["top ≤ 10<br/>con score #gt; 0"]
+    T --> TOP
+    TOP --> R["recomendaciones<br/>(coseno canción–canción):<br/>1) mismo género<br/>2) completar con el resto<br/>fuera del top, sin repetir,<br/>coseno #gt; 0,<br/>mostradas por coseno ↓"]

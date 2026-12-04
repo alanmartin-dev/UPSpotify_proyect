@@ -1,0 +1,10 @@
+  id  |                  query                   | origin |              transcription               |   ms   |       top3       |         created_at         
+------+------------------------------------------+--------+------------------------------------------+--------+------------------+----------------------------
+ 1919 | We know we're broken but it's alright We | voice  | We know we're broken but it's alright We | 3986.6 | {59,577,797}     | 2026-12-04 16:26:59.166123
+ 1918 | Las trampas del amor De aquel amor De mú | voice  | Las trampas del amor De aquel amor De mú | 4150.3 | {2015,1758,2013} | 2026-12-04 16:26:53.721221
+ 1917 | musica ligera                            | text   |                                          |   10.1 | {2015,1671,1758} | 2026-12-04 08:00:20.204146
+ 1916 | musica ligera                            | text   |                                          |   12.2 | {2015,1671,1758} | 2026-12-04 08:00:20.1617
+ 1915 | musica ligera                            | text   |                                          |    9.9 | {2015,1671,1758} | 2026-12-04 08:00:20.135423
+(5 rows)
+
+evidencia: /home/jossue/.cache/verify-backend/evidence/20261204-112705-135-search-log.txt

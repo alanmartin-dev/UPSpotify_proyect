@@ -1,0 +1,4 @@
+Canal de título: consulta CON stopwords quitadas (actual) vs SIN quitar (simétrico con cómo se indexa el título); α = 0.9
+
+  actual: título recibe consulta filtrada       título: top1 78.3% top10 98.3% | título+artista: top1 88.0% top10 98.7% | verso (500): top1 43.3% top10 82.0%
+  simétrico: título recibe consulta completa    título: top1 81.9% top10 99.7% | título+artista: top1 90.8% top10 99.9% | verso (500): top1 45.9% top10 82.0%

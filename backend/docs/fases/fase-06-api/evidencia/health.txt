@@ -1,0 +1,11 @@
+$ curl -s localhost:8010/api/health
+{
+    "status": "ok",
+    "songs": 2100,
+    "model": "tfidf-cosine \u00b7 t\u00edtulo \u03b1=0.9",
+    "genres": [
+        "electronic",
+        "hiphop",
+        "rock"
+    ]
+}

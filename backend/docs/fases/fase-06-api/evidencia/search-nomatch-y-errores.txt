@@ -1,0 +1,19 @@
+$ curl -s "localhost:8010/api/search?q=xyzqerty"
+{
+    "query": "xyzqerty",
+    "results": [],
+    "related": {},
+    "meta": {
+        "model": "tfidf-cosine \u00b7 t\u00edtulo \u03b1=0.9",
+        "tookMs": 2.32,
+        "candidates": 2100,
+        "noMatch": true,
+        "message": "No se encontraron canciones relacionadas"
+    }
+}
+
+$ curl -s "localhost:8010/api/search?q=rock&genre=pop"   (+ código HTTP)
+{"detail":"género desconocido 'pop'; válidos: electronic, hiphop, rock"}
+HTTP 422
+$ curl -s "localhost:8010/api/search?q=&topK=0"   (+ código HTTP)
+HTTP 422

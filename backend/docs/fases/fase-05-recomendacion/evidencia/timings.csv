@@ -1,0 +1,16 @@
+operacion,repeticion,ms
+recomendaciones_para_10_canciones,1,7.5645
+recomendaciones_para_10_canciones,2,7.7369
+recomendaciones_para_10_canciones,3,7.729
+recomendaciones_para_10_canciones,4,7.71
+recomendaciones_para_10_canciones,5,7.9365
+busqueda_completa_con_recomendaciones,1,15.9917
+busqueda_completa_con_recomendaciones,2,15.8621
+busqueda_completa_con_recomendaciones,3,16.3596
+busqueda_completa_con_recomendaciones,4,16.0631
+busqueda_completa_con_recomendaciones,5,16.0706
+busqueda_sin_recomendaciones (F4),1,7.0353
+busqueda_sin_recomendaciones (F4),2,6.9696
+busqueda_sin_recomendaciones (F4),3,6.9022
+busqueda_sin_recomendaciones (F4),4,7.2676
+busqueda_sin_recomendaciones (F4),5,7.2344

@@ -1,0 +1,8 @@
+flowchart LR
+    compose["docker compose up -d postgres"] --> pg[("postgres 16 + pgvector")]
+    pg --> init["db/init/01-test-db.sql<br/>(solo al crear el volumen)"]
+    init --> dbs[("upspotify (real)<br/>upspotify_test (tests)")]
+    cli["app.cli init-db"] --> ext["CREATE EXTENSION vector"]
+    ext --> tablas[("songs · song_embeddings<br/>search_log · experiment_runs")]
+    cli2["app.cli env"] --> envjson[["evidencia/env.json"]]
+    cli3["app.cli capture -- cmd"] --> png[["img/*.png + evidencia/*.txt"]]

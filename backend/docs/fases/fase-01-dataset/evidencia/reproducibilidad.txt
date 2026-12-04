@@ -1,0 +1,7 @@
+Reproducibilidad: seed=42  N=5  sha256 referencia=5b20cc05b5e59ba7…
+  corrida 1:   8106.5 ms  sha256=5b20cc05b5e59ba7…  idéntico
+  corrida 2:   8195.4 ms  sha256=5b20cc05b5e59ba7…  idéntico
+  corrida 3:   8149.9 ms  sha256=5b20cc05b5e59ba7…  idéntico
+  corrida 4:   8287.1 ms  sha256=5b20cc05b5e59ba7…  idéntico
+  corrida 5:   8309.7 ms  sha256=5b20cc05b5e59ba7…  idéntico
+  5/5 idénticas · media=8209.7 ms · desv=87.2 ms

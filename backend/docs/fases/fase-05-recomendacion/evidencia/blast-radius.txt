@@ -1,0 +1,21 @@
+Blast radius F5: recomendaciones sobre 900 consultas reales (seed 42)
+
+  [OK] no_match con recomendaciones: 0
+  [OK] algún resultado sin entrada en related: 0
+  [OK] más de 3 recomendaciones: 0
+  [OK] recomendación dentro del top: 0
+  [OK] se recomienda a sí misma: 0
+  [OK] repetidas entre grupos: 0
+  [OK] no ordenadas desc: 0
+  [OK] coseno fuera de (0,1]: 0
+  [OK] sin previewUrl: 0
+
+  grupos (canción del top → sus recomendaciones): 8605 · recomendaciones: 25815
+  tamaño de los grupos: 3 recs: 8605
+
+Coherencia (recomendación vs. su canción de origen):
+  mismo género             73.3%
+  mismo idioma             99.6%
+  mismo artista principal  31.2%
+
+Determinismo: 'amor eterno' 5 veces → mismas recomendaciones: True

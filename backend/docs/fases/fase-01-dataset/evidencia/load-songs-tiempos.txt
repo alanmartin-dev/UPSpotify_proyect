@@ -1,0 +1,3 @@
+BD de test (upspotify_test), N=5 tras 1 warm-up
+  carga_inicial_2100         media=  210.7 ms  desv=   7.8 ms  min=  200.8  max=  222.0
+  recarga_sin_cambios_2100   media=   76.4 ms  desv=   1.1 ms  min=   74.5  max=   77.2

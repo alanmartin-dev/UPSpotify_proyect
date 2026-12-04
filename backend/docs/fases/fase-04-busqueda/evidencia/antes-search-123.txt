@@ -1,0 +1,44 @@
+$ python -m app.cli search 123
+Consulta: '123' → términos ['123']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 34.6 ms
+
+ 1. [0.0000] Our Time — AFROJACK, Martin Garrix, David Guetta & Amél (electronic, en)
+        │ Life has a new horizon
+        │ With each day that passes by
+        │ I don't care about tomorrow
+ 2. [0.0000] Alone — Alan Walker (electronic, en)
+        │ Lost in your mind
+        │ I wanna know
+        │ Am I losing my mind?
+ 3. [0.0000] Beautiful Nightmare (feat. bludnymph) — Alan Walker (electronic, en)
+        │ In my beautiful nightmare
+        │ Black magic in your fingertips
+        │ Sweet surrender on my lips
+ 4. [0.0000] Darkside (feat. Au/Ra & Tomine Harket) — Alan Walker (electronic, en)
+        │ We're not in love
+        │ We share no stories
+        │ Just something in your eyes
+ 5. [0.0000] Faded — Alan Walker (electronic, en)
+        │ You were the shadow to my light, did you feel us?
+        │ Another star, you fade away
+        │ Afraid our aim is out of sight, wanna see us
+ 6. [0.0000] Force — Alan Walker (electronic, en)
+        │ Every night before I sleep I pray that you will come to me
+        │ A million-million miles away, we'll meet again someday
+        │ I know that we'll find a way we'll sing bitter melody
+ 7. [0.0000] Me, Myself and The Night — Alan Walker (electronic, en)
+        │ Waking up, it's cold
+        │ Oh, where did you go?
+        │ Did you leave me?
+ 8. [0.0000] Sing Me to Sleep — Alan Walker (electronic, en)
+        │ Wait a second, let me catch my breath
+        │ Remind me how it feels to hear your voice
+        │ Your lips are movin', I can't hear a thing
+ 9. [0.0000] The Spectre — Alan Walker (electronic, en)
+        │ Hello, hello
+        │ Can you hear me
+        │ As I scream your name?
+10. [0.0000] Tired (feat. Gavin James) — Alan Walker (electronic, en)
+        │ I see those tears in your eyes
+        │ I feel so helpless inside
+        │ Oh, love, there's no need to hide

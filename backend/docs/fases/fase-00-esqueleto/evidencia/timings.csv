@@ -1,0 +1,11 @@
+operacion,repeticion,ms
+init_db,1,1.1
+init_db,2,1.05
+init_db,3,1.01
+init_db,4,1.1
+init_db,5,1.16
+pytest_suite,1,1513.14
+pytest_suite,2,1497.49
+pytest_suite,3,1493.59
+pytest_suite,4,1501.44
+pytest_suite,5,1495.44

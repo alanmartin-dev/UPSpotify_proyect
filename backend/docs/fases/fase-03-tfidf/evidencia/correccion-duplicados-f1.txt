@@ -1,0 +1,18 @@
+$ python -m app.cli build-dataset
+CSV: /workspace/data/canciones.csv  canciones=2100  por género={'electronic': 700, 'hiphop': 700, 'rock': 700}
+idiomas={'en': 1672, 'es': 428}
+descartes={'artist_cap': 2121, 'duplicate': 1973, 'duplicate_other_seed': 4, 'genre_mismatch': 1343, 'no_lyrics': 496, 'short_lyrics': 56, 'variant': 2047}
+llamadas de red: itunes=1 lrclib=3  tiempo=10.5 s
+
+$ python -m app.cli dataset-audit --previews 0
+  [OK] sin la misma canción en dos artistas semilla (título + letra)
+RESULTADO: OK
+
+$ python -m app.cli load-songs
+Corpus → tabla songs (/workspace/data/canciones.csv): inserted=10  updated=0  unchanged=2090  deleted=10
+$ python -m app.cli preprocess
+Preprocesamiento → songs.clean_text: processed=10  pending_before=10
+$ python -m app.cli index
+Índice TF-IDF → /workspace/models/tfidf.npz + tfidf.json
+  canciones=2100  términos=21018  valores no nulos=190700  densidad=0.4321%  pendientes de preprocesar=0
+  corpus sha256=9ef55ea431de9a17…  tiempo=396 ms

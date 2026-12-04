@@ -1,0 +1,43 @@
+              List of relations
+ Schema |      Name       | Type  |   Owner   
+--------+-----------------+-------+-----------
+ public | experiment_runs | table | upspotify
+ public | search_log      | table | upspotify
+ public | song_embeddings | table | upspotify
+ public | songs           | table | upspotify
+(4 rows)
+
+                                          Table "public.songs"
+    Column     |            Type             | Collation | Nullable |              Default              
+---------------+-----------------------------+-----------+----------+-----------------------------------
+ id            | integer                     |           | not null | nextval('songs_id_seq'::regclass)
+ source        | character varying(32)       |           | not null | 
+ external_id   | character varying(64)       |           | not null | 
+ title         | text                        |           | not null | 
+ artist        | text                        |           | not null | 
+ album         | text                        |           |          | 
+ genre         | character varying(32)       |           | not null | 
+ source_genre  | text                        |           |          | 
+ year          | integer                     |           |          | 
+ duration_ms   | integer                     |           |          | 
+ cover_url     | text                        |           |          | 
+ preview_url   | text                        |           |          | 
+ external_url  | text                        |           |          | 
+ lyrics        | text                        |           | not null | 
+ lyrics_source | character varying(32)       |           |          | 
+ language      | character varying(8)        |           |          | 
+ clean_text    | text                        |           |          | 
+ content_hash  | character varying(64)       |           | not null | 
+ created_at    | timestamp without time zone |           | not null | now()
+ updated_at    | timestamp without time zone |           | not null | now()
+Indexes:
+    "songs_pkey" PRIMARY KEY, btree (id)
+    "songs_source_external_id_key" UNIQUE CONSTRAINT, btree (source, external_id)
+Referenced by:
+    TABLE "song_embeddings" CONSTRAINT "song_embeddings_song_id_fkey" FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
+
+ extname | extversion 
+---------+------------
+ vector  | 0.8.7
+(1 row)
+

@@ -1,0 +1,5 @@
+# preflight desde el front
+HTTP/1.1 200 OK
+access-control-allow-origin: http://localhost:5173
+# origen ajeno (no debe llevar access-control-allow-origin)
+HTTP/1.1 200 OK

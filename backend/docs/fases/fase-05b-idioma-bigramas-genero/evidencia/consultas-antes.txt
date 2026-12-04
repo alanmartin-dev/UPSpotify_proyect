@@ -1,0 +1,65 @@
+título            n=2100 top1=0.819 top10=0.997 mrr=0.889
+título + artista  n=2100 top1=0.908 top10=0.999 mrr=0.945
+verso             n=2055 top1=0.483 top10=0.822 mrr=0.599
+
+Q='corazon partio' n=10 terms=['corazon', 'parti', 'partio']
+  1. 0.233 [electronic] Run it Up — Marshmello | Know Me[electronic], Let's Get It Up[rock], Smash 'N' Grab[rock]
+  2. 0.181 [electronic] House Party — Marshmello & Subtronics | Love Island[electronic], Want U 2[electronic], Alone[electronic]
+  3. 0.136 [rock] Cómo Te Extraño Corazón — Maná | Te Amo[rock], Olvidarte[rock], Ojalá Pudiera Borrar[rock]
+
+Q='musica ligera' n=10 terms=['music', 'musica', 'liger', 'ligera']
+  1. 0.411 [rock] De Música Ligera — Soda Stereo | La Voz[hiphop], Coral[rock], Paramar[rock]
+  2. 0.189 [electronic] Music:Response — The Chemical Brothers | Believe[electronic], Come Inside[electronic], Leave Home[electronic]
+  3. 0.142 [rock] Vida De Perros — Los Bunkers | El Animal[rock], Cuéntame Tu Vida[rock], De Noche Todos los G[rock]
+
+Q='99' n=6 terms=['99']
+  1. 0.162 [hiphop] 99 Problems — JAŸ-Z | Busted In the Hood[hiphop], I'm the Man (feat. S[hiphop], 9 Shots[hiphop]
+  2. 0.109 [hiphop] The Story of O.J. — JAŸ-Z | 1985 (Intro to "The [hiphop], Started From the Bot[hiphop], Mortal Man[hiphop]
+  3. 0.095 [hiphop] untitled 03 l 05.28.2013. — Kendrick Lamar | untitled 07 l 2014 -[hiphop], What's Your Number? [hiphop], Momma[hiphop]
+
+Q='only you' n=10 terms=['only', 'onli', 'you']
+  1. 0.394 [electronic] Only You — Alesso & Sentinel | Call If You Need Me[electronic], Never Let You Go (fe[electronic], I'm Good (Blue)[electronic]
+  2. 0.287 [electronic] Split (Only U) — Tiësto & The Chainsmoker | Body Moving[electronic], Want U 2[electronic], Wake Up Alone (feat.[electronic]
+  3. 0.263 [electronic] Only Us — Kygo & Haux | Silhouettes[electronic], Beautiful Nightmare [electronic], Run[electronic]
+
+Q='nada' n=10 terms=['nad', 'nada']
+  1. 0.211 [rock] Nada — Zoé | Volver a Casa[rock], Huele a Tristeza[rock], Arde el Cielo[rock]
+  2. 0.208 [rock] Aqui No Pasa Nada — Caifanes | Cuéntame Tu Vida[rock], El Animal[rock], No Tengo Miedo[hiphop]
+  3. 0.203 [rock] Nada Personal — Soda Stereo | Día Común- Doble Víd[rock], Dietético[rock], Tan Solo un Instante[rock]
+
+Q='suenos' n=10 terms=['suen', 'sueno']
+  1. 0.387 [electronic] Un Sueno — Robin Schulz | Entre Mis Brazos[rock], Ven Aquí[rock], Feel Something (feat[electronic]
+  2. 0.193 [hiphop] Sueños — Cypress Hill & Coyote | Digo Lo Que Pienso[hiphop], Din€Ro[hiphop], De la Vida Como Pelí[hiphop]
+  3. 0.165 [rock] Sueño Con Serpientes — Los Bunkers | El Primer Trago[hiphop], Con nombre de guerra[rock], Somos Mar y Arena[rock]
+
+Q='amor noche ciudad' n=10 terms=['amor', 'noch', 'ciud', 'ciudad']
+  1. 0.177 [rock] Sumar Tiempo No Es Sumar Amor — Los Enanitos Verdes | Solo Alguien Como Vo[rock], Qué Hacemos[rock], Lo Grande Que Es Per[hiphop]
+  2. 0.161 [rock] Un Lobo por Tu Amor — Maná | Detras de Ti[rock], Como Te Deseo[rock], Los Dioses Ocultos[rock]
+  3. 0.147 [hiphop] Mi Ciudad — Cartel de Santa | Y en un Espejo Ví[hiphop], Cámbiate[hiphop], NTN[hiphop]
+
+Q='te quiero' n=10 terms=['quier', 'quiero']
+  1. 0.115 [electronic] Baby (feat. MARINA & Luis Fonsi) — Clean Bandit | Feel Something (feat[electronic], I'm in Love (feat. J[electronic], Addicted To You[electronic]
+  2. 0.104 [hiphop] Quieren — Vico C | Con Poder[hiphop], Libro Controversial[hiphop], Aquel Que Había Muer[hiphop]
+  3. 0.094 [hiphop] LAST BREATH — Kanye West & Peso Pluma | Bésame Mucho[rock], Control[electronic], Take My Breath Away[electronic]
+
+Q='rock' n=10 terms=['rock']
+  1. 0.449 [electronic] You'll Be UNDER MY WHEELS — The Prodigy | There's Gonna Be Som[rock], If We’ll Ever Be Rem[electronic], We'll Be Coming Back[electronic]
+  2. 0.446 [electronic] Robot Rock — Daft Punk | Make Love[electronic], Around the World[electronic], Fiebre[rock]
+  3. 0.267 [rock] Rock 'n' Roll Star — Oasis | Stop Crying Your Hea[rock], Don't Look Back in A[rock], Oasis (feat. Foxes)[electronic]
+
+Q='para bailar' n=10 terms=['bail', 'bailar']
+  1. 0.190 [rock] Guitarras Blancas — Los Enanitos Verdes | Tu Cárcel[rock], La banda de la esqui[rock], Con nombre de guerra[rock]
+  2. 0.167 [hiphop] Out On Bail — 2Pac | Definition of a Thug[hiphop], Why U Turn on Me[hiphop], Better Dayz (feat. M[hiphop]
+  3. 0.165 [electronic] Bailar Conmigo — Bomba Estéreo | Almohada[rock], Lo Que Tengo Que Dec[electronic], Milo[hiphop]
+
+Q='Chemical brothers' n=10 terms=['chemical', 'chemic', 'brothers', 'brother']
+  1. 0.272 [electronic] Come Inside — The Chemical Brothers | Fountains[electronic], Close Your Eyes[electronic], Radiate[electronic]
+  2. 0.262 [electronic] Leave Home — The Chemical Brothers | EML Ritual[electronic], No Geography[electronic], Disco Lies[electronic]
+  3. 0.247 [electronic] Believe — The Chemical Brothers | Tenderly[electronic], Dreamer (feat. Mike [electronic], Dig Your Own Hole[electronic]
+
+Q='they rock me' n=10 terms=['rock']
+  1. 0.449 [electronic] You'll Be UNDER MY WHEELS — The Prodigy | There's Gonna Be Som[rock], If We’ll Ever Be Rem[electronic], We'll Be Coming Back[electronic]
+  2. 0.422 [electronic] Robot Rock — Daft Punk | Make Love[electronic], Around the World[electronic], Fiebre[rock]
+  3. 0.246 [rock] Rock 'n' Roll Star — Oasis | Stop Crying Your Hea[rock], Don't Look Back in A[rock], Oasis (feat. Foxes)[electronic]
+
+recomendaciones del mismo género: 285/348 = 0.819

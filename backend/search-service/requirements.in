@@ -1,4 +1,6 @@
 # Dependencias directas (sin versión). requirements.txt = congelado con versiones exactas.
+# torch solo CPU (la rueda por defecto trae CUDA: ~3 GB más)
+--extra-index-url https://download.pytorch.org/whl/cpu
 sqlalchemy
 psycopg[binary]
 pgvector
@@ -19,3 +21,7 @@ faster-whisper
 # faster-whisper 1.2.1 llama a av.open(metadata_errors=...), que av>=14 ya no acepta (hallazgo de Katsuro)
 av<14
 python-multipart
+torch
+sentence-transformers
+# fastapi 0.165.1 llama a opentelemetry get_logger con otra firma: 1.46 rompe la telemetría de FastAPI (TypeError en cada petición)
+opentelemetry-api<1.46

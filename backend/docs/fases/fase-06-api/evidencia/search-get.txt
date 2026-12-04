@@ -1,0 +1,84 @@
+$ curl -s "localhost:8010/api/search?q=corazon%20partio&topK=1&relatedK=3"
+{
+    "query": "corazon partio",
+    "results": [
+        {
+            "track": {
+                "id": "1710",
+                "title": "Corazones Rojos",
+                "artist": "Los Prisioneros",
+                "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/95/db/0895db94-3cb3-a27a-b7ce-18ca9242d0d7/mzaf_11792053414995545177.plus.aac.p.m4a",
+                "durationMs": 212547,
+                "genres": [
+                    "rock"
+                ],
+                "album": "Colecci\u00f3n Suprema",
+                "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/e4/95/5e/e4955ee1-c886-70e0-215c-f1895b29d389/00094639810857.jpg/600x600bb.jpg",
+                "year": 1990,
+                "externalUrl": "https://music.apple.com/us/album/corazones-rojos/714652599?i=714653036&uo=4"
+            },
+            "score": 0.07232982972336001,
+            "snippet": "Corazones rojos\nCorazones fuertes\nEspaldas d\u00e9biles de mujer"
+        }
+    ],
+    "related": {
+        "1710": [
+            {
+                "track": {
+                    "id": "1483",
+                    "title": "La Llorona",
+                    "artist": "Caifanes",
+                    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/15/0c/f2150c59-1915-15cf-e041-741c9eb3ee70/mzaf_5910827451547495355.plus.aac.p.m4a",
+                    "durationMs": 312573,
+                    "genres": [
+                        "rock"
+                    ],
+                    "album": "El Nervio del Volc\u00e1n",
+                    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/a9/d2/d2/a9d2d2cd-1be4-f8b0-574d-cd994aedd277/dj.yduzfbus.jpg/600x600bb.jpg",
+                    "year": 1994,
+                    "externalUrl": "https://music.apple.com/us/album/la-llorona/205385037?i=205385920&uo=4"
+                },
+                "score": 0.046752748496139224
+            },
+            {
+                "track": {
+                    "id": "2085",
+                    "title": "Labios Rotos",
+                    "artist": "Zo\u00e9",
+                    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a2/3a/22/a23a22c9-4a84-8079-f817-371d3c38b1ea/mzaf_2348288985835682753.plus.aac.p.m4a",
+                    "durationMs": 243040,
+                    "genres": [
+                        "rock"
+                    ],
+                    "album": "MTV Unplugged: M\u00fasica de Fondo",
+                    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/8a/78/a68a78bf-233d-ac19-a773-b5924cb2d697/13UAAIM05163.rgb.jpg/600x600bb.jpg",
+                    "year": 2011,
+                    "externalUrl": "https://music.apple.com/us/album/labios-rotos/713647550?i=713647605&uo=4"
+                },
+                "score": 0.044246941598672894
+            },
+            {
+                "track": {
+                    "id": "1708",
+                    "title": "Come, Come, Come",
+                    "artist": "Los Prisioneros",
+                    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/02/0f/19/020f19ea-bead-e109-60d7-eab227bae4c6/mzaf_13146794250553628148.plus.aac.p.m4a",
+                    "durationMs": 241316,
+                    "genres": [
+                        "rock"
+                    ],
+                    "album": "Manzana",
+                    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a6/b2/59/a6b2594c-c6e1-9fa0-b636-94a9d7afb09d/8429006491568.jpg/600x600bb.jpg",
+                    "year": 2004,
+                    "externalUrl": "https://music.apple.com/us/album/come-come-come/1482955002?i=1482955402&uo=4"
+                },
+                "score": 0.043990299220902064
+            }
+        ]
+    },
+    "meta": {
+        "model": "tfidf-cosine \u00b7 t\u00edtulo \u03b1=0.9",
+        "tookMs": 12.18,
+        "candidates": 2100
+    }
+}

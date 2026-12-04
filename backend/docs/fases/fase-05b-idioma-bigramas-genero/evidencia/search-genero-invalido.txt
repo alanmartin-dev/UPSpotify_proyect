@@ -1,0 +1,2 @@
+$ python -m app.cli search rock --genre pop
+género desconocido 'pop'; válidos: electronic, hiphop, rock

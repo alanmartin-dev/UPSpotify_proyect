@@ -1,0 +1,5 @@
+$ curl "https://itunes.apple.com/search?term=<T>&entity=song&attribute=artistTerm&limit=<L>&country=US"
+term=Paramore  limit=50  ->   50 canciones,  50 con previewUrl
+term=Paramore  limit=150  ->  149 canciones, 149 con previewUrl
+term=Paramore  limit=200  ->  199 canciones,   0 con previewUrl
+term=paramore  limit=200  ->  193 canciones, 193 con previewUrl

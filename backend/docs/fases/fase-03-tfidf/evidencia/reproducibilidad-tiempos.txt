@@ -1,0 +1,12 @@
+Reproducibilidad (N=5): sha256(matriz, idf, términos, ids) de models/ = c18dbd26cd41a57d…
+  5/5 reconstrucciones idénticas (se excluye created_at)
+
+Tiempos (N=5, tras warm-up; consultas = 500 títulos elegidos con seed 42):
+  construir_indice_2100    media=  291.715 ms  desv= 32.239 ms
+  cargar_npz_json          media=   23.165 ms  desv=  2.132 ms
+  cargar_joblib            media=   45.909 ms  desv=  2.515 ms
+  vectorizar_consulta      media=    0.340 ms  desv=  0.011 ms
+  coseno_vs_2100           media=    0.508 ms  desv=  0.013 ms
+
+Tamaño en disco: npz+json=2.21 MB · joblib=2.99 MB
+Carga: npz+json es 2.0× más rápido que joblib (23.2 ms vs 45.9 ms); se carga una vez, al arrancar la API

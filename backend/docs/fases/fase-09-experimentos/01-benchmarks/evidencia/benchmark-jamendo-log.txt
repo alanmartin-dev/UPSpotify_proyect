@@ -1,0 +1,23 @@
+experimento benchmark-jamendo · seed=42 · N=5 · 2026-12-04T05:15:41+00:00
+JamendoLyrics: 40 canciones {'en': 20, 'es': 20} · géneros {'Pop': 9, 'Rock': 5, 'Electronic': 3, 'Hip-Hop': 4, 'Indie': 5, 'Reggae': 5, 'Blues': 1, 'Metal': 1, 'RNB': 2, 'Folk': 4, 'Jazz': 1}
+UPSpotify (distractoras): 2100 canciones · Jamendo ya presentes en UPSpotify: 0
+consultas: 1352 {'título': 40, 'título + artista': 40, 'verso': 636, 'verso corto (4 palabras)': 636}
+  [solo Jamendo] título                       n=  40  R@1=0.975  R@10=1.000  MRR=0.988  no encontrada=0.000
+  [solo Jamendo] título + artista             n=  40  R@1=1.000  R@10=1.000  MRR=1.000  no encontrada=0.000
+  [solo Jamendo] verso                        n= 636  R@1=0.918  R@10=0.997  MRR=0.952  no encontrada=0.003
+  [solo Jamendo] verso corto (4 palabras)     n= 636  R@1=0.722  R@10=0.950  MRR=0.812  no encontrada=0.047
+  [solo Jamendo] recomendación: {'genero': {'recomendaciones': 120, 'mismo': 0.10833333333333334, 'azar': 0.10512820512820512}, 'idioma': {'recomendaciones': 120, 'mismo': 0.9833333333333333, 'azar': 0.4871794871794871}}
+  [Jamendo + 2100 UPSpotify] título                       n=  40  R@1=0.750  R@10=1.000  MRR=0.868  no encontrada=0.000
+  [Jamendo + 2100 UPSpotify] título + artista             n=  40  R@1=0.950  R@10=1.000  MRR=0.975  no encontrada=0.000
+  [Jamendo + 2100 UPSpotify] verso                        n= 636  R@1=0.495  R@10=0.847  MRR=0.612  no encontrada=0.003
+  [Jamendo + 2100 UPSpotify] verso corto (4 palabras)     n= 636  R@1=0.233  R@10=0.590  MRR=0.349  no encontrada=0.047
+  tiempo · solo Jamendo indexar 40 canciones (2 índices TF-IDF): 18.315 ± 0.314 ms (N=5)
+  tiempo · solo Jamendo consulta (preprocesar + coseno con todo el corpus): 1.607 ± 0.238 ms (N=5)
+  tiempo · solo Jamendo búsqueda completa: top 10 + fragmentos + 3 recomendaciones × 10: 3.461 ± 0.335 ms (N=5)
+  tiempo · solo Jamendo 3 recomendaciones para 1 canción: 0.120 ± 0.002 ms (N=5)
+  tiempo · Jamendo + 2100 UPSpotify indexar 2140 canciones (2 índices TF-IDF): 562.301 ± 7.429 ms (N=5)
+  tiempo · Jamendo + 2100 UPSpotify consulta (preprocesar + coseno con todo el corpus): 1.240 ± 0.003 ms (N=5)
+  tiempo · Jamendo + 2100 UPSpotify búsqueda completa: top 10 + fragmentos + 3 recomendaciones × 10: 11.927 ± 0.137 ms (N=5)
+  tiempo · Jamendo + 2100 UPSpotify 3 recomendaciones para 1 canción: 0.676 ± 0.003 ms (N=5)
+fila guardada en experiment_runs
+resultados → /workspace/experiments/results/benchmark-jamendo/20261204T051541Z

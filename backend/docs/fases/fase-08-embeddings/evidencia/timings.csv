@@ -1,0 +1,5 @@
+modelo,operacion,n,media_ms,desv_ms,por
+TF-IDF (literal 2),consulta → coseno con 2100 canciones,5,1.8223197819970665,0.03760660927961625,100
+MiniLM (BERT),consulta → coseno con 2100 canciones,5,130.85991758599994,6.308755348470192,100
+Qwen3 · prompt canción,consulta → coseno con 2100 canciones,5,335.28994682600023,0.9661243499670634,100
+Qwen3 · sin instrucción,consulta → coseno con 2100 canciones,5,266.3698078919988,1.9388049458303076,100
