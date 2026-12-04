@@ -1,0 +1,29 @@
+Auditoría de /workspace/data/canciones.csv (2100 filas)
+
+  [OK] ids únicos
+  [OK] sin variantes (live/remix/...)
+  [OK] artista coincide con el semilla
+  [OK] género iTunes = familia asignada
+  [OK] sin duplicados (artista semilla, título)
+  [OK] sin la misma canción en dos artistas semilla (título + letra)
+  [OK] letra >= 50 palabras
+  [OK] idioma solo en/es
+  [OK] todas con previewUrl
+  [OK] todas con carátula
+  [OK] todas con duración (durationMs es obligatorio en types.ts)
+  [info] sin año: 1 (year es opcional en types.ts)
+
+previewUrl reproducibles (muestra de 10, seed=42):
+  200 Moby                     - Landing
+  200 Bomba Estéreo            - Pájaros
+  200 Kendrick Lamar           - The Heart Part 5
+  200 Eric Bellinger, Snoop Do - New Oldie
+  200 Dr. Dre                  - Housewife (feat. Hittman & Kurupt)
+  200 The Chemical Brothers    - For That Beautiful Feeling (feat. Ha
+  200 Martin Garrix            - Now That I've Found You (feat. John 
+  200 Major Lazer              - Hell and High Water (feat. Alessia C
+  200 Los Prisioneros          - Por Qué No Se Van
+  200 Calvin Harris, Normani,  - New To You
+  10/10 responden 200
+
+RESULTADO: OK

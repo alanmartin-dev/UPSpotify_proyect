@@ -1,0 +1,214 @@
+{
+  "dataset": {
+    "jamendo": 40,
+    "upspotify": 2100,
+    "solapadas": [],
+    "consultas": 1352
+  },
+  "solo Jamendo": {
+    "canciones": 40,
+    "busqueda": {
+      "título": {
+        "en": {
+          "n": 20,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "no_encontrada": 0.0
+        },
+        "es": {
+          "n": 20,
+          "recall@1": 0.95,
+          "recall@10": 1.0,
+          "mrr": 0.975,
+          "no_encontrada": 0.0
+        },
+        "todas": {
+          "n": 40,
+          "recall@1": 0.975,
+          "recall@10": 1.0,
+          "mrr": 0.9875,
+          "no_encontrada": 0.0
+        }
+      },
+      "título + artista": {
+        "en": {
+          "n": 20,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "no_encontrada": 0.0
+        },
+        "es": {
+          "n": 20,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "no_encontrada": 0.0
+        },
+        "todas": {
+          "n": 40,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "no_encontrada": 0.0
+        }
+      },
+      "verso": {
+        "en": {
+          "n": 335,
+          "recall@1": 0.9074626865671642,
+          "recall@10": 0.9970149253731343,
+          "mrr": 0.9472636815920399,
+          "no_encontrada": 0.0029850746268656717
+        },
+        "es": {
+          "n": 301,
+          "recall@1": 0.9302325581395349,
+          "recall@10": 0.9966777408637874,
+          "mrr": 0.9583056478405315,
+          "no_encontrada": 0.0033222591362126247
+        },
+        "todas": {
+          "n": 636,
+          "recall@1": 0.9182389937106918,
+          "recall@10": 0.9968553459119497,
+          "mrr": 0.9524895178197065,
+          "no_encontrada": 0.0031446540880503146
+        }
+      },
+      "verso corto (4 palabras)": {
+        "en": {
+          "n": 335,
+          "recall@1": 0.6985074626865672,
+          "recall@10": 0.9582089552238806,
+          "mrr": 0.8012271973466003,
+          "no_encontrada": 0.03880597014925373
+        },
+        "es": {
+          "n": 301,
+          "recall@1": 0.7475083056478405,
+          "recall@10": 0.9401993355481728,
+          "mrr": 0.8239731199033524,
+          "no_encontrada": 0.05647840531561462
+        },
+        "todas": {
+          "n": 636,
+          "recall@1": 0.7216981132075472,
+          "recall@10": 0.949685534591195,
+          "mrr": 0.8119921701289626,
+          "no_encontrada": 0.04716981132075472
+        }
+      }
+    },
+    "recomendacion": {
+      "genero": {
+        "recomendaciones": 120,
+        "mismo": 0.10833333333333334,
+        "azar": 0.10512820512820512
+      },
+      "idioma": {
+        "recomendaciones": 120,
+        "mismo": 0.9833333333333333,
+        "azar": 0.4871794871794871
+      }
+    }
+  },
+  "Jamendo + 2100 UPSpotify": {
+    "canciones": 2140,
+    "busqueda": {
+      "título": {
+        "en": {
+          "n": 20,
+          "recall@1": 0.7,
+          "recall@10": 1.0,
+          "mrr": 0.835,
+          "no_encontrada": 0.0
+        },
+        "es": {
+          "n": 20,
+          "recall@1": 0.8,
+          "recall@10": 1.0,
+          "mrr": 0.9,
+          "no_encontrada": 0.0
+        },
+        "todas": {
+          "n": 40,
+          "recall@1": 0.75,
+          "recall@10": 1.0,
+          "mrr": 0.8675,
+          "no_encontrada": 0.0
+        }
+      },
+      "título + artista": {
+        "en": {
+          "n": 20,
+          "recall@1": 0.9,
+          "recall@10": 1.0,
+          "mrr": 0.95,
+          "no_encontrada": 0.0
+        },
+        "es": {
+          "n": 20,
+          "recall@1": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "no_encontrada": 0.0
+        },
+        "todas": {
+          "n": 40,
+          "recall@1": 0.95,
+          "recall@10": 1.0,
+          "mrr": 0.975,
+          "no_encontrada": 0.0
+        }
+      },
+      "verso": {
+        "en": {
+          "n": 335,
+          "recall@1": 0.3880597014925373,
+          "recall@10": 0.764179104477612,
+          "mrr": 0.5042974765915912,
+          "no_encontrada": 0.0029850746268656717
+        },
+        "es": {
+          "n": 301,
+          "recall@1": 0.6146179401993356,
+          "recall@10": 0.9401993355481728,
+          "mrr": 0.7316356061783535,
+          "no_encontrada": 0.0033222591362126247
+        },
+        "todas": {
+          "n": 636,
+          "recall@1": 0.49528301886792453,
+          "recall@10": 0.8474842767295597,
+          "mrr": 0.6118898932670872,
+          "no_encontrada": 0.0031446540880503146
+        }
+      },
+      "verso corto (4 palabras)": {
+        "en": {
+          "n": 335,
+          "recall@1": 0.1582089552238806,
+          "recall@10": 0.48059701492537316,
+          "mrr": 0.2591177860032802,
+          "no_encontrada": 0.03880597014925373
+        },
+        "es": {
+          "n": 301,
+          "recall@1": 0.31561461794019935,
+          "recall@10": 0.7109634551495017,
+          "mrr": 0.44992520173127976,
+          "no_encontrada": 0.05647840531561462
+        },
+        "todas": {
+          "n": 636,
+          "recall@1": 0.23270440251572327,
+          "recall@10": 0.589622641509434,
+          "mrr": 0.3494212956481354,
+          "no_encontrada": 0.04716981132075472
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph host["PC (host)"]
+        dir["backend/ (bind mount)"]
+    end
+    subgraph docker["docker compose"]
+        svc["search-service<br/>python:3.12-slim<br/>pytest · app.cli"]
+        pg[("postgres 16 + pgvector<br/>upspotify · upspotify_test")]
+    end
+    dir <-->|/workspace| svc
+    svc -->|DATABASE_URL| pg
+    svc -->|TEST_DATABASE_URL| pg
+    svc -->|capturas PNG, env.json, timings.csv| dir

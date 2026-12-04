@@ -1,0 +1,14 @@
+experimento benchmark-msd · seed=42 · N=5 · 2026-12-04T05:13:52+00:00
+musiXmatch (test): 27143 canciones con título · 5.6 s
+Last.fm (test): 19738 canciones con ≥ 1 similar dentro del corpus · 3.2 s
+índices: 27143 canciones · 4.1 s
+  palabras de la letra (6)     n=1000  R@1=0.620  R@10=0.908  MRR=0.716  no encontrada=0.000
+  título                       n=1000  R@1=0.595  R@10=0.920  MRR=0.710  no encontrada=0.000
+  título + artista             n=1000  R@1=0.825  R@10=0.989  MRR=0.887  no encontrada=0.000
+  recomendación vs Last.fm: {'semillas': 2000, 'similares_por_semilla_media': 7.7175, 'hit@3': 0.108, 'precision@3': 0.03733333333333333, 'precision@3_azar': 0.00028433792646083563, 'mejora_sobre_azar': 131.2991685563114, 'hit@3_azar': 0.0008526886083081848, 'recs_mismo_artista': 0.44116666666666665, 'precision@3_mismo_artista_azar': 0.0675, 'hit@3_mismo_artista_azar': 0.189, 'similares_lastfm_mismo_artista': 0.18534547724258757}
+  tiempo ·  indexar 27143 canciones (2 índices TF-IDF): 3790.040 ± 42.753 ms (N=5)
+  tiempo ·  consulta (preprocesar + coseno con todo el corpus): 4.679 ± 0.076 ms (N=5)
+  tiempo ·  búsqueda completa: top 10 + fragmentos + 3 recomendaciones × 10: 66.625 ± 0.452 ms (N=5)
+  tiempo ·  3 recomendaciones para 1 canción: 6.224 ± 0.028 ms (N=5)
+fila guardada en experiment_runs
+resultados → /workspace/experiments/results/benchmark-msd/20261204T051352Z

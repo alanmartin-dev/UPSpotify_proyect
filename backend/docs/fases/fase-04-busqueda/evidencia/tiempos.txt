@@ -1,0 +1,11 @@
+Tiempos de búsqueda (N=5; media por consulta sobre 200 títulos, seed 42; tras 20 de calentamiento)
+
+  arranque: cargar 2 índices + conectar         96.5 ms  (una vez)
+  preprocesar_consulta                         0.035 ms  desv= 0.023
+  coseno_doc_mas_titulo                        1.557 ms  desv= 0.050
+  top_10                                       0.104 ms  desv= 0.003
+  leer_10_canciones_bd                         1.490 ms  desv= 0.057
+  fragmentos_10                                3.347 ms  desv= 0.461
+  busqueda_completa                            6.223 ms  desv= 0.139
+
+  Sin lru_cache en los stemmers (medición previa): fragmentos_10 = 24.543 ms · busqueda_completa = 28.661 ms

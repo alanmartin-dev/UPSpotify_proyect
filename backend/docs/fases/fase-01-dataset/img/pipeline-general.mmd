@@ -1,0 +1,23 @@
+flowchart TD
+    seeds[["data/seeds.yaml<br/>70 artistas semilla · seed 42"]] --> A
+
+    subgraph porArtista["por cada artista semilla"]
+        A["1 · iTunes Search<br/>1 llamada → ≤200 canciones"] --> V{"¿respuesta<br/>degradada?"}
+        V -->|sí| A2["reintento con URL equivalente<br/>(término en minúsculas)"] --> F
+        V -->|no| F["2 · Filtros<br/>otro artista · variante · género · sin preview"]
+        F --> D["3 · Duplicados<br/>1 por título (la más antigua)"]
+        D --> S["4 · Barajar con seed"]
+        S --> L["5 · LRCLIB<br/>1 llamada por canción"]
+        L --> C{"¿letra válida?<br/>existe · no instrumental · ≥50 palabras"}
+        C -->|sí| I["6 · Idioma es/en"]
+        C -->|no| S
+        I -->|hasta 40 por artista| P[("pool del género")]
+    end
+
+    cache[("data/raw/<br/>caché JSON de cada respuesta")] <-.-> A
+    cache <-.-> A2
+    cache <-.-> L
+    P --> B["7 · Balance<br/>700 por género (muestreo seed 42)"]
+    B --> CSV[["data/canciones.csv<br/>2100 canciones = CORPUS"]]
+    B --> ST[["data/stats.json"]]
+    CSV --> DB[("8 · Postgres · tabla songs<br/>2100 filas")]

@@ -1,0 +1,12 @@
+Reproducibilidad (N=5): sha256 de clean_text en la BD = 3347862aa09a69c4…
+  corrida 1: sha256=3347862aa09a69c4…  idéntico a la BD
+  corrida 2: sha256=3347862aa09a69c4…  idéntico a la BD
+  corrida 3: sha256=3347862aa09a69c4…  idéntico a la BD
+  corrida 4: sha256=3347862aa09a69c4…  idéntico a la BD
+  corrida 5: sha256=3347862aa09a69c4…  idéntico a la BD
+  5/5 idénticas
+
+Tiempos (N=5, tras 1 warm-up):
+  preprocesar 2100 canciones                                 media= 5485.353 ms  desv=327.267 ms
+  preprocesar 1 consulta (media de 1000 títulos, seed 42)    media=    0.074 ms  desv=  0.001 ms
+  crear TextPreprocessor (carga stopwords)                   media=    1.669 ms  desv=  0.119 ms

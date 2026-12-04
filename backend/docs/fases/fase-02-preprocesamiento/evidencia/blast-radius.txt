@@ -1,0 +1,10 @@
+Blast radius F2: cada título, procesado como CONSULTA, ¿alcanza el clean_text de SU canción en la BD? (2100 canciones)
+
+  títulos que alcanzan su documento: 2100/2100
+  títulos que no lo alcanzan:        0 []
+  títulos vacíos como consulta:      0 []
+  'Only You'   consulta=['only', 'onli', 'you']  ∩ documento=['onli', 'you']
+  'Tú'         consulta=['tu']  ∩ documento=['tu']
+  'Sintiendo'  consulta=['sint', 'sintiendo']  ∩ documento=['sint']
+  'Nada'       consulta=['nad', 'nada']  ∩ documento=['nad']
+  '7'          consulta=['7']  ∩ documento=['7']

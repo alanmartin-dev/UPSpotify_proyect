@@ -1,0 +1,16 @@
+flowchart LR
+    seeds[[data/seeds.yaml<br/>70 artistas · seed 42]] --> loop
+    subgraph loop["por cada artista semilla"]
+        it["iTunes Search<br/>(≤200 canciones;<br/>reintento si degradada)"] --> f1{"¿variante?<br/>¿otro artista?<br/>¿otro género?<br/>¿sin preview?"}
+        f1 -->|no| dd["dedupe por título<br/>(la más antigua)"]
+        dd --> sh["barajar con seed"]
+        sh --> ly["LRCLIB plainLyrics"]
+        ly --> f2{"¿letra ≥ 50 palabras<br/>y no instrumental?"}
+        f2 -->|sí, hasta 40| lang["idioma es/en<br/>(langdetect seed 0)"]
+    end
+    cache[("data/raw/<br/>caché JSON")] <-.-> it
+    cache <-.-> ly
+    lang --> bal["balance: 700 por género<br/>(muestreo seed 42)"]
+    bal --> csv[["data/canciones.csv<br/>2100 filas"]]
+    bal --> st[["data/stats.json"]]
+    csv --> audit["dataset-audit"]

@@ -1,0 +1,16 @@
+Ablación (una cosa a la vez). Fuente: run del 2026-12-04, seed 42, configs benchmark-{jamendo,msd}.yaml
+Jamendo bigramas+sin_artista+genero        solo Jamendo               verso R@1=0.983 verso corto R@1=0.800 título R@1=1.000 recs mismo género=0.550
+Jamendo bigramas+sin_artista+genero        Jamendo + 2100 UPSpotify   verso R@1=0.904 verso corto R@1=0.522 título R@1=0.925
+Jamendo bigramas+con_artista+genero        solo Jamendo               verso R@1=0.983 verso corto R@1=0.800 título R@1=1.000 recs mismo género=0.550
+Jamendo bigramas+con_artista+genero        Jamendo + 2100 UPSpotify   verso R@1=0.904 verso corto R@1=0.522 título R@1=0.925
+Jamendo sin_bigramas+sin_artista+genero    solo Jamendo               verso R@1=0.923 verso corto R@1=0.733 título R@1=0.975 recs mismo género=0.550
+Jamendo sin_bigramas+sin_artista+genero    Jamendo + 2100 UPSpotify   verso R@1=0.502 verso corto R@1=0.226 título R@1=0.700
+Jamendo sin_bigramas+con_artista+genero    solo Jamendo               verso R@1=0.923 verso corto R@1=0.733 título R@1=0.975 recs mismo género=0.550
+Jamendo sin_bigramas+con_artista+genero    Jamendo + 2100 UPSpotify   verso R@1=0.502 verso corto R@1=0.226 título R@1=0.700
+Jamendo bigramas+con_artista+sin_genero    solo Jamendo               verso R@1=0.983 verso corto R@1=0.800 título R@1=1.000 recs mismo género=0.108
+Jamendo bigramas+con_artista+sin_genero    Jamendo + 2100 UPSpotify   verso R@1=0.904 verso corto R@1=0.522 título R@1=0.925
+MSD     bigramas+sin_artista+genero        letra R@1=0.499 título R@1=0.813 recs hit@3=0.022 p@3=0.0075 recs mismo artista=0.064
+MSD     bigramas+con_artista+genero        letra R@1=0.499 título R@1=0.813 recs hit@3=0.064 p@3=0.0223 recs mismo artista=0.249
+MSD     sin_bigramas+sin_artista+genero    letra R@1=0.730 título R@1=0.611 recs hit@3=0.027 p@3=0.0093 recs mismo artista=0.075
+MSD     sin_bigramas+con_artista+genero    letra R@1=0.730 título R@1=0.611 recs hit@3=0.108 p@3=0.0373 recs mismo artista=0.441
+MSD     bigramas+con_artista+sin_genero    letra R@1=0.499 título R@1=0.813 recs hit@3=0.064 p@3=0.0223 recs mismo artista=0.249

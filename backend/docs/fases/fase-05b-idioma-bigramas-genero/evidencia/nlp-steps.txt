@@ -1,0 +1,8 @@
+$ python -m app.cli nlp-steps Corazón partío de música ligera
+original       Corazón partío de música ligera
+normalizado    corazon partio de musica ligera
+tokens         ['corazon', 'partio', 'de', 'musica', 'ligera']
+sin_stopwords  ['corazon', 'partio', 'musica', 'ligera']
+stemming       ['corazon', 'parti', 'music', 'liger']
+terminos       ['es:corazon', 'es:parti', 'es:music', 'es:liger', 'es:corazon_parti', 'es:parti_music', 'es:music_liger']
+consulta       ['es:corazon', 'es:parti', 'es:music', 'es:liger', 'es:corazon_parti', 'es:parti_music', 'es:music_liger', 'en:corazon', 'en:partio', 'en:musica', 'en:ligera', 'en:corazon_partio', 'en:partio_musica', 'en:musica_ligera']   (stems es ∪ en con prefijo + bigramas, como se procesa una búsqueda)

@@ -1,0 +1,27 @@
+Numb — LINKIN PARK · 114 términos, 49 distintos · N = 2100
+
+término     tf  wtf=1+log10(tf)    df  idf=log10(N/df)  w=wtf·idf  unitario
+undertow     8           1.9031     2           3.0212     5.7496    0.4197
+awar         3           1.4771     6           2.5441     3.7579    0.2743
+numb         6           1.7782    17           2.0918     3.7195    0.2715
+becom       11           2.0414    57           1.5663     3.1975    0.2334
+tightli      1           1.0000     2           3.0212     3.0212    0.2205
+smother      1           1.0000     4           2.7202     2.7202    0.1985
+tire         6           1.7782    73           1.4589     2.5941    0.1893
+faithless    1           1.0000     6           2.5441     2.5441    0.1857
+caught       8           1.9031   102           1.3136     2.4999    0.1825
+disappoint   1           1.0000     7           2.4771     2.4771    0.1808
+... ‖w‖₂ = 13.7006  →  vector unitario = w / 13.7006  (norma 1)
+
+consulta 'numb' → términos ['numb']
+    coseno=0.4978  PROGRESSO — Alesso
+    coseno=0.2715  Numb — LINKIN PARK
+    coseno=0.2192  High on Life (feat. Bonn) — Martin Garrix
+consulta 'tired of being what you want me to be' → términos ['tir', 'tire', 'want']
+    coseno=0.1844  The Tired and the Hurt — Moby
+    coseno=0.1496  Tired (feat. Gavin James) — Alan Walker
+    coseno=0.1447  Numb — LINKIN PARK
+consulta 'linkin park' → términos ['linkin', 'park']
+    coseno=0.2348  My<Dsmbr — LINKIN PARK
+    coseno=0.2155  Don't Stay — LINKIN PARK
+    coseno=0.2040  Over Each Other — LINKIN PARK

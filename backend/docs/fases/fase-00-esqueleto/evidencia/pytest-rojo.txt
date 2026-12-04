@@ -1,0 +1,45 @@
+ Container backend-postgres-1 Starting 
+ Container backend-postgres-1 Started 
+ Container backend-postgres-1 Waiting 
+ Container backend-postgres-1 Healthy 
+ Container backend-search-service-run-aa4bc5fad401 Creating 
+ Container backend-search-service-run-aa4bc5fad401 Created 
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_capture.py ____________________
+ImportError while importing test module '/workspace/search-service/tests/test_capture.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_capture.py:1: in <module>
+    from app.tools.capture import render_png
+E   ModuleNotFoundError: No module named 'app.tools.capture'
+___________________ ERROR collecting tests/test_env_info.py ____________________
+ImportError while importing test module '/workspace/search-service/tests/test_env_info.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_env_info.py:3: in <module>
+    from app.tools.env_info import collect_env
+E   ModuleNotFoundError: No module named 'app.tools.env_info'
+______________________ ERROR collecting tests/test_orm.py ______________________
+ImportError while importing test module '/workspace/search-service/tests/test_orm.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_orm.py:9: in <module>
+    from app.infra.db import make_engine, init_db
+E   ModuleNotFoundError: No module named 'app.infra.db'
+=========================== short test summary info ============================
+ERROR tests/test_capture.py
+ERROR tests/test_env_info.py
+ERROR tests/test_orm.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.43s
+

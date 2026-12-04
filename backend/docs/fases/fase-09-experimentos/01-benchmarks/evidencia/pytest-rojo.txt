@@ -1,0 +1,17 @@
+$ pytest -q tests/test_benchmarks.py
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_benchmarks.py ___________________
+ImportError while importing test module '/workspace/search-service/tests/test_benchmarks.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_benchmarks.py:12: in <module>
+    from app.benchmarks.datasets import load_jamendo, load_lastfm_similars, load_msd, load_upspotify_csv
+E   ModuleNotFoundError: No module named 'app.benchmarks'
+=========================== short test summary info ============================
+ERROR tests/test_benchmarks.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.36s

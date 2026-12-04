@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant CLI as app.cli build-dataset
+    participant C as CachedHttp (data/raw/)
+    participant IT as iTunes Search API
+    participant LR as LRCLIB
+
+    CLI->>C: GET search?term=Linkin Park&entity=song&limit=200
+    alt ya está en caché y es válida
+        C-->>CLI: JSON guardado (sin red)
+    else no está o está degradada
+        C->>IT: HTTPS GET (espera 3,2 s desde la llamada anterior)
+        IT-->>C: JSON con 200 canciones
+        C-->>CLI: JSON (se guarda solo si es válido)
+    end
+    loop cada canción candidata, hasta 40 válidas
+        CLI->>C: GET api/get?artist_name&track_name&album_name&duration
+        C->>LR: HTTPS GET (espera 0,25 s) — o sale de caché
+        LR-->>C: JSON con plainLyrics (o 404)
+        C-->>CLI: letra o None
+    end

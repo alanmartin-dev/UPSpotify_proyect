@@ -1,0 +1,2 @@
+$ python -m app.cli init-db
+Esquema listo: songs, song_embeddings, search_log, experiment_runs

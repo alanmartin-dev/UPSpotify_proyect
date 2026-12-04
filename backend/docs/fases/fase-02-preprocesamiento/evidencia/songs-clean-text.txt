@@ -1,0 +1,8 @@
+   title   | language | terminos |                               clean_text                               
+-----------+----------+----------+------------------------------------------------------------------------
+ Numb      | en       |      114 | numb linkin park tire want feel faithless lost surfac know expect put 
+ Only You  | en       |       61 | onli you alesso sentinel know alright keep danc bright light boy take 
+ Sintiendo | es       |      154 | sint bomb estere corr haci adentr caig pa escuch silenci qued aqui son
+ Tú        | es       |       46 | tu bunkers sol pued entend preci pag ayer nadi despu jod sab escond bi
+(4 rows)
+

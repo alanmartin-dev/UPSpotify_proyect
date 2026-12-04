@@ -1,0 +1,7 @@
+$ python -m app.cli nlp-steps No habrá remedio infalible Te confiaré --lang es
+original       No habrá remedio infalible Te confiaré
+normalizado    no habra remedio infalible te confiare
+tokens         ['no', 'habra', 'remedio', 'infalible', 'te', 'confiare']
+sin_stopwords  ['remedio', 'infalible', 'confiare']
+stemming       ['remedi', 'infal', 'confiar']
+consulta       ['remedi', 'remedio', 'infal', 'confiar']   (stems es ∪ en, como se procesa una búsqueda)

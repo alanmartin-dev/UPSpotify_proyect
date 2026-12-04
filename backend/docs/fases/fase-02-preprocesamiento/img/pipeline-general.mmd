@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph doc["Documento (canción) — una vez, al indexar"]
+        T["título"] --> N1["normalizar"] --> TK1["tokens<br/>(SIN quitar stopwords)"]
+        AL["artista + letra"] --> N2["normalizar"] --> TK2["tokens"] --> SW["quitar stopwords es∪en<br/>y tokens de 1 carácter"]
+        TK1 --> ST["stemming del idioma<br/>de la canción"]
+        SW --> ST
+        ST --> CT[("songs.clean_text")]
+    end
+    subgraph q["Consulta — en cada búsqueda (F4)"]
+        Q["texto del usuario"] --> N3["normalizar"] --> TK3["tokens"] --> SW3["quitar stopwords"]
+        SW3 -->|vacía| FB["usar los tokens sin filtrar"]
+        SW3 -->|con términos| ST3
+        FB --> ST3["stem español ∪ stem inglés"]
+        ST3 --> QT[["términos de la consulta"]]
+    end
+    CT -. "F3: TF-IDF · F4: coseno" .- QT

@@ -2,9 +2,6 @@
 .claude/
 CLAUDE.md
 
-# Documentación local (no se sube)
-docs/
-
 # Caché cruda de las APIs (reproducible con app.cli build-dataset)
 data/raw/
 

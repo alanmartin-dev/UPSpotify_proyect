@@ -1,0 +1,28 @@
+solo Jamendo/busqueda/título/todas/recall@1                              0.9750 -> 1.0000
+solo Jamendo/busqueda/título/todas/recall@10                             1.0000 -> 1.0000
+solo Jamendo/busqueda/título/todas/mrr                                   0.9875 -> 1.0000
+solo Jamendo/busqueda/título + artista/todas/recall@1                    1.0000 -> 1.0000
+solo Jamendo/busqueda/título + artista/todas/recall@10                   1.0000 -> 1.0000
+solo Jamendo/busqueda/título + artista/todas/mrr                         1.0000 -> 1.0000
+solo Jamendo/busqueda/verso/todas/recall@1                               0.9182 -> 0.9827
+solo Jamendo/busqueda/verso/todas/recall@10                              0.9969 -> 0.9969
+solo Jamendo/busqueda/verso/todas/mrr                                    0.9525 -> 0.9881
+solo Jamendo/busqueda/verso corto (4 palabras)/todas/recall@1            0.7217 -> 0.8003
+solo Jamendo/busqueda/verso corto (4 palabras)/todas/recall@10           0.9497 -> 0.9497
+solo Jamendo/busqueda/verso corto (4 palabras)/todas/mrr                 0.8120 -> 0.8542
+solo Jamendo/recomendacion/genero/mismo                                  0.1083 -> 0.5500
+solo Jamendo/recomendacion/genero/azar                                   0.1051 -> 0.1051
+solo Jamendo/recomendacion/idioma/mismo                                  0.9833 -> 1.0000
+solo Jamendo/recomendacion/idioma/azar                                   0.4872 -> 0.4872
+Jamendo + 2100 UPSpotify/busqueda/título/todas/recall@1                  0.7500 -> 0.9250
+Jamendo + 2100 UPSpotify/busqueda/título/todas/recall@10                 1.0000 -> 1.0000
+Jamendo + 2100 UPSpotify/busqueda/título/todas/mrr                       0.8675 -> 0.9625
+Jamendo + 2100 UPSpotify/busqueda/título + artista/todas/recall@1        0.9500 -> 1.0000
+Jamendo + 2100 UPSpotify/busqueda/título + artista/todas/recall@10       1.0000 -> 1.0000
+Jamendo + 2100 UPSpotify/busqueda/título + artista/todas/mrr             0.9750 -> 1.0000
+Jamendo + 2100 UPSpotify/busqueda/verso/todas/recall@1                   0.4953 -> 0.9041
+Jamendo + 2100 UPSpotify/busqueda/verso/todas/recall@10                  0.8475 -> 0.9780
+Jamendo + 2100 UPSpotify/busqueda/verso/todas/mrr                        0.6119 -> 0.9326
+Jamendo + 2100 UPSpotify/busqueda/verso corto (4 palabras)/todas/recall@1 0.2327 -> 0.5220
+Jamendo + 2100 UPSpotify/busqueda/verso corto (4 palabras)/todas/recall@10 0.5896 -> 0.7421
+Jamendo + 2100 UPSpotify/busqueda/verso corto (4 palabras)/todas/mrr     0.3494 -> 0.6025

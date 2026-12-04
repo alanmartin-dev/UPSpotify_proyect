@@ -1,0 +1,30 @@
+$ python -m app.cli search 99
+Consulta: '99' → términos ['99']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 53.2 ms
+
+6 canciones relacionadas (las demás no comparten ninguna palabra con la consulta).
+
+ 1. [0.1617] 99 Problems — JAŸ-Z (hiphop, en)
+        │ If you're having girl problems I feel bad for you son
+        │ I got ninety-nine problems but a bitch ain't one
+        │ I got the rap patrol on the gat patrol
+ 2. [0.1089] The Story of O.J. — JAŸ-Z (hiphop, en)
+        │ But I'm tryin' to give you a million dollars worth of game for $9.99
+        │ I turned that 2 to a 4, 4 to an 8
+        │ I turned my life into a nice first week release date
+ 3. [0.0947] untitled 03 l 05.28.2013. — Kendrick Lamar (hiphop, en)
+        │ Telling me that he selling me just for $10.99
+        │ If I go platinum from rapping, I do the company fine
+        │ What if I compromise? He said, it don't even matter
+ 4. [0.0905] Kronologik (feat. Kurupt) — Cypress Hill (hiphop, en)
+        │ '99 (*echoes*) I got to recline, because there was no doubt
+        │ That the first year was a success, of the Smoke Out
+        │ '99 was even better than the year of '98
+ 5. [0.0902] Imaginary Players — JAŸ-Z (hiphop, en)
+        │ Your single was 99 cents, mines was four bucks
+        │ Last year, when niggas thought it was all up
+        │ But this year, I've done it again, Jigga, what the fuck?
+ 6. [0.0865] Ryder Music — 50 Cent (hiphop, en)
+        │ In '99, I had a vision and made a decision
+        │ Bein' broke is against my religion, now picked up
+        │ This is what you call Ryder music

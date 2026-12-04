@@ -1,0 +1,3 @@
+$ python -m pytest -q -m corpus -p no:cacheprovider
+......                                                                   [100%]
+6 passed, 198 deselected in 20.84s

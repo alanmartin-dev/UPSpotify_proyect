@@ -1,0 +1,74 @@
+$ python -m app.cli search De Música Ligera
+Consulta: 'De Música Ligera' → términos ['music', 'musica', 'liger', 'ligera']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 47.8 ms
+
+ 1. [0.4179] De Música Ligera — Soda Stereo (rock, es)
+        │ De música ligera
+        │ Nada nos libra
+        │ Nada más queda
+        ↳ recomendada [0.0994] La Voz — Canserbero (hiphop)
+        ↳ recomendada [0.0937] Coral — Soda Stereo (rock)
+        ↳ recomendada [0.0933] Paramar — Los Prisioneros (rock)
+ 2. [0.1862] Music:Response — The Chemical Brothers (electronic, en)
+        │ Music response
+        │ Music response
+        │ Music response
+        ↳ recomendada [0.1989] Believe — The Chemical Brothers (electronic)
+        ↳ recomendada [0.1610] Come Inside — The Chemical Brothers (electronic)
+        ↳ recomendada [0.1550] Leave Home — The Chemical Brothers (electronic)
+ 3. [0.1564] Vida De Perros — Los Bunkers (rock, es)
+        │ Todos ligeros de mentes
+        │ La rabia se nos salía por los dientes
+        │ Porque, porque
+        ↳ recomendada [0.1237] El Animal — Caifanes (rock)
+        ↳ recomendada [0.1178] Cuéntame Tu Vida — Caifanes (rock)
+        ↳ recomendada [0.1139] De Noche Todos los Gatos Son Pardos — Caifanes (rock)
+ 4. [0.1391] Music Reach (1,2,3,4) — The Prodigy (electronic, en)
+        │ The music reach, the music reach
+        │ the music reach, the music reach
+        │ One two, one two, one two three four
+        ↳ recomendada [0.2094] 2 X 4 (Remastered) — Metallica (rock)
+        ↳ recomendada [0.1763] Already Know — The Chainsmokers & Oaks (electronic)
+        ↳ recomendada [0.1491] Want U 2 — Marshmello (electronic)
+ 5. [0.1140] One More Time — Daft Punk (electronic, en)
+        │ Music's got me feeling the need
+        │ Need, yeah
+        │ Come on, all right
+        ↳ recomendada [0.2839] Can't Do It On My Own — Kygo (electronic)
+        ↳ recomendada [0.2794] Oh Yeah — Daft Punk (electronic)
+        ↳ recomendada [0.2617] Burnin' — Daft Punk (electronic)
+ 6. [0.1083] Un Beso y Una Flor — Vico C & Seguridad Social (hiphop, es)
+        │ Es ligero equipaje para tan largo viaje
+        │ Las penas pesan en el corazón
+        │ Más allá del mar habrá un lugar
+        ↳ recomendada [0.1824] La banda de la esquina — Los Enanitos Verdes (rock)
+        ↳ recomendada [0.1632] Mami — Vico C (hiphop)
+        ↳ recomendada [0.1439] Lo Que Tengo Que Decir — Bomba Estéreo (electronic)
+ 7. [0.1075] Mariposa Traicionera — Maná (rock, es)
+        │ Fácil y ligera de quien te provoca
+        │ Yo soy ratón de tu ratonera
+        │ Trampa que no mata pero no libera
+        ↳ recomendada [0.1624] Pájaros — Bomba Estéreo (electronic)
+        ↳ recomendada [0.1393] Lo Grande Que Es Perdonar (feat. Gilberto Santa Rosa) — Vico C (hiphop)
+        ↳ recomendada [0.1269] Almohada — Los Bunkers (rock)
+ 8. [0.1074] Human After All / Together / One More Time / Music Sounds Better with You (Bonus Track) — Daft Punk (electronic, en)
+        │ Music's got me feeling so free
+        │ We're gonna celebrate
+        │ Celebrate and dance so free
+        ↳ recomendada [0.4407] Human After All — Daft Punk (electronic)
+        ↳ recomendada [0.2520] Praise You — Fatboy Slim (electronic)
+        ↳ recomendada [0.2104] Make Love — Daft Punk (electronic)
+ 9. [0.1036] Una Noche en Potrerillos — Los Enanitos Verdes (rock, es)
+        │ La melodía ligera del viento
+        │ Nos envolvía de brisa y ensueño
+        │ Intoxicados de tanto querernos
+        ↳ recomendada [0.1343] Me Acuerdo — Vico C (hiphop)
+        ↳ recomendada [0.1267] Una Leyenda China — Residente (hiphop)
+        ↳ recomendada [0.1174] Mal de amores — Los Enanitos Verdes (rock)
+10. [0.0820] En el Cementerio — Los Prisioneros (rock, es)
+        │ Vengan con ropa ligera y música para poner
+        │ Entrégate a la muerte, suban las bocinas
+        │ Y buena sea la suerte, trae el CD player
+        ↳ recomendada [0.1026] No Pueden Llamarse Muertos — Canserbero (hiphop)
+        ↳ recomendada [0.0944] Con Poder — Vico C (hiphop)
+        ↳ recomendada [0.0940] Súbele a la Greibol — Cartel de Santa (hiphop)

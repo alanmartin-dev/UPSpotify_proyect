@@ -1,0 +1,53 @@
+erDiagram
+    songs ||--o{ song_embeddings : "tiene"
+    songs {
+        int id PK
+        text source "itunes"
+        text external_id "trackId de iTunes"
+        text title
+        text artist
+        text album
+        text genre "rock | electronic | hiphop (etiqueta propia)"
+        text source_genre "primaryGenreName"
+        int year
+        int duration_ms
+        text cover_url
+        text preview_url
+        text external_url
+        text lyrics
+        text lyrics_source "lrclib"
+        text language "es | en | ..."
+        text clean_text "salida de preprocess()"
+        text content_hash "sha256(title+artist+lyrics)"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    song_embeddings {
+        int song_id PK,FK
+        text model_name PK "Qwen/Qwen3-Embedding-0.6B"
+        vector embedding "1024 dims, normalizado"
+        text content_hash "hash usado al vectorizar"
+        timestamptz created_at
+    }
+    search_log {
+        int id PK
+        text query
+        text query_clean
+        text model "tfidf | embed"
+        text origin "text | voice"
+        text transcription "solo voz"
+        float latency_ms
+        int_array top_ids
+        timestamptz created_at
+    }
+    experiment_runs {
+        int id PK
+        text name
+        int seed
+        text git_commit
+        jsonb params
+        jsonb metrics
+        jsonb env "CPU, RAM, SO, versiones"
+        timestamptz started_at
+        timestamptz finished_at
+    }

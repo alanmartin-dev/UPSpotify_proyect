@@ -1,0 +1,8 @@
+890 consultas × 4 (sin género + 3 géneros) · 32020 grupos de recomendaciones
+  OK  recs<=3
+  OK  recs fuera del top
+  OK  sin repetir
+  OK  coseno en (0,1]
+  OK  orden desc
+  OK  filtro: solo el genero
+índice sin prefijo + consulta nueva → scores: [0.0, 0.0] (por eso hay que correr preprocess --all + index)

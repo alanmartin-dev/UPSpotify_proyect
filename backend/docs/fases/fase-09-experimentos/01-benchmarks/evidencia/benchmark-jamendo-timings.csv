@@ -1,0 +1,9 @@
+escenario,operacion,n,media_ms,desv_ms,por
+solo Jamendo,indexar 40 canciones (2 índices TF-IDF),5,18.31454080002004,0.3142950413212311,1
+solo Jamendo,consulta (preprocesar + coseno con todo el corpus),5,1.6068172530003721,0.23812972913334157,200
+solo Jamendo,búsqueda completa: top 10 + fragmentos + 3 recomendaciones × 10,5,3.4614902719949896,0.3347190995883749,50
+solo Jamendo,3 recomendaciones para 1 canción,5,0.12026300000343326,0.0016252612402691178,40
+Jamendo + 2100 UPSpotify,indexar 2140 canciones (2 índices TF-IDF),5,562.3011285997563,7.429151583746277,1
+Jamendo + 2100 UPSpotify,consulta (preprocesar + coseno con todo el corpus),5,1.2402562950001084,0.0030556405257929973,200
+Jamendo + 2100 UPSpotify,búsqueda completa: top 10 + fragmentos + 3 recomendaciones × 10,5,11.926785503997962,0.1368750018964499,50
+Jamendo + 2100 UPSpotify,3 recomendaciones para 1 canción,5,0.6756776900010664,0.002726952385871681,40

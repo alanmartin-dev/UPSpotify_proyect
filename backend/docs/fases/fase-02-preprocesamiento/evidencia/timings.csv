@@ -1,0 +1,16 @@
+operacion,repeticion,ms
+preprocesar_2100_canciones,1,6004.4275
+preprocesar_2100_canciones,2,5409.0875
+preprocesar_2100_canciones,3,5556.3128
+preprocesar_2100_canciones,4,5138.6171
+preprocesar_2100_canciones,5,5318.3196
+preprocesar_1_consulta,1,0.0748
+preprocesar_1_consulta,2,0.0739
+preprocesar_1_consulta,3,0.0731
+preprocesar_1_consulta,4,0.0731
+preprocesar_1_consulta,5,0.0727
+crear_preprocesador,1,1.8617
+crear_preprocesador,2,1.6043
+crear_preprocesador,3,1.5838
+crear_preprocesador,4,1.5862
+crear_preprocesador,5,1.7067

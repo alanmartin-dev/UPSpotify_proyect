@@ -1,0 +1,44 @@
+$ python -m app.cli search lose yourself eminem
+Consulta: 'lose yourself eminem' → términos ['los', 'lose', 'eminem']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 37.2 ms
+
+ 1. [0.1658] Grapevine — Tiësto (electronic, en)
+        │ I'm just about to lose
+        │ Just a, just about to lose
+        │ Just, just about to lose
+ 2. [0.1335] Cómo Dueles en los Labios — Maná (rock, es)
+        │ Cómo dueles en los labios
+        │ Cómo duele en todos lados
+        │ Cómo duelen sus caricias cuando ya se ha ido
+ 3. [0.1247] Los Dioses Ocultos — Caifanes (rock, es)
+        │ ¿Por qué no puedo andar a gatas?
+        │ Como lo hacen los locos
+        │ ¿Por qué no puedo aullarlo todo?
+ 4. [0.1245] Lose Somebody — Kygo & OneRepublic (electronic, en)
+        │ Sometimes you gotta lose somebody
+        │ Just to find out you really love someone
+        │ Oh-oh-oh, and I do, and I do, and I do, yeah
+ 5. [0.1047] EML Ritual — The Chemical Brothers (electronic, en)
+        │ I'm going to lose my mind
+        │ I don't know what to do
+        │ I'm going to lose my mind
+ 6. [0.1038] De Noche Todos los Gatos Son Pardos — Caifanes (rock, es)
+        │ Hay perros que no ladran
+        │ Pero te lamen los huesos
+        │ Hay gatos que maúllan
+ 7. [0.0992] Just Lose It — Eminem (hiphop, en)
+        │ Alright, now lose it (Ah-ah-ah-ah-ah)
+        │ Just lose it (Ah-ah-ah-ah-ah)
+        │ Go crazy (Ah-ah-ah-ah-ah)
+ 8. [0.0942] If I Lose Myself (Alesso vs OneRepublic) — OneRepublic & Alesso (electronic, en)
+        │ If I lose myself tonight, it'll be by your side.
+        │ I lose myself tonight. (Whoa-whoa-whoa)
+        │ If I lose myself tonight, it'll be you and I.
+ 9. [0.0903] El Baile de los Que Sobran — Los Prisioneros (rock, es)
+        │ Es otra noche más
+        │ De caminar
+        │ Es otro fin de mes
+10. [0.0882] Los Templos — Los Prisioneros (rock, es)
+        │ Esa mañana de domingo justo al despertar
+        │ Vi los templos despegando
+        │ Y no eran cohetes eran naves de rezar

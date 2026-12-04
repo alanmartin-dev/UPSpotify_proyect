@@ -1,0 +1,40 @@
+$ curl -s -X POST localhost:8010/api/search -H 'Content-Type: application/json' -d '{"query": "Only You", "topK": 3, "relatedK": 1}'
+{
+  "query": "Only You",
+  "results": [
+    {
+      "id": "59",
+      "title": "Only You",
+      "artist": "Alesso & Sentinel",
+      "score": 0.309
+    },
+    {
+      "id": "662",
+      "title": "Split (Only U)",
+      "artist": "Tiësto & The Chainsmokers",
+      "score": 0.0933
+    },
+    {
+      "id": "331",
+      "title": "Only Us",
+      "artist": "Kygo & Haux",
+      "score": 0.0893
+    }
+  ],
+  "related": {
+    "59": [
+      "Jericho (Remastered)"
+    ],
+    "662": [
+      "Want U 2"
+    ],
+    "331": [
+      "Darkside (feat. Au/Ra & Tomine Harket)"
+    ]
+  },
+  "meta": {
+    "model": "tfidf-cosine · título α=0.9",
+    "tookMs": 12.92,
+    "candidates": 2100
+  }
+}

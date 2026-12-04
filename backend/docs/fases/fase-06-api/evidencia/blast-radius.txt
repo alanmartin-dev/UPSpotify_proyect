@@ -1,0 +1,3 @@
+1820 búsquedas HTTP (GET y POST; 900 del corpus con seed 42 + 10 límite) · 61.8 s
+  contrato OK: 1820/1820 · sin resultados (noMatch): 10 · grupos de related: 17504, con 3: 17504
+  parámetros inválidos → {'vacía': 422, 'sin q': 422, 'topK=0': 422, 'genre=pop': 422, 'q 501': 422}

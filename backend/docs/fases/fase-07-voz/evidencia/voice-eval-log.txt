@@ -1,0 +1,8 @@
+experimento voice-previews · seed=42 · 60 fragmentos (20 por género; es=16, en=44)
+previews: 60 (60 descargados ahora) en /workspace/data/raw/previews
+  base · vad=no · idioma=es/en             top1  71.7%  top10  80.0%  MRR 0.736  idioma ok  95.0%  vacías  3.3%   4.29 ± 3.64 s  (carga 0.6 s)
+  base · vad=sí · idioma=es/en             top1  30.0%  top10  30.0%  MRR 0.301  idioma ok  41.7%  vacías 58.3%   1.28 ± 0.90 s  (carga 0.5 s)
+  small · vad=no · idioma=es/en            top1  80.0%  top10  81.7%  MRR 0.809  idioma ok  88.3%  vacías 11.7%   9.83 ± 8.77 s  (carga 45.6 s)
+  small · vad=sí · idioma=es/en            top1  35.0%  top10  40.0%  MRR 0.372  idioma ok  48.3%  vacías 51.7%   3.80 ± 5.03 s  (carga 0.8 s)
+  small · vad=no · idioma=auto             top1  76.7%  top10  78.3%  MRR 0.776  idioma ok  85.0%  vacías 13.3%  11.89 ± 12.25 s  (carga 0.7 s)
+resultados → /workspace/experiments/results/voice-previews/20261204T083245Z

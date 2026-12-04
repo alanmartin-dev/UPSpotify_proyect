@@ -1,0 +1,29 @@
+Evaluación sobre 2100 canciones de tu corpus (seed 42, tfidf-cosine · título α=0.9) · 10.7 s
+
+  consulta              n   top 1  top 10    MRR  fuera del top 10
+  título             2100   81.9%   99.7%  0.889  6
+  título + artista   2100   90.8%   99.9%  0.945  3
+  verso              2055   48.3%   82.2%  0.599  365
+
+  Peores por título (puesto · canción · consulta):
+       15 · We Made You — Eminem · 'We Made You'
+       13 · Your Love — Nicki Minaj · 'Your Love'
+       13 · Hey Ya! — Outkast · 'Hey Ya!'
+       13 · #!*@ Me — The Notorious B.I.G. · '#!*@ Me'
+       12 · FEEL. — Kendrick Lamar · 'FEEL.'
+       11 · The World Is Yours — Nas · 'The World Is Yours'
+
+  Peores por título + artista (puesto · canción · consulta):
+       20 · I Can — Nas · 'I Can Nas'
+       13 · The World Is Yours — Nas · 'The World Is Yours Nas'
+       11 · Made You Look — Nas · 'Made You Look Nas'
+
+  Peores por verso (puesto · canción · consulta):
+     1866 · Supersonic — Oasis · 'You can have it all, but'
+     1839 · Rape Me — Nirvana · 'Do it, and do it again'
+     1826 · Endless, Nameless — Nirvana · 'No mas, no mas, no mas, no mas'
+      804 · Intro — Calle 13 · 'Nada, nada, nada, nada, nada, nada'
+      685 · Savage — Tiësto & Deorro · 'Do it over, do it over'
+      642 · Unity — The Walkers, SAPPHIRE & Alan Walker · "That's just like you and me"
+      612 · Close My Eyes (feat. SACHA) — Marshmello & ILLENIUM · "Where it's just you and I"
+      474 · Sah Sah — Nancy Ajram & Marshmello · 'ونعيش أجمل سهراية بالصحبة الحلوة كفاية'

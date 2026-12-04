@@ -1,0 +1,44 @@
+$ python -m app.cli search vivo por amarte
+Consulta: 'vivo por amarte' → términos ['viv', 'vivo', 'amart']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 40.3 ms
+
+ 1. [0.1264] Miedo — Caifanes (rock, es)
+        │ Déjame amarte en vida
+        │ Hasta que el cielo
+        │ Se caiga por nosotros
+ 2. [0.1263] Azul — Zoé (rock, es)
+        │ Estoy hundiéndome en el hábito de amarte
+        │ Y tú ya me olvidaste
+        │ Tu mirada en el retrovisor
+ 3. [0.1162] Solo Dame Otra Oportunidad — Los Enanitos Verdes (rock, es)
+        │ Si amarte estuvo mal
+        │ Dame otra oportunidad
+        │ Dame otra oportunidad
+ 4. [0.1105] Vivir Sin Aire — Maná (rock, es)
+        │ Poder vivir sin aire
+        │ Como quisiera
+        │ Poder vivir sin agua
+ 5. [0.1045] La Llorona — Caifanes (rock, es)
+        │ ¡Ay!, no quiero amarte, llorona
+        │ ¡Ay!, no quiero llorar contigo
+        │ Ah-ah-ah, déjame ver tu piel
+ 6. [0.0994] Almohada — Los Bunkers (rock, es)
+        │ Que si aún estoy vivo, solo es para amarte
+        │ Pero todo pasa y a los sufrimientos
+        │ Como a las palabras, se las lleva el viento
+ 7. [0.0949] Clavado en un Bar — Maná (rock, es)
+        │ Deja amarte corazón
+        │ Ven y sácame de este bar
+        │ Estoy clavado
+ 8. [0.0888] El Derecho de Vivir en Paz — Los Bunkers (rock, es)
+        │ El derecho de vivir
+        │ Poeta Ho Chi Ming
+        │ Que golpea de Vietnam
+ 9. [0.0795] Latin Thugs (feat. Tego Calderón) — Cypress Hill (hiphop, en)
+        │ Vete manso, vete easy, quedate vivo
+        │ Como quiera que te ponga lo que hay es castigo
+        │ Soy vivo latino, pistola, cuchillo
+10. [0.0618] El Duelo — Zoé (rock, es)
+        │ ¿Que si volveré a amarte?
+        │ No puedo decir que no
+        │ Desde que me fui te he dejado atrás

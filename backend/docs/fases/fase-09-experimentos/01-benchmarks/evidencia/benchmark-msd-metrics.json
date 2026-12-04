@@ -1,0 +1,91 @@
+{
+  "dataset": {
+    "canciones": 27143,
+    "con_similares_lastfm": 19738,
+    "consultas": 3000
+  },
+  "busqueda": {
+    "palabras de la letra (6)": {
+      "todas": {
+        "n": 1000,
+        "recall@1": 0.62,
+        "recall@10": 0.908,
+        "mrr": 0.7159613606457585,
+        "no_encontrada": 0.0
+      },
+      "título repetido": {
+        "n": 146,
+        "recall@1": 0.6712328767123288,
+        "recall@10": 0.9315068493150684,
+        "mrr": 0.7703151850575911,
+        "no_encontrada": 0.0
+      },
+      "título único": {
+        "n": 854,
+        "recall@1": 0.6112412177985949,
+        "recall@10": 0.9039812646370023,
+        "mrr": 0.7066690206409253,
+        "no_encontrada": 0.0
+      }
+    },
+    "título": {
+      "todas": {
+        "n": 1000,
+        "recall@1": 0.595,
+        "recall@10": 0.92,
+        "mrr": 0.7103260995945028,
+        "no_encontrada": 0.0
+      },
+      "título repetido": {
+        "n": 146,
+        "recall@1": 0.23972602739726026,
+        "recall@10": 0.8013698630136986,
+        "mrr": 0.42760931282511055,
+        "no_encontrada": 0.0
+      },
+      "título único": {
+        "n": 854,
+        "recall@1": 0.6557377049180327,
+        "recall@10": 0.9402810304449649,
+        "mrr": 0.7586594144286143,
+        "no_encontrada": 0.0
+      }
+    },
+    "título + artista": {
+      "todas": {
+        "n": 1000,
+        "recall@1": 0.825,
+        "recall@10": 0.989,
+        "mrr": 0.8871688836163836,
+        "no_encontrada": 0.0
+      },
+      "título repetido": {
+        "n": 146,
+        "recall@1": 0.6438356164383562,
+        "recall@10": 0.9657534246575342,
+        "mrr": 0.7609890490027477,
+        "no_encontrada": 0.0
+      },
+      "título único": {
+        "n": 854,
+        "recall@1": 0.8559718969555035,
+        "recall@10": 0.9929742388758782,
+        "mrr": 0.9087406117821808,
+        "no_encontrada": 0.0
+      }
+    }
+  },
+  "recomendacion": {
+    "semillas": 2000,
+    "similares_por_semilla_media": 7.7175,
+    "hit@3": 0.108,
+    "precision@3": 0.03733333333333333,
+    "precision@3_azar": 0.00028433792646083563,
+    "mejora_sobre_azar": 131.2991685563114,
+    "hit@3_azar": 0.0008526886083081848,
+    "recs_mismo_artista": 0.44116666666666665,
+    "precision@3_mismo_artista_azar": 0.0675,
+    "hit@3_mismo_artista_azar": 0.189,
+    "similares_lastfm_mismo_artista": 0.18534547724258757
+  }
+}

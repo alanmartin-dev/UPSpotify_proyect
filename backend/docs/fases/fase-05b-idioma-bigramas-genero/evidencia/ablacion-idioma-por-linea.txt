@@ -1,0 +1,3 @@
+versos en el otro idioma: 346 en 101 canciones (es→en 167, en→es 179)
+idioma por línea=no: top1=0.908 top10=0.960 MRR=0.930
+idioma por línea=sí: top1=0.832 top10=0.954 MRR=0.879

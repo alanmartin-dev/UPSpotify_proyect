@@ -1,0 +1,6 @@
+$ python -m app.cli check-song De Música Ligera
+Canción: [2015] De Música Ligera — Soda Stereo (rock, es)
+
+  título            puesto    1  ✅ top 1              consulta: 'De Música Ligera'
+  título + artista  puesto    1  ✅ top 1              consulta: 'De Música Ligera Soda Stereo'
+  verso             puesto    1  ✅ top 1              consulta: 'Algún tiempo atrás pensé en escribirle'

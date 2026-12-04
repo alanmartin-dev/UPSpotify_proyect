@@ -1,0 +1,10 @@
+# errores de POST /api/search/audio por HTTP (contenedor api, whisper-small)
+archivo vacío                 {"detail":"el archivo de audio está vacío"} → HTTP 400
+no es audio (yaml)             {"detail":"no se pudo leer el audio (InvalidDataError)"} → HTTP 422
+11 MB (> 10 MB)                {"detail":"el audio supera 10 MB"} → HTTP 413
+género desconocido            {"detail":"género desconocido 'pop'; válidos: electronic, hiphop, rock"} → HTTP 422
+topK=0                         {"detail":[{"type":"greater_than_equal","loc":["body","topK"],"msg":"Input should be greater than or equal to 1","input":"0","ctx":{"ge":1}}]} → HTTP 422
+sin file                       {"detail":[{"type":"missing","loc":["body","file"],"msg":"Field required","input":null}]} → HTTP 422
+
+# genre=all y relatedK=1 con el m4a de De Música Ligera
+top3: ['De Música Ligera', 'Mariposa Traicionera', 'Corazón Delator'] | recs por grupo: [1, 1, 1]

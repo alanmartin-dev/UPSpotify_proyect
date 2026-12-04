@@ -1,0 +1,20 @@
+$ python -m app.cli search musica ligera --k 5 --genre electronic
+Consulta: 'musica ligera' · género=electronic → términos ['es:music', 'es:liger', 'es:music_liger', 'en:musica', 'en:ligera', 'en:musica_ligera']
+Modelo: tfidf-cosine · título α=0.9 · 2100 candidatas · 17.2 ms
+
+2 canciones relacionadas (las demás no comparten ninguna palabra con la consulta).
+
+ 1. [0.0237] Rocas (feat. Bnegao) — Bomba Estéreo (electronic, es)
+        │ Donde la energía y la música te fluya
+        │ Bulla, bulla, hagamos una bulla
+        │ Donde la energía y la música te fluya
+        ↳ recomendada [0.0409] Playa Grande — SOFI TUKKER & Bomba Estéreo (electronic)
+        ↳ recomendada [0.0309] Sintiendo — Bomba Estéreo (electronic)
+        ↳ recomendada [0.0287] Pa' Respirar — Bomba Estéreo (electronic)
+ 2. [0.0136] Zoriontasuna (La vida es de verdad) — ZETAK & Bomba Estéreo (electronic, es)
+        │ Y oigo música desde la plaza tocan "óleo de mujer"
+        │ Como volver a nacer
+        │ Ta azkenean, bularra eguzkitan
+        ↳ recomendada [0.0289] Bailar Conmigo — Bomba Estéreo (electronic)
+        ↳ recomendada [0.0278] El Alma Y El Cuerpo — Bomba Estéreo (electronic)
+        ↳ recomendada [0.0250] Caribbean Power — Bomba Estéreo (electronic)

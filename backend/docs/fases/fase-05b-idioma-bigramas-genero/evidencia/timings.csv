@@ -1,0 +1,5 @@
+operacion,media_ms,desv_ms,n
+search 'corazon partio',24.55,0.45,20
+search 'musica ligera',24.84,0.47,20
+search 'musica ligera' --genre electronic,8.41,0.65,20
+search 'Chemical brothers',24.18,0.61,20

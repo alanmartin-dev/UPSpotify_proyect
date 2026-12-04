@@ -1,0 +1,5 @@
+Tiempos F5 (N=5; media por consulta sobre 200 títulos, seed 42; tras 20 de calentamiento)
+
+  recomendaciones_para_10_canciones        media=   7.735 ms  desv= 0.133
+  busqueda_completa_con_recomendaciones    media=  16.069 ms  desv= 0.183
+  busqueda_sin_recomendaciones (F4)        media=   7.082 ms  desv= 0.162

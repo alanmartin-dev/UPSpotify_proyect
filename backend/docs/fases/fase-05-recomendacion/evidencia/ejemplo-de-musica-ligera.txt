@@ -1,0 +1,17 @@
+Canción del top: [2015] De Música Ligera — Soda Stereo
+Top 10 de la búsqueda (excluidas de las recomendaciones): ['De Música Ligera', 'Music:Response', 'Vida De Perros', 'Music Reach (1,2,3,4)', 'One More Time', 'Un Beso y Una Flor', 'Mariposa Traicionera', 'Human After All / Together / One More Time / Music Sounds Better with You (Bonus Track)', 'Una Noche en Potrerillos', 'En el Cementerio']
+
+↳ La Voz — Canserbero: coseno = Σ peso_a·peso_b = 0.0994  (9 términos en común)
+     aportan más: liger (0.0233), aquel (0.0161), ros (0.0129), atras (0.0118), algun (0.0088)
+↳ Coral — Soda Stereo: coseno = Σ peso_a·peso_b = 0.0937  (6 términos en común)
+     aportan más: despert (0.0207), stere (0.0181), sod (0.0179), piens (0.0155), secret (0.0136)
+↳ Paramar — Los Prisioneros: coseno = Σ peso_a·peso_b = 0.0933  (6 términos en común)
+     aportan más: evit (0.0306), son (0.0153), algun (0.0149), amor (0.0146), pens (0.0119)
+
+Vecinos más cercanos de la canción en todo el corpus (antes de excluir el top):
+   1.0000  De Música Ligera — Soda Stereo  ← en el top 10, se excluye
+   0.1196  Un Beso y Una Flor — Vico C & Seguridad Social  ← en el top 10, se excluye
+   0.1168  Una Noche en Potrerillos — Los Enanitos Verdes  ← en el top 10, se excluye
+   0.0994  La Voz — Canserbero
+   0.0969  Mariposa Traicionera — Maná  ← en el top 10, se excluye
+   0.0937  Coral — Soda Stereo
