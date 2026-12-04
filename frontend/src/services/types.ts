@@ -35,6 +35,14 @@ export type SearchResponse = {
   meta: SearchMeta;
 };
 
+export type CatalogHealth = {
+  status: string;
+  songs: number;
+  model: string;
+  genres: string[];
+};
+
 export interface MusicRepository {
   search(query: string, genre?: string): Promise<SearchResponse>;
+  health?(): Promise<CatalogHealth>;
 }
