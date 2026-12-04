@@ -24,6 +24,9 @@ def top_k(song_ids: list[int], scores: np.ndarray, k: int) -> list[tuple[int, fl
     return [(int(ids[i]), float(scores[i])) for i in order]
 
 
+ALL_GENRES = "all"
+
+
 class SearchService:
     def __init__(self, retriever: Retriever, preprocessor: Preprocessor, songs: SongRepository,
                  snippets: SnippetExtractor, model_name: str, recommender: Recommender | None = None,
@@ -51,12 +54,13 @@ class SearchService:
         return Query(text=text, terms=self.preprocessor.query(text), full_terms=self.preprocessor.query_all(text))
 
     def search(self, query: str, k: int = 10, genre: str | None = None, related_k: int | None = None) -> SearchResult:
-        """Top k por coseno. Con `genre`, solo compiten las canciones de ese género (filtro, no re-ranking)."""
+        """Top k por coseno. Con `genre`, solo compiten las canciones de ese género (filtro, no re-ranking).
+        `genre="all"` equivale a no filtrar (valor del selector del front)."""
         start = time.perf_counter()
         q = self.build_query(query)
         terms = q.terms
         scores = np.clip(np.asarray(self.retriever.scores(q), dtype=float), 0.0, 1.0)
-        if genre:
+        if genre and genre != ALL_GENRES:
             scores = np.where(self.genre_mask(genre), scores, 0.0)
         ranked = top_k(self.retriever.song_ids, scores, k)
         if not ranked:

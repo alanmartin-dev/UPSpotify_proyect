@@ -424,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("search", help="F4: top k canciones por coseno TF-IDF con fragmento de letra")
     p.add_argument("query")
     p.add_argument("--k", type=int, default=10)
-    p.add_argument("--genre", help="solo canciones de este género (rock, hiphop, electronic)")
+    p.add_argument("--genre", help="solo canciones de este género (rock, hiphop, electronic; all = sin filtro)")
     p.add_argument("--models", default=MODELS_DIR)
     p.set_defaults(func=cmd_search)
 

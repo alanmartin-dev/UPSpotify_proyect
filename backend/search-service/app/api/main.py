@@ -1,7 +1,7 @@
 """F6 — API HTTP (FastAPI). Solo traduce HTTP ↔ SearchService; la composición real está en create_default_app.
 
     GET  /api/health
-    GET  /api/search?q=&topK=10&relatedK=3[&genre=rock|hiphop|electronic]
+    GET  /api/search?q=&topK=10&relatedK=3[&genre=rock|hiphop|electronic|all]
     POST /api/search  {"query", "topK", "relatedK", "genre"}
 
 Arranque: uvicorn app.api.main:create_default_app --factory --host 0.0.0.0 --port 8000

@@ -141,6 +141,14 @@ def test_genre_filter_keeps_only_that_genre(client):
     assert body["results"] and all(r["track"]["genres"] == ["hiphop"] for r in body["results"])
 
 
+def test_genre_all_is_the_same_as_no_genre(client):
+    plain = client.get("/api/search", params={"q": "noche amor"}).json()
+    every = client.get("/api/search", params={"q": "noche amor", "genre": "all"}).json()
+    assert every["results"] == plain["results"] and every["related"] == plain["related"]
+    posted = client.post("/api/search", json={"query": "noche amor", "genre": "all"}).json()
+    assert posted["results"] == plain["results"]
+
+
 def test_unknown_genre_is_a_422_with_the_valid_genres(client):
     res = client.get("/api/search", params={"q": "noche", "genre": "pop"})
     assert res.status_code == 422 and "electronic, hiphop, rock" in res.json()["detail"]

@@ -172,6 +172,11 @@ def test_without_genre_every_genre_competes():
     assert [r.song.id for r in result.results] == [2, 4, 3, 1]
 
 
+def test_genre_all_means_no_filter():
+    result = _genre_service({1: 0.2, 2: 0.9, 3: 0.5, 4: 0.7}, G).search("x", genre="all")
+    assert [r.song.id for r in result.results] == [2, 4, 3, 1]
+
+
 def test_genre_with_no_related_song_gives_no_match():
     result = _genre_service({1: 0.0, 2: 0.9, 3: 0.0, 4: 0.7}, G).search("x", genre="rock")
     assert result.no_match and result.results == []
