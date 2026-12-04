@@ -33,8 +33,15 @@ def _l2_normalize(matrix: sparse.csr_matrix) -> sparse.csr_matrix:
 
 
 class TfidfIndex:
-    def __init__(self, matrix: sparse.csr_matrix, terms: list[str], idf: np.ndarray, df: np.ndarray,
-                 song_ids: list[int], meta: dict | None = None):
+    def __init__(
+        self,
+        matrix: sparse.csr_matrix,
+        terms: list[str],
+        idf: np.ndarray,
+        df: np.ndarray,
+        song_ids: list[int],
+        meta: dict | None = None,
+    ):
         self.matrix = matrix
         self.terms = terms
         self.vocabulary = {t: i for i, t in enumerate(terms)}
@@ -61,8 +68,14 @@ class TfidfIndex:
         weights = tf.copy()
         weights.data = _log_tf(weights.data) * idf[weights.indices]
         weights.eliminate_zeros()  # términos con idf = 0 (están en todos los documentos)
-        return cls(_l2_normalize(weights), terms, idf, df, list(song_ids),
-                   {"n_docs": len(docs), "n_terms": len(terms), "formula": FORMULA})
+        return cls(
+            _l2_normalize(weights),
+            terms,
+            idf,
+            df,
+            list(song_ids),
+            {"n_docs": len(docs), "n_terms": len(terms), "formula": FORMULA},
+        )
 
     def query_vector(self, terms: list[str]) -> sparse.csr_matrix:
         counts = Counter(t for t in terms if t in self.vocabulary)
@@ -76,20 +89,47 @@ class TfidfIndex:
         """Coseno de la consulta contra cada canción (mismo orden que song_ids)."""
         return np.clip((self.matrix @ self.query_vector(terms).T).toarray().ravel(), 0.0, 1.0)
 
+    def top_k(self, terms: list[str], k: int = 10, allowed_mask: np.ndarray | None = None) -> list[tuple[int, float]]:
+        """Devuelve hasta k pares (song_id, score) con similitud estrictamente > 0."""
+        raw_scores = self.scores(terms)
+        if allowed_mask is not None:
+            raw_scores = np.where(allowed_mask, raw_scores, 0.0)
+
+        valid_rows = np.flatnonzero(raw_scores > 0.0)
+        if valid_rows.size == 0:
+            return []
+
+        ordered = valid_rows[np.argsort(-raw_scores[valid_rows])[:k]]
+        return [(self.song_ids[int(r)], float(raw_scores[int(r)])) for r in ordered]
+
     def save(self, directory: Path, corpus_sha256: str) -> None:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         sparse.save_npz(directory / "tfidf.npz", self.matrix, compressed=True)
-        meta = {**self.meta, "corpus_sha256": corpus_sha256,
-                "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        payload = {"meta": meta, "terms": self.terms, "idf": self.idf.tolist(), "df": self.df.tolist(),
-                   "song_ids": self.song_ids}
-        (directory / "tfidf.json").write_text(json.dumps(payload, ensure_ascii=False))
+        meta = {
+            **self.meta,
+            "corpus_sha256": corpus_sha256,
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        payload = {
+            "meta": meta,
+            "terms": self.terms,
+            "idf": self.idf.tolist(),
+            "df": self.df.tolist(),
+            "song_ids": self.song_ids,
+        }
+        (directory / "tfidf.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
     @classmethod
     def load(cls, directory: Path) -> "TfidfIndex":
         directory = Path(directory)
-        payload = json.loads((directory / "tfidf.json").read_text())
+        payload = json.loads((directory / "tfidf.json").read_text(encoding="utf-8"))
         matrix = sparse.load_npz(directory / "tfidf.npz").tocsr()
-        return cls(matrix, payload["terms"], np.array(payload["idf"]), np.array(payload["df"]),
-                   payload["song_ids"], payload["meta"])
+        return cls(
+            matrix,
+            payload["terms"],
+            np.array(payload["idf"]),
+            np.array(payload["df"]),
+            payload["song_ids"],
+            payload["meta"],
+        )

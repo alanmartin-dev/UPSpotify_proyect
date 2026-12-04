@@ -13,3 +13,6 @@ pyyaml
 matplotlib
 nltk
 scipy
+scikit-learn
+fastapi
+uvicorn[standard]

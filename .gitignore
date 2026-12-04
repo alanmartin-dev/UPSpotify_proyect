@@ -7,3 +7,7 @@ dist-ssr
 !.env.example
 .DS_Store
 session-*.md
+models_v2/
+backend/models_v2/
+__pycache__/
+*.py[cod]

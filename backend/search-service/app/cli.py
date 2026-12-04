@@ -13,7 +13,7 @@ def cmd_env(args: argparse.Namespace) -> int:
     data = json.dumps(collect_env(), indent=2, ensure_ascii=False)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(data + "\n")
+        Path(args.out).write_text(data + "\n", encoding="utf-8")
     print(data)
     return 0
 
@@ -34,7 +34,7 @@ def cmd_capture(args: argparse.Namespace) -> int:
     render_png(header + output, out, title=args.title or out.stem)
     if args.txt:
         Path(args.txt).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.txt).write_text(header + output)
+        Path(args.txt).write_text(header + output, encoding="utf-8")
     return code
 
 
@@ -132,7 +132,8 @@ def cmd_preprocess(args: argparse.Namespace) -> int:
 def _songs_from_csv(path: str) -> list[dict]:
     import csv
 
-    return list(csv.DictReader(open(path, encoding="utf-8")))
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
 
 
 def cmd_nlp_steps(args: argparse.Namespace) -> int:
