@@ -10,6 +10,7 @@ import { ChipButton } from "@/components/ui/Chip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSearchRecommendations } from "@/hooks/useSearchRecommendations";
 import { cn } from "@/lib/cn";
+import { detectGenreFromQuery } from "@/lib/genreIntent";
 import { addRecentSearch } from "@/lib/recentSearches";
 import { usePlayerStore } from "@/store/playerStore";
 
@@ -62,7 +63,10 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const query = (params.get("q") ?? "").trim();
-  const activeGenre = (params.get("genre") ?? "all").toLowerCase();
+  const explicitGenre = params.get("genre")?.toLowerCase() ?? null;
+  const inferredGenre = detectGenreFromQuery(query);
+  const activeGenre = explicitGenre ?? inferredGenre ?? "all";
+  const isAutoGenre = !explicitGenre && Boolean(inferredGenre);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showXRay, setShowXRay] = useState(false);
   const playTrack = usePlayerStore((state) => state.playTrack);
@@ -78,8 +82,12 @@ export function SearchPage() {
 
   const setGenre = (genreId: string) => {
     const next = new URLSearchParams(params);
-    if (genreId === "all") next.delete("genre");
-    else next.set("genre", genreId);
+    if (genreId === "all") {
+      if (inferredGenre) next.set("genre", "all");
+      else next.delete("genre");
+    } else {
+      next.set("genre", genreId);
+    }
     setParams(next);
   };
 
@@ -145,6 +153,11 @@ export function SearchPage() {
             </button>
           );
         })}
+        {isAutoGenre && (
+          <span className="ml-1 text-[11px] text-muted">
+            Filtro detectado automáticamente
+          </span>
+        )}
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

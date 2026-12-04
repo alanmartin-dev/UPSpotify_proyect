@@ -28,7 +28,7 @@ export class HttpMusicRepository implements MusicRepository {
       topK: "10",
       relatedK: "3",
     });
-    if (genre && genre !== "all") {
+    if (genre) {
       params.set("genre", genre);
     }
 

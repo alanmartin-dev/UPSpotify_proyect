@@ -3,11 +3,10 @@ import { musicRepository } from "@/services";
 
 export function useSearchRecommendations(query: string, genre?: string) {
   const trimmed = query.trim();
-  const normalizedGenre = genre && genre !== "all" ? genre : undefined;
 
   return useQuery({
-    queryKey: ["recommendations", trimmed.toLowerCase(), normalizedGenre ?? "all"],
-    queryFn: () => musicRepository.search(trimmed, normalizedGenre),
+    queryKey: ["recommendations", trimmed.toLowerCase(), genre ?? "auto"],
+    queryFn: () => musicRepository.search(trimmed, genre),
     enabled: trimmed.length >= 2,
     staleTime: 5 * 60 * 1000,
     placeholderData: keepPreviousData,
