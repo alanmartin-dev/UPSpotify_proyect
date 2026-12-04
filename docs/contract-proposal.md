@@ -1,6 +1,6 @@
 # Propuesta de extensión del contrato de API (para el frontend)
 
-El contrato actual (`docs/api-contract.md`, `src/services/types.ts`) se respeta tal cual. Para cumplir el PDF del proyecto el backend necesita **añadir** estos campos y rutas; todos son opcionales/aditivos, así que el front actual no se rompe.
+El contrato actual (`docs/api-contract.md`, `frontend/src/services/types.ts`) se respeta tal cual. Para cumplir el PDF del proyecto el backend necesita **añadir** estos campos y rutas; todos son opcionales/aditivos, así que el front actual no se rompe.
 
 ## 1. Fragmento de letra (requisito 3 del PDF)
 
