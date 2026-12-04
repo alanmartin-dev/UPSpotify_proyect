@@ -32,3 +32,12 @@ def test_each_search_is_stored_as_one_row(engine):
     assert [(r.query, r.query_clean, r.origin, r.top_ids) for r in rows] == [
         ("Corazón partío", "es:corazon es:parti", "text", [3, 1, 2]), ("xyz", None, "text", [])]
     assert rows[0].latency_ms == 12.5 and rows[0].model == "tfidf-cosine" and rows[0].created_at is not None
+
+
+def test_a_voice_search_stores_its_transcription(engine):
+    PostgresSearchLog(engine).record(SearchLogEntry(query="de música ligera", terms=["es:music", "es:liger"],
+                                                    model="tfidf-cosine", origin="voice", latency_ms=900.0,
+                                                    top_ids=[7], transcription="de música ligera"))
+    with Session(engine) as s:
+        row = s.scalars(select(SearchLog)).one()
+    assert (row.origin, row.transcription, row.top_ids) == ("voice", "de música ligera", [7])

@@ -15,3 +15,7 @@ nltk
 scipy
 fastapi
 uvicorn
+faster-whisper
+# faster-whisper 1.2.1 llama a av.open(metadata_errors=...), que av>=14 ya no acepta (hallazgo de Katsuro)
+av<14
+python-multipart

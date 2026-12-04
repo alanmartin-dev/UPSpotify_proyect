@@ -188,5 +188,5 @@ def test_cors_allows_the_front_origin_only(client):
 def test_health_reports_the_loaded_model(client):
     body = client.get("/api/health").json()
     assert body == {"status": "ok", "songs": len(SONGS), "model": body["model"],
-                    "genres": ["electronic", "hiphop", "rock"]}
+                    "genres": ["electronic", "hiphop", "rock"], "voice": None}  # sin transcriptor (F7)
     assert body["model"].startswith("tfidf-cosine")

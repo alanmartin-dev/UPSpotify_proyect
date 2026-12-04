@@ -1,0 +1,14 @@
+# F7 — Búsqueda por voz con fragmentos reales: el previewUrl de iTunes (30 s, con música de fondo).
+# Fragmento → Whisper → búsqueda TF-IDF de la F6 → puesto de la canción de la que salió el audio.
+name: voice-previews
+seed: 42
+per_genre: 20             # 60 fragmentos: 20 rock, 20 hiphop, 20 electronic
+paths:
+  upspotify: data/canciones.csv
+  previews: data/raw/previews   # caché de los .m4a (no se sube; se descarga de nuevo si falta)
+configs:
+  - {model: base,  vad: false, languages: [es, en]}
+  - {model: base,  vad: true,  languages: [es, en]}
+  - {model: small, vad: false, languages: [es, en]}
+  - {model: small, vad: true,  languages: [es, en]}
+  - {model: small, vad: false, languages: null}     # idioma libre (como Alan y Katsuro)

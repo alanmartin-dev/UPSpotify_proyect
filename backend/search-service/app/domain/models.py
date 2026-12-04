@@ -99,3 +99,13 @@ class SearchLogEntry:
     origin: str        # "text" (F6) · "voice" (F7)
     latency_ms: float
     top_ids: list[int]
+    transcription: str | None = None  # solo búsquedas por voz
+
+
+@dataclass(frozen=True)
+class Transcription:
+    """Lo que el reconocimiento de voz entendió de un audio (F7)."""
+
+    text: str               # "" si no entendió nada
+    language: str | None    # código ISO 639-1 ("es", "en") o None si no hubo voz
+    duration_s: float       # duración del audio recibido
