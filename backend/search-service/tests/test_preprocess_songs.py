@@ -47,8 +47,8 @@ def _clean(engine):
 def test_fills_clean_text_with_title_artist_and_lyrics_in_the_song_language(engine):
     assert preprocess_songs(engine, TextPreprocessor()) == {"processed": 2, "pending_before": 2}
     clean = _clean(engine)
-    assert clean["1"] == "numb artista tire want"
-    assert clean["2"] == "corazon artist corazon rot amor"
+    assert clean["1"] == "en:numb en:artista en:tire en:want en:tire_want"
+    assert clean["2"] == "es:corazon es:artist es:corazon es:rot es:amor es:corazon_rot es:rot_amor"
 
 
 def test_second_run_only_processes_songs_still_pending(engine):

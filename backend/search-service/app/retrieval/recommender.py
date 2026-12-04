@@ -3,6 +3,9 @@
 Similitud canción–canción = coseno entre sus vectores TF-IDF unitarios (índice de la F3, canción
 completa). Asignación voraz en el orden del top: el 1.º resultado elige primero.
 Solo coseno > 0 (misma regla que la búsqueda: nunca se muestra algo sin relación).
+Con `genres`: primero las del mismo género que la canción (por coseno) y, si no llegan a k, se
+completa con las demás (por coseno). El ranking sigue siendo el coseno; el género solo decide en
+qué grupo se busca antes (la lista final se muestra por coseno ↓), para que una canción de rap no recomiende EDM por compartir "baby".
 """
 
 import numpy as np
@@ -11,8 +14,9 @@ from app.retrieval.tfidf import TfidfIndex
 
 
 class TfidfRecommender:
-    def __init__(self, index: TfidfIndex):
+    def __init__(self, index: TfidfIndex, genres: dict[int, str] | None = None):
         self.index = index
+        self.genres = genres
         self._ids = np.asarray(index.song_ids)
         self._row = {song_id: row for row, song_id in enumerate(index.song_ids)}
 
@@ -26,13 +30,14 @@ class TfidfRecommender:
         result = {}
         for song_id in top_ids:
             scores = self.similar(song_id)
-            picks = []
-            for i in np.lexsort((self._ids, -scores)):  # coseno ↓, empate por id ↑
-                candidate = int(self._ids[i])
-                if scores[i] <= 0 or len(picks) == k:
-                    break
-                if candidate not in used and candidate != song_id:
-                    picks.append((candidate, float(scores[i])))
+            ranked = [(int(self._ids[i]), float(scores[i]))  # coseno ↓, empate por id ↑
+                      for i in np.lexsort((self._ids, -scores)) if scores[i] > 0]
+            ranked = [(c, s) for c, s in ranked if c not in used and c != song_id]
+            if self.genres:
+                genre = self.genres.get(song_id)
+                ranked = ([c for c in ranked if self.genres.get(c[0]) == genre]
+                          + [c for c in ranked if self.genres.get(c[0]) != genre])
+            picks = sorted(ranked[:k], key=lambda c: (-c[1], c[0]))  # se muestran por coseno ↓
             used.update(c for c, _ in picks)
             result[song_id] = picks
         return result

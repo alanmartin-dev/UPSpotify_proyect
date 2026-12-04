@@ -35,15 +35,29 @@ class SearchService:
         self.songs = songs
         self.snippets = snippets
         self.model_name = model_name
+        self._genres: np.ndarray | None = None  # género alineado con retriever.song_ids (se lee una vez)
+
+    def genre_mask(self, genre: str) -> np.ndarray:
+        """True en las canciones del género pedido. Género desconocido → ValueError con los válidos."""
+        if self._genres is None:
+            by_id = self.songs.genres()
+            self._genres = np.array([by_id.get(i, "") for i in self.retriever.song_ids])
+        valid = sorted(set(self._genres) - {""})
+        if genre not in valid:
+            raise ValueError(f"género desconocido {genre!r}; válidos: {', '.join(valid)}")
+        return self._genres == genre
 
     def build_query(self, text: str) -> Query:
         return Query(text=text, terms=self.preprocessor.query(text), full_terms=self.preprocessor.query_all(text))
 
-    def search(self, query: str, k: int = 10) -> SearchResult:
+    def search(self, query: str, k: int = 10, genre: str | None = None) -> SearchResult:
+        """Top k por coseno. Con `genre`, solo compiten las canciones de ese género (filtro, no re-ranking)."""
         start = time.perf_counter()
         q = self.build_query(query)
         terms = q.terms
         scores = np.clip(np.asarray(self.retriever.scores(q), dtype=float), 0.0, 1.0)
+        if genre:
+            scores = np.where(self.genre_mask(genre), scores, 0.0)
         ranked = top_k(self.retriever.song_ids, scores, k)
         if not ranked:
             return SearchResult(query=query, terms=terms, results=[], model=self.model_name,

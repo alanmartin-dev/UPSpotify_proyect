@@ -23,13 +23,13 @@ def test_stopwords_are_removed_with_or_without_accents():
 
 
 @pytest.mark.parametrize("text,lang,expected", [
-    ("canciones de amor", "es", ["cancion", "amor"]),
-    ("Corazón partío", "es", ["corazon", "parti"]),
-    ("feeling so faithless expecting", "en", ["feel", "faithless", "expect"]),
-    ("99 Problems", "en", ["99", "problem"]),
+    ("canciones de amor", "es", ["es:cancion", "es:amor"]),
+    ("Corazón partío", "es", ["es:corazon", "es:parti"]),
+    ("feeling so faithless expecting", "en", ["en:feel", "en:faithless", "en:expect"]),
+    ("99 Problems", "en", ["en:99", "en:problem"]),
 ])
 def test_document_is_stemmed_with_the_song_language(text, lang, expected):
-    assert pp.document(text, lang) == expected
+    assert pp.document(text, lang, bigrams=False) == expected
 
 
 def test_query_without_accents_or_enie_matches_the_document():
@@ -39,8 +39,8 @@ def test_query_without_accents_or_enie_matches_the_document():
 
 def test_query_is_stemmed_with_both_languages():
     q = pp.query("corazones feeling")
-    assert "corazon" in q  # stemmer español
-    assert "feel" in q  # stemmer inglés
+    assert "es:corazon" in q  # stemmer español
+    assert "en:feel" in q  # stemmer inglés
 
 
 @pytest.mark.parametrize("text,lang", [
@@ -52,7 +52,7 @@ def test_every_document_term_is_reachable_from_a_query_with_the_same_words(text,
 
 
 def test_query_keeps_repeated_terms_for_term_frequency():
-    assert pp.query("love love").count("love") == 2
+    assert pp.query("love love").count("en:love") == 2
 
 
 def test_lyrics_made_only_of_stopwords_give_no_terms():
@@ -65,10 +65,11 @@ def test_document_text_joins_title_artist_and_lyrics():
 
 def test_steps_show_every_stage_of_the_pipeline():
     steps = pp.steps("[Chorus] Corazón ROTO de amor", "es")
-    assert list(steps) == ["original", "normalizado", "tokens", "sin_stopwords", "stemming"]
+    assert list(steps) == ["original", "normalizado", "tokens", "sin_stopwords", "stemming", "terminos"]
     assert steps["tokens"] == ["corazon", "roto", "de", "amor"]
     assert steps["sin_stopwords"] == ["corazon", "roto", "amor"]
     assert steps["stemming"] == ["corazon", "rot", "amor"]
+    assert steps["terminos"] == ["es:corazon", "es:rot", "es:amor", "es:corazon_rot", "es:rot_amor"]
 
 
 @pytest.mark.parametrize("title,artist,lang", [
@@ -82,11 +83,60 @@ def test_titles_made_only_of_stopwords_are_still_findable_by_title(title, artist
 
 def test_song_document_keeps_every_title_word_but_filters_lyrics():
     doc = pp.song_document("Only You", "Yazoo", "Only you and me", "en")
-    assert doc[:2] == ["onli", "you"]          # título completo (stemmed)
-    assert doc[2:] == ["yazoo"]                # artista + letra sin stopwords
+    assert doc[:3] == ["en:onli", "en:you", "en:onli_you"]  # título completo (stemmed) + bigrama
+    assert doc[3:] == ["en:yazoo"]                          # artista + letra sin stopwords
 
 
 def test_query_falls_back_to_unfiltered_words_only_when_everything_is_a_stopword():
-    assert "you" in pp.query("only you")       # todo stopwords → se usan sus palabras
+    assert "en:you" in pp.query("only you")    # todo stopwords → se usan sus palabras
     q = pp.query("only love")                  # hay contenido → no hay fallback
-    assert "love" in q and "onli" not in q and "only" not in q
+    assert "en:love" in q and "en:onli" not in q and "es:only" not in q
+
+
+# --- Prefijo de idioma (idea de Alan): un stem español y uno inglés iguales NO son el mismo término ---
+
+def test_document_terms_carry_the_song_language():
+    assert pp.document("corazón roto", "es", bigrams=False) == ["es:corazon", "es:rot"]
+    assert pp.document("party", "en", bigrams=False) == ["en:parti"]
+
+
+def test_spanish_partio_and_english_party_no_longer_collide():
+    # Snowball("partio") == Porter("party") == "parti": sin prefijo, "corazon partio" traía fiestas en inglés.
+    query = set(pp.query("corazon partio"))
+    assert "en:parti" not in query
+    assert not query & set(pp.document("We're gonna throw a party", "en"))
+    assert "es:parti" in query and "es:parti" in pp.document("Corazón partío", "es")
+
+
+def test_query_terms_are_prefixed_with_each_language_stemmer():
+    q = pp.query("corazones feeling", bigrams=False)
+    assert {"es:corazon", "en:feel"} <= set(q)
+
+
+# --- Bigramas dentro de la misma línea (idea de Alan / Katsuro) ---
+
+def test_bigrams_join_adjacent_content_words_of_the_same_line():
+    assert pp.document("música ligera", "es") == ["es:music", "es:liger", "es:music_liger"]
+
+
+def test_bigrams_never_cross_a_line_break():
+    doc = pp.document("música\nligera", "es")
+    assert "es:music_liger" not in doc and {"es:music", "es:liger"} <= set(doc)
+
+
+def test_query_bigram_matches_the_document_bigram():
+    assert "es:music_liger" in pp.query("Musica Ligera")
+
+
+def test_bigrams_can_be_switched_off_to_measure_them():
+    plain = TextPreprocessor(bigrams=False)
+    assert plain.document("música ligera", "es") == ["es:music", "es:liger"]
+    assert not any("_" in t for t in plain.query("musica ligera"))
+
+
+
+
+def test_a_verse_in_the_other_language_keeps_the_song_language():
+    # Medido: detectar el idioma por línea empeoraba la búsqueda de versos bilingües (idf, ver docstring).
+    doc = pp.document("I want you in my life tonight", "es", bigrams=False)
+    assert doc[0] == "es:want" and set(doc) & set(pp.query("I want you in my life tonight"))

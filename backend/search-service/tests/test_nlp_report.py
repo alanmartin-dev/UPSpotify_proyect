@@ -23,8 +23,8 @@ def test_corpus_stats_counts_tokens_and_vocabulary_at_each_stage():
     assert stages["sin_stopwords"]["vocab"] >= stages["stemming"]["vocab"]  # feeling/feel, roto/rot se agrupan
     assert stats["documents"] == 3
     assert stats["empty_documents"] == 0
-    assert stats["top_terms_by_genre"]["rock"][0][0] == "rot"
-    assert dict(stats["top_terms_by_genre"]["electronic"])["feel"] == 2
+    assert stats["top_terms_by_genre"]["rock"][0][0] == "es:rot"
+    assert dict(stats["top_terms_by_genre"]["electronic"])["en:feel"] == 2
 
 
 def test_write_report_saves_json_and_charts(tmp_path):

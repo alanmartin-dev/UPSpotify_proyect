@@ -141,7 +141,7 @@ def cmd_nlp_steps(args: argparse.Namespace) -> int:
     pp = TextPreprocessor()
     for stage, value in pp.steps(args.text, args.lang).items():
         print(f"{stage:14s} {value}")
-    print(f"{'consulta':14s} {pp.query(args.text)}   (stems es ∪ en, como se procesa una búsqueda)")
+    print(f"{'consulta':14s} {pp.query(args.text)}   (stems es ∪ en con prefijo + bigramas, como se procesa una búsqueda)")
     return 0
 
 
@@ -165,7 +165,7 @@ def cmd_index(args: argparse.Namespace) -> int:
 
     t0 = time.perf_counter()
     r = build_index(make_engine(), Path(args.out))
-    print(f"Índice TF-IDF → {args.out}/tfidf.npz + tfidf.json")
+    print(f"Índices TF-IDF → {args.out}/tfidf y tfidf_title (.npz + .json)")
     print(f"  canciones={r['n_docs']}  términos={r['n_terms']}  valores no nulos={r['nnz']}  "
           f"densidad={r['density']:.4%}  pendientes de preprocesar={r['pending_preprocess']}")
     print(f"  corpus sha256={r['corpus_sha256'][:16]}…  tiempo={(time.perf_counter() - t0) * 1000:.0f} ms")
@@ -184,7 +184,7 @@ def cmd_tfidf_explain(args: argparse.Namespace) -> int:
     n = idx.meta["n_docs"]
     for term in args.terms:
         if term not in idx.vocabulary:
-            print(f"'{term}': no está en el vocabulario (escribe el término ya preprocesado, p. ej. 'rot' para 'roto')")
+            print(f"'{term}': no está en el vocabulario (escribe el término ya preprocesado, con su idioma: p. ej. 'es:rot' para 'roto')")
             continue
         col = idx.vocabulary[term]
         df, idf = int(idx.df[col]), float(idx.idf[col])
@@ -220,16 +220,22 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     from app.services.search_service import SearchService
 
     pp = TextPreprocessor()
-    document = TfidfIndex.load(Path(models_dir))
-    retriever = TitleBoostedRetriever(document, TfidfIndex.load(Path(models_dir), name="tfidf_title"), alpha=DEFAULT_ALPHA)
-    return SearchService(retriever, pp, PostgresSongRepository(make_engine()), SnippetExtractor(pp),
-                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=TfidfRecommender(document))
+    models, songs = Path(models_dir), PostgresSongRepository(make_engine())
+    document = TfidfIndex.load(models)
+    retriever = TitleBoostedRetriever(document, TfidfIndex.load(models, name="tfidf_title"), alpha=DEFAULT_ALPHA)
+    recommender = TfidfRecommender(document, genres=songs.genres())
+    return SearchService(retriever, pp, songs, SnippetExtractor(pp),
+                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=recommender)
 
 
 def cmd_search(args: argparse.Namespace) -> int:
     service = make_tfidf_search_service(args.models)
-    result = service.search(args.query, k=args.k)
-    print(f"Consulta: {result.query!r} → términos {result.terms}")
+    try:
+        result = service.search(args.query, k=args.k, genre=args.genre)
+    except ValueError as e:
+        print(e)
+        return 2
+    print(f"Consulta: {result.query!r}" + (f" · género={args.genre}" if args.genre else "") + f" → términos {result.terms}")
     print(f"Modelo: {result.model} · {result.candidates} candidatas · {result.took_ms:.1f} ms\n")
     if result.no_match:
         from app.domain.models import NO_MATCH_MESSAGE
@@ -418,6 +424,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("search", help="F4: top k canciones por coseno TF-IDF con fragmento de letra")
     p.add_argument("query")
     p.add_argument("--k", type=int, default=10)
+    p.add_argument("--genre", help="solo canciones de este género (rock, hiphop, electronic)")
     p.add_argument("--models", default=MODELS_DIR)
     p.set_defaults(func=cmd_search)
 

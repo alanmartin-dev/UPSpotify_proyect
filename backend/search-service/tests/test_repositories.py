@@ -41,3 +41,15 @@ def test_postgres_and_in_memory_repositories_return_the_same_records(engine):
     assert isinstance(numb, SongRecord)
     assert (numb.title, numb.year, numb.duration_ms, numb.preview_url) == ("Numb", 2003, 187508, "p")
     assert from_db[ids[1]].year is None
+
+
+@pytest.mark.integration
+def test_both_repositories_give_the_genre_of_every_song(engine):
+    with Session(engine) as s:
+        s.add_all([Song(source="itunes", external_id=e, title=e, artist="a", genre=g, lyrics="l", language="en",
+                        content_hash=e) for e, g in [("1", "rock"), ("2", "hiphop")]])
+        s.commit()
+    from_db = PostgresSongRepository(engine)
+    in_memory = InMemorySongRepository(list(from_db.get_many(list(from_db.genres())).values()))
+    assert sorted(from_db.genres().values()) == ["hiphop", "rock"]
+    assert from_db.genres() == in_memory.genres()

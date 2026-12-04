@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from app.domain.models import NO_MATCH_MESSAGE, SongRecord
 from app.infra.repositories import InMemorySongRepository
@@ -146,3 +147,36 @@ def test_no_match_has_no_recommendations():
 
 def test_without_recommender_related_is_empty():
     assert _service({1: 0.5}).search("x").related == {}
+
+
+# --- Filtro de género (idea de Katsuro): lo elige quien busca, no se adivina con reglas ---
+
+def _genre_service(scores_by_id, genres, recommender=None):
+    songs = [SongRecord(id=i, title=f"Canción {i}", artist=f"A{i}", album=None, genre=genres[i], year=None,
+                        duration_ms=None, cover_url=None, preview_url=None, external_url=None,
+                        lyrics=f"letra {i}", language="es") for i in scores_by_id]
+    return SearchService(FakeRetriever(scores_by_id), TextPreprocessor(), InMemorySongRepository(songs),
+                         SnippetExtractor(TextPreprocessor()), model_name="fake", recommender=recommender)
+
+
+G = {1: "rock", 2: "hiphop", 3: "rock", 4: "electronic"}
+
+
+def test_genre_filter_keeps_only_songs_of_that_genre_in_cosine_order():
+    result = _genre_service({1: 0.2, 2: 0.9, 3: 0.5, 4: 0.7}, G).search("x", genre="rock")
+    assert [r.song.id for r in result.results] == [3, 1]
+
+
+def test_without_genre_every_genre_competes():
+    result = _genre_service({1: 0.2, 2: 0.9, 3: 0.5, 4: 0.7}, G).search("x")
+    assert [r.song.id for r in result.results] == [2, 4, 3, 1]
+
+
+def test_genre_with_no_related_song_gives_no_match():
+    result = _genre_service({1: 0.0, 2: 0.9, 3: 0.0, 4: 0.7}, G).search("x", genre="rock")
+    assert result.no_match and result.results == []
+
+
+def test_unknown_genre_is_rejected():
+    with pytest.raises(ValueError, match="pop"):
+        _genre_service({1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5}, G).search("x", genre="pop")

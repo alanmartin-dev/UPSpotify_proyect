@@ -34,7 +34,7 @@ def test_document_gets_content_terms_and_title_gets_every_word():
     TitleBoostedRetriever(doc, title, alpha=0.9).scores(_q("lose yourself"))
     assert doc.received == [pp.query("lose yourself")]           # sin stopwords: 'yourself' fuera
     assert title.received == [pp.query_all("lose yourself")]     # título completo: 'yourself' dentro
-    assert "yourself" in title.received[0] and "yourself" not in doc.received[0]
+    assert "en:yourself" in title.received[0] and "en:yourself" not in doc.received[0]
 
 
 def test_rejects_indexes_that_are_not_aligned_song_by_song():
@@ -48,22 +48,23 @@ def test_alpha_must_be_between_zero_and_one():
 
 
 def test_query_all_keeps_stopwords_with_both_stemmers():
-    assert pp.query_all("Only You") == ["only", "onli", "you"]
-    assert pp.query_all("lose yourself")[-1] == "yourself"
+    assert pp.query_all("Only You", bigrams=False) == ["es:only", "es:you", "en:onli", "en:you"]
+    assert pp.query_all("lose yourself", bigrams=False)[-1] == "en:yourself"
 
 
 def test_title_terms_are_the_title_part_of_the_song_document():
     title = pp.title_terms("Only You", "en")
-    assert title == ["onli", "you"]
-    assert pp.song_document("Only You", "Yazoo", "letra", "en")[:2] == title
+    assert title == ["en:onli", "en:you", "en:onli_you"]
+    assert pp.song_document("Only You", "Yazoo", "letra", "en")[:3] == title
 
 
 def test_a_title_match_lifts_the_song_above_a_lyrics_only_match():
     # 'numb' aparece mucho en la letra de A, pero B se llama "Numb"
-    docs = [["progresso", "numb", "numb", "numb"], ["numb", "linkin", "park", "tire", "want", "feel", "lost"]]
-    titles = [["progresso"], ["numb"]]
+    docs = [["en:progresso", "en:numb", "en:numb", "en:numb"],
+            ["en:numb", "en:linkin", "en:park", "en:tire", "en:want", "en:feel", "en:lost"]]
+    titles = [["en:progresso"], ["en:numb"]]
     doc_idx, title_idx = TfidfIndex.fit(docs, [1, 2]), TfidfIndex.fit(titles, [1, 2])
-    assert doc_idx.scores(["numb"]).argmax() == 0
+    assert doc_idx.scores(["en:numb"]).argmax() == 0
     assert TitleBoostedRetriever(doc_idx, title_idx, alpha=0.9).scores(_q("numb")).argmax() == 1
 
 
