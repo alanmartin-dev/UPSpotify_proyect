@@ -20,6 +20,9 @@ class InMemorySongRepository:
     def genres(self) -> dict[int, str]:
         return {i: s.genre for i, s in self._songs.items()}
 
+    def artists(self) -> dict[int, str]:
+        return {i: s.artist for i, s in self._songs.items()}
+
 
 class PostgresSongRepository:
     def __init__(self, engine: Engine):
@@ -34,3 +37,7 @@ class PostgresSongRepository:
     def genres(self) -> dict[int, str]:
         with Session(self.engine) as session:
             return dict(session.execute(select(Song.id, Song.genre)).all())
+
+    def artists(self) -> dict[int, str]:
+        with Session(self.engine) as session:
+            return dict(session.execute(select(Song.id, Song.artist)).all())

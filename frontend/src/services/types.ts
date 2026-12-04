@@ -35,9 +35,9 @@ export type SearchMeta = {
 
 export type SearchResponse = {
   query: string;
-  /** Exactamente 10, ordenadas de mayor a menor similitud. */
+  /** Hasta 10 canciones con similitud > 0, ordenadas de mayor a menor. */
   results: RankedTrack[];
-  /** trackId -> exactamente 3 relacionadas, fuera del top-10. */
+  /** trackId -> hasta 3 relacionadas, fuera del top-10. */
   related: Record<string, RankedTrack[]>;
   meta: SearchMeta;
 };
@@ -47,8 +47,17 @@ export type AudioSearchResponse = SearchResponse & {
   transcription: string;
 };
 
+export type CatalogHealth = {
+  status: string;
+  songs: number;
+  model: string;
+  genres: string[];
+};
+
 export interface MusicRepository {
-  search(query: string): Promise<SearchResponse>;
+  search(query: string, genre?: string): Promise<SearchResponse>;
   /** Búsqueda por un fragmento de audio (solo con el backend real). */
   searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;
+  /** Estado del catálogo en vivo (GET /api/health). */
+  health?(): Promise<CatalogHealth>;
 }

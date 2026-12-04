@@ -1,17 +1,47 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Loader2, Play, RotateCcw, Search } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Cpu, Loader2, Play, RotateCcw, Search } from "lucide-react";
+import { HeroMatchCard } from "@/components/recommendations/HeroMatchCard";
+import { ModelXRay } from "@/components/recommendations/ModelXRay";
 import { TrackRow } from "@/components/recommendations/TrackRow";
 import { SearchBar } from "@/components/search/SearchBar";
 import { Button } from "@/components/ui/Button";
+import { ChipButton } from "@/components/ui/Chip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSearchRecommendations } from "@/hooks/useSearchRecommendations";
+import { cn } from "@/lib/cn";
+import { detectGenreFromQuery } from "@/lib/genreIntent";
+import { addRecentSearch } from "@/lib/recentSearches";
 import { usePlayerStore } from "@/store/playerStore";
+
+const GENRE_FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "rock", label: "Rock" },
+  { id: "hiphop", label: "Hip-Hop" },
+  { id: "electronic", label: "Electronic" },
+];
+
+const RECOVERY_SUGGESTIONS = [
+  "De Música Ligera",
+  "Chemical Brothers",
+  "99 Problems",
+  "rock en español",
+];
 
 function LoadingRows() {
   return (
-    <div className="mt-5 space-y-2" aria-label="Cargando recomendaciones">
-      {Array.from({ length: 6 }).map((_, index) => (
+    <div className="mt-5 space-y-2.5" aria-label="Cargando recomendaciones">
+      <div className="rounded-2xl border border-line/50 bg-surface/40 p-5">
+        <div className="flex items-center gap-4">
+          <Skeleton className="h-24 w-24 rounded-2xl" />
+          <div className="flex-1 space-y-2.5">
+            <Skeleton className="h-4 w-2/5" />
+            <Skeleton className="h-3 w-1/4" />
+            <Skeleton className="h-10 w-3/4 rounded-xl" />
+          </div>
+        </div>
+      </div>
+      {Array.from({ length: 5 }).map((_, index) => (
         <div
           key={index}
           className="flex items-center gap-3 rounded-xl border border-line/40 bg-surface/30 p-2"
@@ -30,16 +60,41 @@ function LoadingRows() {
 }
 
 export function SearchPage() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const query = (params.get("q") ?? "").trim();
+  const explicitGenre = params.get("genre")?.toLowerCase() ?? null;
+  const inferredGenre = detectGenreFromQuery(query);
+  const activeGenre = explicitGenre ?? inferredGenre ?? "all";
+  const isAutoGenre = Boolean(inferredGenre) && activeGenre === inferredGenre;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [showXRay, setShowXRay] = useState(false);
   const playTrack = usePlayerStore((state) => state.playTrack);
 
-  const { data, isPending, isFetching, isError, refetch } = useSearchRecommendations(query);
+  const { data, isPending, isFetching, isError, refetch } = useSearchRecommendations(
+    query,
+    activeGenre,
+  );
 
   useEffect(() => {
     setExpanded(new Set());
-  }, [query]);
+  }, [query, activeGenre]);
+
+  const setGenre = (genreId: string) => {
+    const next = new URLSearchParams(params);
+    if (genreId === "all") {
+      if (inferredGenre) next.set("genre", "all");
+      else next.delete("genre");
+    } else {
+      next.set("genre", genreId);
+    }
+    setParams(next);
+  };
+
+  const trySuggestion = (suggestion: string) => {
+    addRecentSearch(suggestion);
+    navigate(`/search?q=${encodeURIComponent(suggestion)}`);
+  };
 
   if (query.length < 2) {
     return (
@@ -51,7 +106,7 @@ export function SearchPage() {
           ¿Qué quieres escuchar?
         </h1>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-          Escribe un mood, un género o el nombre de una canción. El modelo hará el resto.
+          Escribe un verso, un artista, un género o un estado de ánimo. El modelo híbrido hará el resto.
         </p>
         <div className="mt-6 w-full max-w-xl text-left">
           <SearchBar size="lg" autoFocus showRecents />
@@ -70,12 +125,52 @@ export function SearchPage() {
   };
 
   const queue = data?.results.map((item) => item.track) ?? [];
+  const topMatch = data && !data.meta.noMatch ? data.results[0] : undefined;
+  const restResults = data && !data.meta.noMatch ? data.results.slice(1) : [];
 
   return (
     <div>
       <SearchBar initialValue={query} />
 
-      <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* Filtros de género: si la consulta ya pide un género, mostramos solo ese filtro (con opción de quitarlo) */}
+      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por género">
+        {isAutoGenre ? (
+          <>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/60 bg-accent/15 px-3 py-1 text-xs font-medium text-highlight">
+              Solo {GENRE_FILTERS.find((g) => g.id === activeGenre)?.label ?? activeGenre}
+            </span>
+            <button
+              type="button"
+              onClick={() => setGenre("all")}
+              className="cursor-pointer rounded-full border border-line/70 bg-surface/50 px-3 py-1 text-xs text-muted transition hover:border-accent/40 hover:text-fg"
+            >
+              Ver todos los géneros
+            </button>
+          </>
+        ) : (
+          GENRE_FILTERS.map((g) => {
+            const selected = activeGenre === g.id;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGenre(g.id)}
+                aria-pressed={selected}
+                className={cn(
+                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition",
+                  selected
+                    ? "border-accent/60 bg-accent/15 text-highlight shadow-sm shadow-accent/15"
+                    : "border-line/70 bg-surface/50 text-muted hover:border-accent/40 hover:text-fg",
+                )}
+              >
+                {g.label}
+              </button>
+            );
+          })
+        )}
+      </div>
+
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 sm:flex-1">
           <p className="text-[11px] uppercase tracking-[0.22em] text-highlight">Resultados</p>
           <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
@@ -83,31 +178,50 @@ export function SearchPage() {
             <span className="text-gradient">«{query}»</span>
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Despliega cada resultado para ver 3 recomendaciones que no están en el top-10.
+            Despliega cualquier canción para ver sus 3 conexiones fuera del top 10.
           </p>
         </div>
 
         {data && data.results.length > 0 && (
-          <Button
-            size="lg"
-            onClick={() => playTrack(data.results[0].track, queue)}
-            className="shrink-0 self-start sm:self-auto"
-          >
-            <Play className="h-4 w-4 fill-current" />
-            Reproducir top 10
-          </Button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => setShowXRay((v) => !v)}
+              aria-expanded={showXRay}
+            >
+              <Cpu className="h-3.5 w-3.5 text-accent" />
+              {showXRay ? "Ocultar ML" : "Detalles ML"}
+            </Button>
+            <Button
+              size="lg"
+              onClick={() => playTrack(data.results[0].track, queue)}
+              className="shrink-0"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              Reproducir top {data.results.length}
+            </Button>
+          </div>
         )}
       </div>
 
       {data && (
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
-          <span className="rounded-full border border-line/70 bg-surface/60 px-2 py-0.5 font-medium text-fg">
+          <span className="rounded-full border border-line/70 bg-surface/60 px-2.5 py-0.5 font-medium text-fg">
             {data.meta.model}
           </span>
-          <span>{data.meta.candidates} candidatas</span>
-          <span>{data.meta.tookMs} ms</span>
+          <span className="tabular-nums">{data.meta.candidates.toLocaleString()} candidatas</span>
+          <span className="tabular-nums">{data.meta.tookMs} ms</span>
           {isFetching && <Loader2 className="h-3 w-3 animate-spin text-accent" />}
         </div>
+      )}
+
+      {showXRay && data && data.results.length > 0 && (
+        <ModelXRay
+          meta={data.meta}
+          results={data.results}
+          onSelectTrack={(track) => playTrack(track, queue)}
+        />
       )}
 
       {isPending && query.length >= 2 && <LoadingRows />}
@@ -128,25 +242,65 @@ export function SearchPage() {
         </div>
       )}
 
-      {data && (
-        <ol className="mt-5 space-y-1.5">
-          {data.results.map((ranked, index) => (
-            <TrackRow
-              key={ranked.track.id}
-              ranked={ranked}
-              index={index}
-              expanded={expanded.has(ranked.track.id)}
-              onToggle={() => toggleExpanded(ranked.track.id)}
-              related={data.related[ranked.track.id] ?? []}
-              queue={queue}
-            />
-          ))}
-        </ol>
+      {data && (data.meta.noMatch || data.results.length === 0) && (
+        <div className="mt-6 rounded-2xl border border-line/70 bg-surface/50 p-8 text-center">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line bg-elevated text-highlight">
+            <Search className="h-5 w-5" />
+          </div>
+          <p className="mt-4 text-base font-semibold">
+            {data.meta.message ?? "No se encontraron canciones relacionadas"}
+          </p>
+          <p className="mt-1.5 text-sm text-muted">
+            Prueba con otro título, artista, género o elige una de estas búsquedas rápidas:
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {RECOVERY_SUGGESTIONS.map((s) => (
+              <ChipButton key={s} onClick={() => trySuggestion(s)}>
+                {s}
+              </ChipButton>
+            ))}
+          </div>
+        </div>
       )}
 
-      {data && (
-        <p className="mt-5 text-center text-[11px] leading-relaxed text-muted/60">
-          Similitud coseno normalizada. Los resultados y sus relacionados no comparten canciones.
+      {topMatch && data && (
+        <div className="mt-6 space-y-5">
+          <HeroMatchCard
+            ranked={topMatch}
+            query={query}
+            expanded={expanded.has(topMatch.track.id)}
+            onToggle={() => toggleExpanded(topMatch.track.id)}
+            related={data.related[topMatch.track.id] ?? []}
+            queue={queue}
+          />
+
+          {restResults.length > 0 && (
+            <div>
+              <p className="mb-2 text-[11px] uppercase tracking-[0.18em] text-muted">
+                Más coincidencias (#2 – #{data.results.length})
+              </p>
+              <ol className="space-y-1.5">
+                {restResults.map((ranked, idx) => (
+                  <TrackRow
+                    key={ranked.track.id}
+                    ranked={ranked}
+                    index={idx + 1}
+                    query={query}
+                    expanded={expanded.has(ranked.track.id)}
+                    onToggle={() => toggleExpanded(ranked.track.id)}
+                    related={data.related[ranked.track.id] ?? []}
+                    queue={queue}
+                  />
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+      )}
+
+      {data && !data.meta.noMatch && data.results.length > 0 && (
+        <p className="mt-6 text-center text-[11px] leading-relaxed text-muted/60">
+          Similitud coseno normalizada. Los resultados y sus conexiones no comparten canciones.
         </p>
       )}
     </div>

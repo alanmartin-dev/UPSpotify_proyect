@@ -10,7 +10,26 @@ import numpy as np
 
 from app.domain.models import Query, RankedSong, RelatedSong, SearchResult
 from app.domain.ports import Preprocessor, Recommender, Retriever, SongRepository
+from app.nlp.preprocess import normalize
 from app.retrieval.snippet import SnippetExtractor
+
+
+GENRE_ALIASES: dict[str, tuple[str, ...]] = {
+    "rock": ("rock", "rockero", "rockera"),
+    "hiphop": ("hiphop", "hip hop", "rap", "trap"),
+    "electronic": ("electronic", "electronica", "edm", "techno", "tecno", "house"),
+}
+
+
+def detect_genre_intent(query: str, valid_genres: set[str]) -> str | None:
+    """Detecta si la consulta pide explícitamente un género del corpus (ej. 'rock', 'hip hop')."""
+    padded = f" {normalize(query)} "
+    matches = [
+        genre
+        for genre, aliases in GENRE_ALIASES.items()
+        if genre in valid_genres and any(f" {alias} " in padded for alias in aliases)
+    ]
+    return matches[0] if len(matches) == 1 else None
 
 
 def top_k(song_ids: list[int], scores: np.ndarray, k: int) -> list[tuple[int, float]]:
@@ -30,7 +49,7 @@ ALL_GENRES = "all"
 class SearchService:
     def __init__(self, retriever: Retriever, preprocessor: Preprocessor, songs: SongRepository,
                  snippets: SnippetExtractor, model_name: str, recommender: Recommender | None = None,
-                 related_k: int = 3):
+                 related_k: int = 3, auto_genre: bool = True):
         self.recommender = recommender
         self.related_k = related_k
         self.retriever = retriever
@@ -38,14 +57,18 @@ class SearchService:
         self.songs = songs
         self.snippets = snippets
         self.model_name = model_name
+        self.auto_genre = auto_genre
         self._genres: np.ndarray | None = None  # género alineado con retriever.song_ids (se lee una vez)
 
-    def genre_mask(self, genre: str) -> np.ndarray:
-        """True en las canciones del género pedido. Género desconocido → ValueError con los válidos."""
+    def _ensure_genres(self) -> set[str]:
         if self._genres is None:
             by_id = self.songs.genres()
             self._genres = np.array([by_id.get(i, "") for i in self.retriever.song_ids])
-        valid = sorted(set(self._genres) - {""})
+        return set(self._genres) - {""}
+
+    def genre_mask(self, genre: str) -> np.ndarray:
+        """True en las canciones del género pedido. Género desconocido → ValueError con los válidos."""
+        valid = sorted(self._ensure_genres())
         if genre not in valid:
             raise ValueError(f"género desconocido {genre!r}; válidos: {', '.join(valid)}")
         return self._genres == genre
@@ -55,13 +78,17 @@ class SearchService:
 
     def search(self, query: str, k: int = 10, genre: str | None = None, related_k: int | None = None) -> SearchResult:
         """Top k por coseno. Con `genre`, solo compiten las canciones de ese género (filtro, no re-ranking).
-        `genre="all"` equivale a no filtrar (valor del selector del front)."""
+        `genre="all"` equivale a no filtrar (valor del selector del front).
+        Si `genre` es None y `auto_genre=True`, detecta intención explícita de género en la consulta."""
         start = time.perf_counter()
         q = self.build_query(query)
         terms = q.terms
         scores = np.clip(np.asarray(self.retriever.scores(q), dtype=float), 0.0, 1.0)
-        if genre and genre != ALL_GENRES:
-            scores = np.where(self.genre_mask(genre), scores, 0.0)
+        effective_genre = genre
+        if effective_genre is None and self.auto_genre and detect_genre_intent(query, set(GENRE_ALIASES)):
+            effective_genre = detect_genre_intent(query, self._ensure_genres())
+        if effective_genre and effective_genre != ALL_GENRES:
+            scores = np.where(self.genre_mask(effective_genre), scores, 0.0)
         ranked = top_k(self.retriever.song_ids, scores, k)
         if not ranked:
             return SearchResult(query=query, terms=terms, results=[], model=self.model_name,

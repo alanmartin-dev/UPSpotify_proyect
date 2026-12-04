@@ -4,16 +4,17 @@ import { Sparkles } from "lucide-react";
 import { HeroDeck } from "@/components/home/HeroDeck";
 import { SearchBar } from "@/components/search/SearchBar";
 import { ChipButton } from "@/components/ui/Chip";
+import { useCatalogHealth } from "@/hooks/useSearchRecommendations";
 import { addRecentSearch } from "@/lib/recentSearches";
 import { MOCK_TRACKS } from "@/services/mock/mockData";
 
 const SUGGESTIONS = [
-  "chill para estudiar",
-  "para el gym",
-  "indie nocturno",
-  "clásicos de los 90",
-  "algo para llorar",
-  "descubrir algo nuevo",
+  "De Música Ligera",
+  "Chemical Brothers",
+  "99 Problems",
+  "rock en español",
+  "música triste",
+  "electronic",
 ];
 
 const DECK = [MOCK_TRACKS[3], MOCK_TRACKS[11], MOCK_TRACKS[20]].filter(Boolean);
@@ -23,6 +24,7 @@ const delay = (ms: number): Vars => ({ "--hero-delay": `${ms}ms` });
 
 export function HomeHero() {
   const navigate = useNavigate();
+  const { data: health } = useCatalogHealth();
 
   const goToSearch = (query: string) => {
     addRecentSearch(query);
@@ -94,13 +96,19 @@ export function HomeHero() {
             className="hero-in mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-muted"
             style={delay(340)}
           >
+            {health && (
+              <span className="flex items-center gap-1.5 font-medium text-highlight">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                {health.songs.toLocaleString()} canciones · {health.genres.length} géneros en vivo
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-              10 resultados por búsqueda
+              Top 10 por búsqueda
             </span>
             <span className="flex items-center gap-1.5">
               <span className="h-1 w-1 rounded-full bg-accent-soft" aria-hidden="true" />
-              3 relacionadas por canción
+              3 conexiones por canción
             </span>
           </div>
         </div>

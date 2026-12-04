@@ -1,4 +1,9 @@
-import type { AudioSearchResponse, MusicRepository, SearchResponse } from "@/services/types";
+import type {
+  AudioSearchResponse,
+  CatalogHealth,
+  MusicRepository,
+  SearchResponse,
+} from "@/services/types";
 
 const TOP_K = 10;
 const RELATED_K = 3;
@@ -36,8 +41,21 @@ export class HttpMusicRepository implements MusicRepository {
     this.base = baseUrl.replace(/\/+$/, "");
   }
 
-  async search(query: string): Promise<SearchResponse> {
-    const params = new URLSearchParams({ q: query, topK: String(TOP_K), relatedK: String(RELATED_K) });
+  async health(): Promise<CatalogHealth> {
+    return parse<CatalogHealth>(
+      await fetch(`${this.base}/api/health`, { headers: { Accept: "application/json" } }),
+    );
+  }
+
+  async search(query: string, genre?: string): Promise<SearchResponse> {
+    const params = new URLSearchParams({
+      q: query,
+      topK: String(TOP_K),
+      relatedK: String(RELATED_K),
+    });
+    if (genre) {
+      params.set("genre", genre);
+    }
     return parse<SearchResponse>(await fetch(`${this.base}/api/search?${params}`));
   }
 

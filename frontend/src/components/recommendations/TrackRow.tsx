@@ -7,26 +7,37 @@ import { Equalizer } from "@/components/ui/Equalizer";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
 import { formatScore } from "@/lib/format";
+import { highlightLine } from "@/lib/highlight";
 import { usePlayerStore } from "@/store/playerStore";
 import type { RankedTrack, Track } from "@/services/types";
 
 type TrackRowProps = {
   ranked: RankedTrack;
   index: number;
+  query?: string;
   expanded: boolean;
   onToggle: () => void;
   related: RankedTrack[];
   queue: Track[];
 };
 
-export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: TrackRowProps) {
-  const { track, score } = ranked;
+export function TrackRow({
+  ranked,
+  index,
+  query = "",
+  expanded,
+  onToggle,
+  related,
+  queue,
+}: TrackRowProps) {
+  const { track, score, snippet } = ranked;
   const current = usePlayerStore((state) => state.current);
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const playTrack = usePlayerStore((state) => state.playTrack);
 
   const isCurrent = current?.id === track.id;
   const relatedQueue = [track, ...related.map((item) => item.track)];
+  const previewLine = snippet?.split("\n").find((line) => line.trim()) ?? "";
 
   return (
     <li
@@ -66,14 +77,36 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate text-sm font-medium", isCurrent ? "text-accent" : "text-fg")}>
-            {track.title}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className={cn("truncate text-sm font-medium", isCurrent ? "text-accent" : "text-fg")}>
+              {track.title}
+            </p>
+            {track.genres[0] && (
+              <span className="hidden rounded-full border border-line/70 bg-ink/50 px-2 py-0.5 text-[10px] capitalize text-muted md:inline">
+                {track.genres[0]}
+              </span>
+            )}
+          </div>
           <p className="truncate text-xs text-muted">
             {track.artist}
             {track.album && <span className="hidden sm:inline"> · {track.album}</span>}
-            {!track.previewUrl && <span className="text-muted/70"> · sin audio</span>}
+            {!track.previewUrl && <span className="text-muted/70"> · sin preview</span>}
           </p>
+          {previewLine && (
+            <p className="mt-1 truncate text-[11px] italic text-muted/80">
+              “
+              {highlightLine(previewLine, query).map((seg, j) =>
+                seg.match ? (
+                  <span key={j} className="not-italic font-medium text-highlight">
+                    {seg.text}
+                  </span>
+                ) : (
+                  <span key={j}>{seg.text}</span>
+                ),
+              )}
+              ”
+            </p>
+          )}
         </div>
 
         <SimilarityMeter value={score} className="hidden sm:flex" />

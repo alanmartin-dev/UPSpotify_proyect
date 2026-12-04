@@ -76,6 +76,23 @@ class TfidfIndex:
         """Coseno de la consulta contra cada canción (mismo orden que song_ids)."""
         return np.clip((self.matrix @ self.query_vector(terms).T).toarray().ravel(), 0.0, 1.0)
 
+    def scores_by_language(self, terms: list[str]) -> np.ndarray:
+        """Coseno separando términos por prefijo de idioma ('es:', 'en:') para no diluir la norma L2.
+
+        Si los términos no llevan prefijo de idioma, equivale a `scores(terms)`.
+        """
+        grouped: dict[str, list[str]] = {}
+        for t in terms:
+            if ":" in t:
+                lang, _ = t.split(":", 1)
+                grouped.setdefault(lang, []).append(t)
+        if len(grouped) <= 1:
+            return self.scores(terms)
+        combined = np.zeros(len(self.song_ids), dtype=float)
+        for lang_terms in grouped.values():
+            combined = np.maximum(combined, self.scores(lang_terms))
+        return np.clip(combined, 0.0, 1.0)
+
     def save(self, directory: Path, corpus_sha256: str, name: str = "tfidf") -> None:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
