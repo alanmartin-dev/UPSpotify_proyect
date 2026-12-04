@@ -87,3 +87,15 @@ class SearchResult:
     candidates: int
     no_match: bool = False
     related: dict[int, list[RelatedSong]] = field(default_factory=dict)  # id del resultado → ≤ 3
+
+
+@dataclass(frozen=True)
+class SearchLogEntry:
+    """Una búsqueda atendida (tabla search_log): para auditar latencia y resultados."""
+
+    query: str
+    terms: list[str]   # términos de la consulta ya preprocesados
+    model: str
+    origin: str        # "text" (F6) · "voice" (F7)
+    latency_ms: float
+    top_ids: list[int]

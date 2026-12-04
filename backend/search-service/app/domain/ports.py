@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.domain.models import Lyrics, Query, SongRecord, TrackMeta
+from app.domain.models import Lyrics, Query, SearchLogEntry, SongRecord, TrackMeta
 
 
 class MusicSource(Protocol):
@@ -37,3 +37,7 @@ class SongRepository(Protocol):
 
 class Recommender(Protocol):
     def recommend(self, top_ids: list[int], k: int = 3) -> dict[int, list[tuple[int, float]]]: ...
+
+
+class SearchLog(Protocol):
+    def record(self, entry: SearchLogEntry) -> None: ...

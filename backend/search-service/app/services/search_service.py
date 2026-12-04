@@ -50,7 +50,7 @@ class SearchService:
     def build_query(self, text: str) -> Query:
         return Query(text=text, terms=self.preprocessor.query(text), full_terms=self.preprocessor.query_all(text))
 
-    def search(self, query: str, k: int = 10, genre: str | None = None) -> SearchResult:
+    def search(self, query: str, k: int = 10, genre: str | None = None, related_k: int | None = None) -> SearchResult:
         """Top k por coseno. Con `genre`, solo compiten las canciones de ese género (filtro, no re-ranking)."""
         start = time.perf_counter()
         q = self.build_query(query)
@@ -64,7 +64,8 @@ class SearchService:
                                 took_ms=(time.perf_counter() - start) * 1000,
                                 candidates=len(self.retriever.song_ids), no_match=True)
         top_ids = [song_id for song_id, _ in ranked]
-        recs = self.recommender.recommend(top_ids, k=self.related_k) if self.recommender else {}
+        n_related = self.related_k if related_k is None else related_k
+        recs = self.recommender.recommend(top_ids, k=n_related) if self.recommender and n_related else {}
         rec_ids = [i for items in recs.values() for i, _ in items]
         songs = self.songs.get_many(top_ids + rec_ids)  # una sola lectura: top + recomendaciones
         results = [

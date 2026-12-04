@@ -13,3 +13,5 @@ pyyaml
 matplotlib
 nltk
 scipy
+fastapi
+uvicorn

@@ -180,3 +180,12 @@ def test_genre_with_no_related_song_gives_no_match():
 def test_unknown_genre_is_rejected():
     with pytest.raises(ValueError, match="pop"):
         _genre_service({1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5}, G).search("x", genre="pop")
+
+
+def test_related_k_can_be_chosen_per_search():
+    rec = FakeRecommender({1: [(5, 0.6), (6, 0.4), (7, 0.2)]})
+    svc = _service({1: 0.9, 5: 0.0, 6: 0.0, 7: 0.0}, recommender=rec)
+    assert len(svc.search("x", related_k=1).related[1]) == 1
+    assert rec.calls[-1] == ([1], 1)
+    svc.search("x")
+    assert rec.calls[-1] == ([1], 3)  # por defecto, el del constructor
