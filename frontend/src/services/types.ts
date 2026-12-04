@@ -15,12 +15,22 @@ export type Track = {
 export type RankedTrack = {
   track: Track;
   score: number;
+  /** Fragmento de letra con los términos de la consulta (backend real; contract-proposal §1). */
+  snippet?: string;
 };
 
 export type SearchMeta = {
   model: string;
   tookMs: number;
   candidates: number;
+  /** Sin canciones relacionadas con la consulta (contract-proposal §4). */
+  noMatch?: boolean;
+  message?: string;
+  /** Solo búsqueda por audio (contract-proposal §3). */
+  transcriber?: string;
+  language?: string | null;
+  transcribeMs?: number;
+  audioSeconds?: number;
 };
 
 export type SearchResponse = {
@@ -32,6 +42,13 @@ export type SearchResponse = {
   meta: SearchMeta;
 };
 
+/** Respuesta de POST /api/search/audio: la búsqueda normal más lo que se entendió del audio. */
+export type AudioSearchResponse = SearchResponse & {
+  transcription: string;
+};
+
 export interface MusicRepository {
   search(query: string): Promise<SearchResponse>;
+  /** Búsqueda por un fragmento de audio (solo con el backend real). */
+  searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;
 }

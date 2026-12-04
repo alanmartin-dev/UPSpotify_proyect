@@ -8,11 +8,13 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { FragmentSearchButton } from "@/components/player/FragmentSearchButton";
 import { Button } from "@/components/ui/Button";
 import { Cover } from "@/components/ui/Cover";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
 import { clamp01, formatDuration } from "@/lib/format";
+import { audioSearchAvailable } from "@/services";
 import { usePlayerStore } from "@/store/playerStore";
 
 function fillStyle(percent: number): CSSProperties {
@@ -80,6 +82,7 @@ export function PlayerBar() {
             <p className="truncate text-xs text-muted">{subtitle}</p>
           </div>
           {current && <FavoriteButton track={current} className="hidden sm:grid" />}
+          {current && audioSearchAvailable && canPlay && <FragmentSearchButton track={current} />}
         </div>
 
         {/* Controles */}
