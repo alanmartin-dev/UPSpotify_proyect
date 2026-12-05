@@ -387,6 +387,35 @@ def cmd_embed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _vectors_file(args: argparse.Namespace) -> Path:
+    return Path(args.file or Path(args.base) / "data" / "embeddings" / f"{args.model}.npz")
+
+
+def cmd_embed_export(args: argparse.Namespace) -> int:
+    from app.embeddings.model import MODELS
+    from app.embeddings.store import export_embeddings
+    from app.infra.db import make_engine
+
+    spec, path = MODELS[args.model], _vectors_file(args)
+    n = export_embeddings(make_engine(), spec.hf_id, path, spec.revision)
+    print(f"{n} vectores de {spec.hf_id} @ {spec.revision[:8]} → {path} ({path.stat().st_size / 1e6:.1f} MB)")
+    return 0
+
+
+def cmd_embed_import(args: argparse.Namespace) -> int:
+    from app.embeddings.model import MODELS
+    from app.embeddings.store import import_embeddings
+    from app.infra.db import init_db, make_engine
+
+    engine, spec = make_engine(), MODELS[args.model]
+    init_db(engine)
+    out = import_embeddings(engine, _vectors_file(args), spec.hf_id, spec.revision)
+    print(f"song_embeddings ({out['model']}): importados={out['imported']} ya estaban={out['already']} "
+          f"sin vector en el archivo={out['not_in_file']}"
+          + (f" → calcúlalos con: python -m app.cli embed --model {args.model}" if out["not_in_file"] else ""))
+    return 0
+
+
 def cmd_embed_eval(args: argparse.Namespace) -> int:
     from app.benchmarks.embed_eval import run_embed_eval
 
@@ -520,6 +549,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("config")
     p.add_argument("--base", default="/workspace", help="carpeta backend/ (rutas del YAML relativas a ella)")
     p.set_defaults(func=cmd_voice_eval)
+
+    for name, func, what in (("embed-export", cmd_embed_export, "song_embeddings → data/embeddings/<modelo>.npz (float16, se sube a git)"),
+                             ("embed-import", cmd_embed_import, "data/embeddings/<modelo>.npz → song_embeddings (evita recalcular)")):
+        p = sub.add_parser(name, help=f"F8: {what}")
+        p.add_argument("--model", default="qwen3", choices=["qwen3", "minilm"])
+        p.add_argument("--file", default=None, help="por defecto data/embeddings/<modelo>.npz")
+        p.add_argument("--base", default="/workspace", help="carpeta backend/")
+        p.set_defaults(func=func)
 
     p = sub.add_parser("embed-eval", help="F8: TF-IDF vs MiniLM vs Qwen3 con las mismas consultas (top 1/10, umbral, tiempos)")
     p.add_argument("config")

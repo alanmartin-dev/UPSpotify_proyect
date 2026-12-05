@@ -19,12 +19,15 @@ class EmbeddingModelSpec:
     key: str
     hf_id: str
     query_prompt: str | None  # se antepone a la consulta; None = sin instrucción
-    min_score: float = 0.0    # coseno mínimo para mostrar una canción (se fija midiendo, ver fase-08)
+    revision: str             # commit de Hugging Face: otra PC descarga los mismos pesos que dieron los vectores
+    min_score: float = 0.0    # coseno mínimo; medido en la F8: con embeddings ningún umbral separa ruido de consultas reales
 
 
 MODELS = {
-    "qwen3": EmbeddingModelSpec("qwen3", "Qwen/Qwen3-Embedding-0.6B", f"Instruct: {SONG_TASK}\nQuery:"),
-    "minilm": EmbeddingModelSpec("minilm", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", None),
+    "qwen3": EmbeddingModelSpec("qwen3", "Qwen/Qwen3-Embedding-0.6B", f"Instruct: {SONG_TASK}\nQuery:",
+                                "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"),
+    "minilm": EmbeddingModelSpec("minilm", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", None,
+                                 "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"),
 }
 
 
@@ -36,7 +39,7 @@ class SentenceTransformerEmbedder:
         self.spec = spec
         self.model_name = spec.hf_id
         self.query_prompt = spec.query_prompt if query_prompt is ... else query_prompt
-        self._model = SentenceTransformer(spec.hf_id, device="cpu", model_kwargs={"dtype": torch.float32})
+        self._model = SentenceTransformer(spec.hf_id, revision=spec.revision, device="cpu", model_kwargs={"dtype": torch.float32})
 
     @property
     def max_tokens(self) -> int:
