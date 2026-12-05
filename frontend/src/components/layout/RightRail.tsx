@@ -26,7 +26,7 @@ function NowPlaying() {
 
   return (
     <div>
-      <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-muted">
+      <p className="eyebrow flex items-center gap-2">
         <Equalizer className={cn("text-accent", !isPlaying && "opacity-40")} />
         Sonando ahora
       </p>
@@ -37,7 +37,7 @@ function NowPlaying() {
           style={{ background: coverGlow(current.id) }}
           aria-hidden="true"
         />
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl shadow-ink/60">
           <Cover track={current} size="fill" />
         </div>
       </div>
@@ -64,8 +64,8 @@ function QueueList() {
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-muted">Cola</p>
-        <span className="text-[11px] text-muted">{queue.length}</span>
+        <p className="eyebrow">Cola</p>
+        <span className="text-[11px] tabular-nums text-muted/70">{queue.length}</span>
       </div>
       <ul className="mt-2 space-y-0.5">
         {queue.map((track, index) => {
@@ -106,7 +106,7 @@ function QueueList() {
 
 export function RightRail() {
   return (
-    <aside className="hidden w-80 shrink-0 border-l border-line/70 bg-surface/30 xl:flex xl:flex-col">
+    <aside className="hidden w-80 shrink-0 border-l border-line/50 bg-surface/20 xl:flex xl:flex-col">
       <div className="scroll-thin flex h-full flex-col overflow-y-auto p-5">
         <NowPlaying />
         <QueueList />

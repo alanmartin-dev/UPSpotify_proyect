@@ -22,7 +22,7 @@ export function HeroDeck({ tracks, className }: HeroDeckProps) {
       aria-hidden="true"
     >
       <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[90px]" />
-      <div className="absolute inset-x-8 bottom-8 h-20 rounded-full bg-accent-soft/25 blur-3xl" />
+      <div className="absolute inset-x-8 bottom-8 h-20 rounded-full bg-accent-soft/20 blur-3xl" />
 
       <DeckCard
         track={right}
@@ -53,8 +53,8 @@ function DeckCard({
   return (
     <div
       className={cn(
-        "absolute aspect-square overflow-hidden rounded-2xl border border-line/70 shadow-2xl shadow-black/60 transition-all duration-500 ease-out",
-        featured && "ring-1 ring-accent/30",
+        "absolute aspect-square overflow-hidden rounded-2xl border border-line/60 shadow-2xl shadow-ink/60 ring-1 ring-white/[0.05] transition-all duration-500 ease-out",
+        featured && "ring-accent/30",
         className,
       )}
     >
@@ -71,7 +71,7 @@ function DeckCard({
       </div>
 
       {featured && (
-        <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-soft text-ink shadow-lg shadow-accent/30">
+        <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-soft text-ink shadow-lg shadow-ink/40 ring-1 ring-ink/15">
           <Play className="ml-0.5 h-4 w-4 fill-current" />
         </span>
       )}

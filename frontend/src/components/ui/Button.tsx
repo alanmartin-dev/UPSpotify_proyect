@@ -6,9 +6,9 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-br from-highlight to-accent text-ink shadow-lg shadow-accent/20 hover:brightness-110",
-  secondary: "bg-elevated text-fg hover:bg-line/70",
-  outline: "border border-line text-fg hover:border-accent/50 hover:bg-elevated",
+    "bg-gradient-to-br from-highlight via-accent to-accent-strong text-on-accent shadow-lg shadow-accent/15 hover:brightness-105",
+  secondary: "bg-elevated text-fg hover:bg-line/80",
+  outline: "border border-line text-fg hover:border-accent/55 hover:bg-elevated",
   ghost: "text-muted hover:bg-elevated hover:text-fg",
   danger: "border border-line text-muted hover:border-red-400/40 hover:text-red-300",
 };
@@ -40,7 +40,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center font-semibold transition active:scale-95",
+        "inline-flex cursor-pointer items-center justify-center font-semibold tracking-[-0.01em] transition active:scale-95",
         "disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:active:scale-100",
         VARIANTS[variant],
         SIZES[size],

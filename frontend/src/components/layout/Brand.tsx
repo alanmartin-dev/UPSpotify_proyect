@@ -6,13 +6,13 @@ export function Brand({ className }: { className?: string }) {
   return (
     <Link
       to="/"
-      className={cn("flex items-center gap-2.5 rounded-xl px-1 py-1", className)}
+      className={cn("group flex items-center gap-2.5 rounded-xl py-1 pr-1", className)}
       aria-label="UPSpotify, ir al inicio"
     >
-      <LogoMark className="h-9 w-9 shadow-lg shadow-accent/20" />
-      <span className="font-display text-[1.08rem] font-bold leading-none tracking-[-0.015em]">
+      <LogoMark className="brand-glow h-9 w-9 transition-transform duration-300 ease-out group-hover:scale-[1.05]" />
+      <span className="wordmark text-[0.7rem] leading-none sm:text-[0.72rem]">
         <span className="text-gradient">UP</span>
-        <span className="text-fg">Spotify</span>
+        <span className="text-fg/80">SPOTIFY</span>
       </span>
     </Link>
   );

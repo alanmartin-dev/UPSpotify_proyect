@@ -36,14 +36,19 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <HomeHero />
 
       <section>
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-semibold sm:text-2xl">Populares ahora</h2>
-            <p className="mt-1 text-sm text-muted">Un vistazo al catálogo de demostración.</p>
+            <p className="eyebrow eyebrow-accent">Catálogo</p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-[1.7rem]">
+              Populares ahora
+            </h2>
+            <p className="mt-1.5 text-sm text-muted">
+              Un vistazo al catálogo de demostración.
+            </p>
           </div>
           <Button
             variant="ghost"
@@ -55,31 +60,34 @@ export function HomePage() {
           </Button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {FEATURED.map((track) => (
             <SongCard key={track.id} track={track} queue={FEATURED} />
           ))}
         </div>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-3">
-        {STEPS.map(({ icon: Icon, title, text }, index) => (
-          <div
-            key={title}
-            className="rounded-2xl border border-line/70 bg-surface/40 p-4 transition hover:border-accent/30"
-          >
-            <div className="flex items-center justify-between">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent/10 text-highlight">
-                <Icon className="h-4 w-4" />
-              </span>
-              <span className="font-display text-xs font-semibold text-muted/60">
-                0{index + 1}
-              </span>
+      <section className="overflow-hidden rounded-2xl border border-line/60 bg-surface/25">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/50 px-5 py-4 sm:px-6">
+          <p className="eyebrow">Cómo funciona</p>
+          <p className="text-[11px] text-muted/80">Tres pasos, cero formularios</p>
+        </div>
+        <div className="grid divide-y divide-line/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {STEPS.map(({ icon: Icon, title, text }, index) => (
+            <div key={title} className="group relative p-5 sm:p-6">
+              <div className="flex items-baseline justify-between">
+                <span className="serif-accent text-[1.9rem] leading-none text-accent/85">
+                  0{index + 1}
+                </span>
+                <Icon className="h-4 w-4 text-muted/70 transition group-hover:text-accent" />
+              </div>
+              <h3 className="mt-4 font-display text-sm font-semibold tracking-[-0.01em]">
+                {title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">{text}</p>
             </div>
-            <h3 className="mt-3 text-sm font-semibold">{title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted">{text}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
       <p className="pb-2 text-center text-[11px] leading-relaxed text-muted/60">

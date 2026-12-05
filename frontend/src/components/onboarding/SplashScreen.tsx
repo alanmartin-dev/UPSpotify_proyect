@@ -1,40 +1,24 @@
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
-import { runSmokeSplash } from "@/lib/smokeSplash";
+import { useEffect, useState } from "react";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { markSplashShown, shouldShowSplash } from "@/lib/splash";
 
+const FAILSAFE_MS = 800;
+
 /**
- * Overlay de arranque. Vive fuera del router: solo se monta una vez por sesión
- * y la app ya está renderizada debajo. Ver DESIGN.md §6.1.
+ * Overlay de arranque «UPSweep». Vive fuera del router: la app ya está montada
+ * debajo y el barrido la revela de izquierda a derecha. Ver DESIGN.md §6.1.
  */
 export function SplashScreen() {
   // Se decide en el inicializador para que StrictMode no lo cancele.
   const [visible, setVisible] = useState(() => shouldShowSplash());
-  const [leaving, setLeaving] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!visible) return;
     markSplashShown();
 
-    const canvas = canvasRef.current;
-    if (!canvas) {
-      setVisible(false);
-      return;
-    }
-
-    const handle = runSmokeSplash(canvas, {
-      onFade: () => setLeaving(true),
-      onDone: () => setVisible(false),
-    });
-
-    // Red de seguridad: si algo se atasca, el overlay nunca tapa la app.
-    const failsafe = window.setTimeout(() => setVisible(false), 2600);
-
-    return () => {
-      handle.cancel();
-      window.clearTimeout(failsafe);
-    };
+    // Red de seguridad: si la animación no dispara su fin, nunca tapa la app.
+    const failsafe = window.setTimeout(() => setVisible(false), FAILSAFE_MS);
+    return () => window.clearTimeout(failsafe);
   }, [visible]);
 
   if (!visible) return null;
@@ -43,14 +27,30 @@ export function SplashScreen() {
     <div
       role="status"
       aria-live="polite"
-      className={cn(
-        "fixed inset-0 z-[100] overflow-hidden bg-ink transition-opacity duration-[420ms]",
-        leaving ? "pointer-events-none opacity-0" : "opacity-100",
-      )}
-      style={{ transitionTimingFunction: "var(--ease-out)" }}
+      className="fixed inset-0 z-[100] overflow-hidden"
     >
-      <div className="splash-glow" aria-hidden="true" />
-      <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
+      {/* Cortina de tinta: la marca viaja montada en ella y el borde de luz
+          revela la app a su paso. */}
+      <div
+        aria-hidden="true"
+        className="splash-wipe__panel"
+        onAnimationEnd={(event) => {
+          if (event.animationName === "splash-panel-out") setVisible(false);
+        }}
+      >
+        <div className="splash-wipe__skin">
+          <div className="splash-glow" />
+          <div className="splash-grid" />
+          <div className="splash-vignette" />
+        </div>
+        <div className="splash-wipe__beam" />
+      </div>
+
+      <div className="splash-wipe__brand" aria-hidden="true">
+        <LogoMark className="brand-glow h-24 w-24 sm:h-28 sm:w-28" />
+        <span className="splash-wipe__word wordmark text-gradient">UPSPOTIFY</span>
+      </div>
+
       <span className="sr-only">Cargando UPSpotify</span>
     </div>
   );

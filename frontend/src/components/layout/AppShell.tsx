@@ -4,14 +4,16 @@ import { MobileHeader } from "@/components/layout/MobileHeader";
 import { PlayerBar } from "@/components/player/PlayerBar";
 import { RightRail } from "@/components/layout/RightRail";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { LogoMark } from "@/components/ui/LogoMark";
 
 function Aurora() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="aurora-1 absolute -top-40 left-1/4 h-80 w-[44rem] rounded-full bg-accent/10 blur-[130px]" />
-      <div className="aurora-2 absolute -right-20 bottom-10 h-80 w-[28rem] rounded-full bg-accent-soft/10 blur-[130px]" />
+      <div className="aurora-1 absolute -top-44 left-1/4 h-80 w-[44rem] rounded-full bg-accent/[0.12] blur-[130px]" />
+      <div className="aurora-2 absolute -right-24 bottom-8 h-80 w-[30rem] rounded-full bg-accent-soft/[0.07] blur-[140px]" />
+      <LogoMark className="absolute -right-28 -top-32 h-[34rem] w-[34rem] rotate-[10deg] opacity-[0.045]" />
       <div
-        className="absolute inset-0 opacity-[0.035]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
             "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",

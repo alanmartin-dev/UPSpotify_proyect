@@ -21,21 +21,21 @@ export type CoverRecipe = {
 };
 
 /**
- * Diez "prensados" curados. Nada de HSL infinito: cada portada comparte
- * profundidad y solo cambia de familia (cobalto, azure, índigo, violeta,
- * acero, grafito, azul-teal, ciruela, royal, hielo).
+ * Portadas generadas: diez prensados fríos que comparten la paleta de la app
+ * (hielo, periwinkle, acero y navys derivados de #0B1320/#334155). La variedad
+ * viene del motivo y del ángulo, no de saturar el color.
  */
 const RECIPES: readonly CoverRecipe[] = [
-  { light: "#3D74E8", mid: "#1A3A80", base: "#060B17", angle: 135, motif: "rings" },
-  { light: "#2E8BD6", mid: "#14527F", base: "#05101A", angle: 120, motif: "halo" },
-  { light: "#5A5BE0", mid: "#2A2A7A", base: "#07081A", angle: 145, motif: "bands" },
-  { light: "#7B5BD6", mid: "#3D2178", base: "#0B0718", angle: 158, motif: "halo" },
-  { light: "#5B7196", mid: "#2A3A52", base: "#060A12", angle: 108, motif: "grid" },
-  { light: "#66718A", mid: "#2C3444", base: "#070A10", angle: 100, motif: "bands" },
-  { light: "#2C88A8", mid: "#104C60", base: "#041016", angle: 128, motif: "rings" },
-  { light: "#8A5BC0", mid: "#452170", base: "#0C0714", angle: 150, motif: "grid" },
-  { light: "#4169D8", mid: "#1C2F72", base: "#050A18", angle: 124, motif: "bands" },
-  { light: "#6E9AC8", mid: "#2B4C70", base: "#071019", angle: 140, motif: "halo" },
+  { light: "#C7D2FE", mid: "#4A5B82", base: "#0B1320", angle: 135, motif: "rings" },
+  { light: "#9FB4CB", mid: "#35506B", base: "#08111C", angle: 120, motif: "halo" },
+  { light: "#E2E8F0", mid: "#4B6178", base: "#0B1320", angle: 145, motif: "bands" },
+  { light: "#B7C8E3", mid: "#3B4F68", base: "#071019", angle: 158, motif: "grid" },
+  { light: "#D3CAE8", mid: "#4C4568", base: "#0A0F1B", angle: 108, motif: "halo" },
+  { light: "#8FA1BF", mid: "#2F4159", base: "#070E18", angle: 100, motif: "bands" },
+  { light: "#C9C3DD", mid: "#4E4B6B", base: "#0A111C", angle: 128, motif: "rings" },
+  { light: "#A9B8CC", mid: "#334155", base: "#071019", angle: 150, motif: "grid" },
+  { light: "#DCE4EE", mid: "#486078", base: "#0B1320", angle: 124, motif: "bands" },
+  { light: "#B5BEDD", mid: "#3E4A6B", base: "#08101B", angle: 140, motif: "halo" },
 ];
 
 /** Receta estable derivada del id de la canción. */

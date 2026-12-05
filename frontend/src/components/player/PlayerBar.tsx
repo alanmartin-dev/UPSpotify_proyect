@@ -46,7 +46,7 @@ export function PlayerBar() {
       : `${current?.artist ?? ""} · sin audio`;
 
   return (
-    <footer className="relative z-20 border-t border-line/80 bg-surface/75 backdrop-blur-2xl">
+    <footer className="relative z-20 border-t border-line/60 bg-surface/70 backdrop-blur-2xl">
       <div className="absolute left-0 top-0 h-0.5 w-full bg-line/60 sm:hidden" aria-hidden="true">
         <div
           className="h-full bg-gradient-to-r from-accent to-accent-soft transition-[width] duration-150"
@@ -71,9 +71,13 @@ export function PlayerBar() {
         {/* Canción actual */}
         <div className="flex min-w-0 flex-1 items-center gap-3 sm:w-[30%] sm:flex-none">
           {current ? (
-            <Cover track={current} size="md" />
+            <Cover
+              track={current}
+              size="md"
+              className="rounded-lg shadow-lg shadow-ink/40 ring-1 ring-white/[0.06]"
+            />
           ) : (
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-line bg-elevated text-muted">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-line/70 bg-elevated text-muted">
               <Music2 className="h-4 w-4" />
             </div>
           )}
@@ -104,7 +108,7 @@ export function PlayerBar() {
               onClick={toggle}
               disabled={disabled || !canPlay}
               aria-label={isPlaying ? "Pausar" : "Reproducir"}
-              className="h-10 w-10 shadow-accent/25"
+              className="h-10 w-10 shadow-accent/20 ring-1 ring-ink/15"
             >
               {isPlaying ? (
                 <Pause className="h-4 w-4 fill-current" />

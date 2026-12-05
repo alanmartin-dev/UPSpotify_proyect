@@ -1,23 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <defs>
-    <linearGradient id="fill" x1="6" y1="2" x2="34" y2="40" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#A9C7FF" />
-      <stop offset="0.52" stop-color="#4F8CFF" />
-      <stop offset="1" stop-color="#8B7CFF" />
+    <linearGradient id="bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#162437" />
+      <stop offset="1" stop-color="#0B1320" />
     </linearGradient>
-    <linearGradient id="edge" x1="8" y1="2" x2="32" y2="26" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity="0.38" />
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="edge" x1="8" y1="7" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2E8F0" />
+      <stop offset="0.56" stop-color="#C7D2FE" />
+      <stop offset="1" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="u" x1="17" y1="14" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2E8F0" />
+      <stop offset="0.52" stop-color="#C7D2FE" />
+      <stop offset="1" stop-color="#94A3B8" />
     </linearGradient>
   </defs>
-  <rect width="40" height="40" rx="12" fill="url(#fill)" />
-  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" stroke="url(#edge)" stroke-width="1.5" />
-  <path
-    d="M14 11.2V19.2C14 23.8 16.7 26.4 20 26.4C23.3 26.4 26 23.8 26 19.2V13.4"
-    stroke="#060A14"
-    stroke-width="3.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle cx="26" cy="10.8" r="2.4" fill="#060A14" />
+  <rect width="48" height="48" rx="12" fill="url(#bg)" />
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" stroke="#E2E8F0" stroke-opacity="0.14" stroke-width="1.5" />
+  <g transform="translate(4 4)">
+    <path d="M12.4 2.6H27.6L37.4 12.4V27.6L27.6 37.4H12.4L2.6 27.6V12.4L12.4 2.6Z" stroke="url(#edge)" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M13.4 10V19.4C13.4 24.9 16.3 28.6 20 28.6C23.7 28.6 26.6 24.9 26.6 19.4V11.1" stroke="#334155" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.15 1.2)" opacity="0.9" />
+    <path d="M13.4 10V19.4C13.4 24.9 16.3 28.6 20 28.6C23.7 28.6 26.6 24.9 26.6 19.4V11.1" stroke="url(#u)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="26.4" cy="9.4" r="2.6" stroke="#C7D2FE" stroke-width="2.1" />
+    <rect x="8.6" y="24.2" width="3.1" height="3.1" fill="#C7D2FE" />
+    <rect x="11.6" y="28" width="2" height="2" fill="#94A3B8" opacity="0.9" />
+  </g>
 </svg>
