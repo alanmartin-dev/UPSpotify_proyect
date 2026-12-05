@@ -25,6 +25,13 @@ async function parse<T>(response: Response): Promise<T> {
   throw new ApiError(response.status, message);
 }
 
+/** `?model=embed|tfidf` en la dirección elige el modelo del backend (F8) y se recuerda: la barra de búsqueda navega sin él. */
+function searchModel(): string | null {
+  const fromUrl = new URLSearchParams(window.location.search).get("model");
+  if (fromUrl) localStorage.setItem("searchModel", fromUrl);
+  return localStorage.getItem("searchModel");
+}
+
 /**
  * Repositorio contra el backend real (docs/api-contract.md + contract-proposal.md).
  * `baseUrl` "/" (o "") = mismo origen: nginx del contenedor `web` pasa /api al backend.
@@ -38,6 +45,8 @@ export class HttpMusicRepository implements MusicRepository {
 
   async search(query: string): Promise<SearchResponse> {
     const params = new URLSearchParams({ q: query, topK: String(TOP_K), relatedK: String(RELATED_K) });
+    const model = searchModel();
+    if (model) params.set("model", model);
     return parse<SearchResponse>(await fetch(`${this.base}/api/search?${params}`));
   }
 
@@ -46,6 +55,8 @@ export class HttpMusicRepository implements MusicRepository {
     form.append("file", audio, filename);
     form.append("topK", String(TOP_K));
     form.append("relatedK", String(RELATED_K));
+    const model = searchModel();
+    if (model) form.append("model", model);
     return parse<AudioSearchResponse>(
       await fetch(`${this.base}/api/search/audio`, { method: "POST", body: form }),
     );
