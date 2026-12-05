@@ -48,6 +48,7 @@ export type AudioSearchResponse = SearchResponse & {
 };
 
 export interface MusicRepository {
+  catalog(limit: number): Promise<Track[]>;
   search(query: string): Promise<SearchResponse>;
   /** Búsqueda por un fragmento de audio (solo con el backend real). */
   searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;

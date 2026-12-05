@@ -51,6 +51,10 @@ function delay(ms: number): Promise<void> {
  * recomendaciones por cada uno, sin repetir canciones entre grupos.
  */
 export class MockMusicRepository implements MusicRepository {
+  async catalog(_limit: number): Promise<Track[]> {
+    throw new Error("El catálogo de Inicio requiere una conexión con el backend.");
+  }
+
   async search(query: string): Promise<SearchResponse> {
     const startedAt = performance.now();
     await delay(380 + Math.round(Math.random() * 240));

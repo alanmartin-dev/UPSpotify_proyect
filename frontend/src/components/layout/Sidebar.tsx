@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Heart, Home, Search, Sparkles } from "lucide-react";
+import { Heart, Home, Search } from "lucide-react";
 import { Brand } from "@/components/layout/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/cn";
@@ -59,21 +59,8 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-auto space-y-3">
+      <div className="mt-auto">
         <ThemeToggle />
-        <div className="rounded-2xl border border-line/50 bg-gradient-to-b from-ink/55 to-surface/35 p-3.5">
-          <div className="flex items-center gap-2 text-accent">
-            <Sparkles className="h-4 w-4" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em]">Motor</p>
-          </div>
-          <p className="mt-2 text-xs leading-relaxed text-muted">
-            Similitud coseno sobre embeddings. Devuelve <span className="text-fg">10 canciones</span> y{" "}
-            <span className="text-fg">3 similares</span> por cada una.
-          </p>
-          <p className="mt-3 border-t border-line/50 pt-2.5 text-[10px] uppercase tracking-[0.16em] text-muted/60">
-          Prototipo · datos mock
-        </p>
-        </div>
       </div>
     </aside>
   );

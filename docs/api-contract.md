@@ -1,7 +1,35 @@
 # Contrato de API — recomendación musical
 
-El frontend habla con el backend a través de una sola operación. Mientras no exista
-backend, `MockMusicRepository` devuelve la misma estructura.
+El frontend habla con el backend para cargar el catálogo de Inicio y buscar
+recomendaciones. El catálogo de Inicio requiere el backend real.
+
+## Catálogo para Inicio
+
+```
+GET /api/catalog?limit=11
+```
+
+### Respuesta `200 OK`
+
+```json
+{
+  "tracks": [
+    {
+      "id": "42",
+      "title": "Canción del catálogo",
+      "artist": "Artista",
+      "previewUrl": null,
+      "durationMs": 0,
+      "genres": ["rock"]
+    }
+  ],
+  "total": 2345
+}
+```
+
+`tracks` contiene metadatos reales de las canciones cargadas en el backend,
+usando el mismo formato que `track` en las respuestas de búsqueda. `limit`
+acepta valores de 1 a 50 y por defecto devuelve 11.
 
 ## Buscar recomendaciones
 

@@ -6,7 +6,7 @@ import { SearchBar } from "@/components/search/SearchBar";
 import { ChipButton } from "@/components/ui/Chip";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { addRecentSearch } from "@/lib/recentSearches";
-import { MOCK_TRACKS } from "@/services/mock/mockData";
+import type { Track } from "@/services/types";
 
 const SUGGESTIONS = [
   "chill para estudiar",
@@ -17,12 +17,10 @@ const SUGGESTIONS = [
   "descubrir algo nuevo",
 ];
 
-const DECK = [MOCK_TRACKS[3], MOCK_TRACKS[11], MOCK_TRACKS[20]].filter(Boolean);
-
 type Vars = CSSProperties & Record<`--${string}`, string>;
 const delay = (ms: number): Vars => ({ "--hero-delay": `${ms}ms` });
 
-export function HomeHero() {
+export function HomeHero({ tracks }: { tracks: Track[] }) {
   const navigate = useNavigate();
 
   const goToSearch = (query: string) => {
@@ -58,8 +56,7 @@ export function HomeHero() {
             style={delay(0)}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span className="sm:hidden">Similitud coseno</span>
-            <span className="hidden sm:inline">Búsqueda semántica por similitud coseno</span>
+            <span>Encuentra música para tu momento</span>
           </span>
 
           <h1 className="hero-in mt-6 max-w-[34rem] text-balance" style={delay(70)}>
@@ -75,8 +72,7 @@ export function HomeHero() {
             className="hero-in mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-[0.95rem] min-[1440px]:pr-8"
             style={delay(140)}
           >
-            Un mood, un género o un verso. El modelo compara tu búsqueda con todo el catálogo
-            y devuelve las diez canciones más parecidas.
+            Cuéntanos qué te gustaría escuchar y encuentra canciones que vayan con ese momento.
           </p>
 
           <div className="hero-in relative z-20 mt-6 max-w-xl" style={delay(210)}>
@@ -112,7 +108,7 @@ export function HomeHero() {
           </div>
         </div>
 
-        <HeroDeck tracks={DECK} className="hidden min-[1440px]:block" />
+        <HeroDeck tracks={tracks} className="hidden min-[1440px]:block" />
       </div>
     </section>
   );

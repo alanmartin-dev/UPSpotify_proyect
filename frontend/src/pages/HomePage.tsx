@@ -1,34 +1,44 @@
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Music2, Sparkles, Wand2 } from "lucide-react";
 import { HomeHero } from "@/components/home/HomeHero";
 import { SongCard } from "@/components/recommendations/SongCard";
 import { Button } from "@/components/ui/Button";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { addRecentSearch } from "@/lib/recentSearches";
-import { MOCK_TRACKS } from "@/services/mock/mockData";
-
-const FEATURED_INDEXES = [0, 3, 7, 11, 16, 20, 25, 31];
-const FEATURED = FEATURED_INDEXES.map((index) => MOCK_TRACKS[index]).filter(Boolean);
+import { musicRepository } from "@/services";
+import type { Track } from "@/services/types";
 
 const STEPS = [
   {
     icon: Wand2,
-    title: "Describe el mood",
-    text: "Un género, una vibra o el nombre de una canción. Sin formularios raros.",
+    title: "Cuéntanos qué buscas",
+    text: "Escribe un género, una vibra o una canción que te guste.",
   },
   {
     icon: Sparkles,
-    title: "El modelo compara",
-    text: "Similitud coseno entre tu consulta y los vectores del catálogo.",
+    title: "Encuentra opciones",
+    text: "Te mostramos canciones que encajan con lo que nos contaste.",
   },
   {
     icon: Music2,
-    title: "Escucha y explora",
-    text: "10 resultados y 3 recomendaciones nuevas por cada uno.",
+    title: "Escucha y descubre",
+    text: "Prueba los resultados y descubre artistas nuevos.",
   },
 ];
 
+const CATALOG_LIMIT = 11;
+const HERO_TRACKS = 3;
+
 export function HomePage() {
   const navigate = useNavigate();
+  const catalog = useQuery({
+    queryKey: ["home-catalog"],
+    queryFn: () => musicRepository.catalog(CATALOG_LIMIT),
+    staleTime: 5 * 60 * 1000,
+  });
+  const tracks: Track[] = catalog.data ?? [];
+  const featuredTracks = tracks.slice(HERO_TRACKS);
 
   const goToSearch = (query: string) => {
     addRecentSearch(query);
@@ -37,17 +47,17 @@ export function HomePage() {
 
   return (
     <div className="space-y-12">
-      <HomeHero />
+      <HomeHero tracks={tracks.slice(0, HERO_TRACKS)} />
 
       <section>
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="eyebrow eyebrow-accent">Catálogo</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-[1.7rem]">
-              Populares ahora
+              Desde el catálogo
             </h2>
             <p className="mt-1.5 text-sm text-muted">
-              Un vistazo al catálogo de demostración.
+              Canciones disponibles para descubrir.
             </p>
           </div>
           <Button
@@ -60,11 +70,35 @@ export function HomePage() {
           </Button>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {FEATURED.map((track) => (
-            <SongCard key={track.id} track={track} queue={FEATURED} />
-          ))}
-        </div>
+        {catalog.isLoading ? (
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {Array.from({ length: CATALOG_LIMIT - HERO_TRACKS }, (_, index) => (
+              <div key={index} className="rounded-2xl border border-line/60 bg-surface/55 p-2.5">
+                <Skeleton className="aspect-square w-full rounded-xl" />
+                <Skeleton className="mt-3 h-4 w-3/4" />
+                <Skeleton className="mt-2 h-3 w-1/2" />
+              </div>
+            ))}
+          </div>
+        ) : catalog.isError ? (
+          <div className="mt-5 rounded-2xl border border-line/60 bg-surface/35 px-5 py-6 text-center">
+            <p className="font-display text-sm font-semibold text-fg">No pudimos cargar las canciones.</p>
+            <p className="mt-1 text-xs text-muted">Revisa la conexión con el backend y vuelve a intentarlo.</p>
+            <Button variant="outline" size="sm" onClick={() => void catalog.refetch()} className="mt-4">
+              Reintentar
+            </Button>
+          </div>
+        ) : featuredTracks.length > 0 ? (
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {featuredTracks.map((track) => (
+              <SongCard key={track.id} track={track} queue={tracks} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-5 rounded-2xl border border-line/60 bg-surface/35 px-5 py-6 text-center text-sm text-muted">
+            Aún no hay canciones en el catálogo.
+          </p>
+        )}
       </section>
 
       <section className="overflow-hidden rounded-2xl border border-line/60 bg-surface/25">
@@ -90,9 +124,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <p className="pb-2 text-center text-[11px] leading-relaxed text-muted/60">
-        Prototipo con datos mock. Los audios son previews públicos de demostración (SoundHelix).
-      </p>
     </div>
   );
 }

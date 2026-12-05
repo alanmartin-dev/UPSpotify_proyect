@@ -18,7 +18,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from app.api.contract import search_response
+from app.api.contract import search_response, track as track_response
 from app.domain.models import SearchLogEntry
 from app.domain.ports import SearchLog, Transcriber
 from app.services.search_service import ALL_GENRES, SearchService
@@ -80,6 +80,14 @@ def create_app(service: SearchService, search_log: SearchLog, cors_origins: list
         return {"status": "ok", "songs": len(service.retriever.song_ids), "model": service.model_name, "genres": genres,
                 "voice": transcriber.model_name if transcriber else None,
                 "models": [m for m in MODELS if services[m] is not None]}
+
+    @app.get("/api/catalog")
+    def catalog(limit: Annotated[int, Query(ge=1, le=50)] = 11) -> dict:
+        """Canciones reales del catálogo cargado, para las secciones de descubrimiento del front."""
+        song_ids = service.retriever.song_ids[:limit]
+        songs = service.songs.get_many(song_ids)
+        tracks = [track_response(songs[song_id]) for song_id in song_ids if song_id in songs]
+        return {"tracks": tracks, "total": len(service.retriever.song_ids)}
 
     @app.get("/api/search")
     def search_get(q: Annotated[str, Query(min_length=1, max_length=MAX_QUERY)],

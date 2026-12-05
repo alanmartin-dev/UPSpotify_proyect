@@ -191,3 +191,21 @@ def test_health_reports_the_loaded_model(client):
                     "genres": ["electronic", "hiphop", "rock"], "voice": None,  # sin transcriptor (F7)
                     "models": ["tfidf"]}  # sin embeddings (F8)
     assert body["model"].startswith("tfidf-cosine")
+
+
+def test_catalog_returns_real_tracks_from_the_loaded_song_repository(client):
+    response = client.get("/api/catalog", params={"limit": 4})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] == len(SONGS)
+    assert len(body["tracks"]) == 4
+    for track in body["tracks"]:
+        _check_track(track)
+        song = BY_ID[int(track["id"])]
+        assert track["title"] == song.title
+        assert track["artist"] == song.artist
+
+
+def test_catalog_rejects_invalid_limits(client):
+    assert client.get("/api/catalog", params={"limit": 0}).status_code == 422
+    assert client.get("/api/catalog", params={"limit": 51}).status_code == 422

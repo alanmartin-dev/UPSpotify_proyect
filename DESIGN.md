@@ -196,8 +196,13 @@ la marca entra mientras el barrido empieza a revelar la app.
 - Titular en dos voces: `Descríbelo.` en Manrope extrabold y `Te encontramos la
   música.` en Instrument Serif itálica con `text-gradient`. Usa `cqw` dentro de
   un `@container`: se adapta al ancho real de la columna, no al viewport.
-- `HeroDeck` abanica tres portadas reales del catálogo; se separan 6px en hover.
-  Es decorativo (`aria-hidden`), nunca un control duplicado.
+- `HeroDeck` usa las primeras tres canciones de `GET /api/catalog`; la sección
+  de catálogo muestra las siguientes ocho de esa misma respuesta. No usa datos
+  mock ni afirma popularidad que el backend no mida.
+- Si el catálogo no carga, el home muestra reintento y mantiene sus estados de
+  carga y vacío sin rellenar con canciones ficticias.
+- El deck se separa 6px en hover. Es decorativo (`aria-hidden`), nunca un
+  control duplicado.
 - Entrada escalonada de 70ms entre kicker, titular, párrafo, buscador, chips y
   métricas; una sola vez al montar.
 
