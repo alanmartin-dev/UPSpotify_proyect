@@ -1,4 +1,10 @@
-import type { MusicRepository, RankedTrack, SearchResponse, Track } from "@/services/types";
+import type {
+  MusicRepository,
+  RankedTrack,
+  SearchModel,
+  SearchResponse,
+  Track,
+} from "@/services/types";
 import { MOCK_TRACKS } from "@/services/mock/mockData";
 
 const TOP_K = 10;
@@ -43,28 +49,68 @@ function delay(ms: number): Promise<void> {
   });
 }
 
+const MOCK_GENRE_KEYWORDS: Record<string, string[]> = {
+  rock: ["rock", "punk", "alternative", "shoegaze"],
+  electronic: ["electr", "synthwave", "chillwave", "house", "ambient", "synth pop"],
+  hiphop: ["hop", "lo-fi", "rap", "chill", "cumbia", "latino"],
+};
+
+function matchesMockGenre(track: Track, genre?: string): boolean {
+  if (!genre || genre === "all") return true;
+  const keywords = MOCK_GENRE_KEYWORDS[genre.toLowerCase()];
+  if (!keywords) return true;
+  return track.genres.some((g) => {
+    const lower = g.toLowerCase();
+    return keywords.some((kw) => lower.includes(kw));
+  });
+}
+
 /**
  * Implementación de demostración del repositorio.
- *
- * Simula lo que hará el backend real: recibe la consulta, calcula un ranking
- * (aquí determinístico por consulta) y devuelve 10 resultados más 3
- * recomendaciones por cada uno, sin repetir canciones entre grupos.
  */
 export class MockMusicRepository implements MusicRepository {
   async catalog(_limit: number): Promise<Track[]> {
     throw new Error("El catálogo de Inicio requiere una conexión con el backend.");
   }
 
-  async search(query: string): Promise<SearchResponse> {
+  async search(query: string, genre?: string, model?: SearchModel): Promise<SearchResponse> {
     const startedAt = performance.now();
-    await delay(380 + Math.round(Math.random() * 240));
+    await delay(260 + Math.round(Math.random() * 180));
 
     const normalized = query.trim().toLowerCase();
-    const random = mulberry32(hashQuery(normalized));
+    const activeGenre = genre && genre !== "all" ? genre.toLowerCase() : undefined;
+    const modelLabel = model === "embed" ? "mock · embeddings" : "mock · tfidf";
 
-    const pool = shuffle(MOCK_TRACKS, random);
+    if (/^\d+$/.test(normalized) || normalized === "xyzqerty") {
+      return {
+        query,
+        results: [],
+        related: {},
+        meta: {
+          model: modelLabel,
+          tookMs: Math.round(performance.now() - startedAt),
+          candidates: MOCK_TRACKS.length,
+          noMatch: true,
+          message: "No se encontraron canciones relacionadas",
+        },
+      };
+    }
+
+    const candidates = activeGenre
+      ? MOCK_TRACKS.filter((track) => matchesMockGenre(track, activeGenre))
+      : MOCK_TRACKS;
+
+    const random = mulberry32(hashQuery(`${normalized}|${activeGenre ?? "all"}|${model ?? "tfidf"}`));
+    const pool = shuffle(candidates, random);
     const top = pool.slice(0, TOP_K);
-    const rest = pool.slice(TOP_K);
+
+    const topIds = new Set(top.map((t) => t.id));
+    const sameGenreRest = pool.slice(TOP_K);
+    const otherRest = shuffle(
+      MOCK_TRACKS.filter((t) => !topIds.has(t.id) && !sameGenreRest.includes(t)),
+      random,
+    );
+    const rest = [...sameGenreRest, ...otherRest];
 
     const results: RankedTrack[] = top.map((track, index) => ({
       track,
@@ -85,9 +131,9 @@ export class MockMusicRepository implements MusicRepository {
       results,
       related,
       meta: {
-        model: "cosine-similarity · mock-embeddings",
+        model: activeGenre ? `${modelLabel} (${activeGenre})` : modelLabel,
         tookMs: Math.round(performance.now() - startedAt),
-        candidates: MOCK_TRACKS.length,
+        candidates: candidates.length,
       },
     };
   }

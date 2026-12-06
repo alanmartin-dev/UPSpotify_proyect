@@ -47,9 +47,11 @@ export type AudioSearchResponse = SearchResponse & {
   transcription: string;
 };
 
+export type SearchModel = "tfidf" | "embed";
+
 export interface MusicRepository {
   catalog(limit: number): Promise<Track[]>;
-  search(query: string): Promise<SearchResponse>;
+  search(query: string, genre?: string, model?: SearchModel): Promise<SearchResponse>;
   /** Búsqueda por un fragmento de audio (solo con el backend real). */
   searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;
 }
