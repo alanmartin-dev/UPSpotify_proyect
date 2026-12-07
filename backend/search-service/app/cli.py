@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -208,7 +209,7 @@ def cmd_tfidf_report(args: argparse.Namespace) -> int:
     return 0
 
 
-def make_tfidf_search_service(models_dir: str = MODELS_DIR):
+def make_tfidf_search_service(models_dir: str = MODELS_DIR, min_score: float = 0.0):
     """Composición de dependencias de la búsqueda TF-IDF (el único lugar que conoce las clases concretas)."""
     from app.infra.db import make_engine
     from app.infra.repositories import PostgresSongRepository
@@ -216,6 +217,7 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     from app.retrieval.snippet import SnippetExtractor
     from app.retrieval.recommender import TfidfRecommender
     from app.retrieval.tfidf import TfidfIndex
+    from app.retrieval.coverage import TermCoverage
     from app.retrieval.title_boost import DEFAULT_ALPHA, TitleBoostedRetriever
     from app.services.search_service import SearchService
 
@@ -224,12 +226,17 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
     document = TfidfIndex.load(models)
     retriever = TitleBoostedRetriever(document, TfidfIndex.load(models, name="tfidf_title"), alpha=DEFAULT_ALPHA)
     recommender = TfidfRecommender(document, genres=songs.genres())
+    # min_score=0: aquí solo se marcan las coincidencias débiles (evaluaciones intactas); la API y `search`
+    # leen SEARCH_MIN_SCORE para dejar sin resultados las consultas sin relación.
     return SearchService(retriever, pp, songs, SnippetExtractor(pp),
-                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=recommender)
+                         model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=recommender,
+                         coverage=TermCoverage(document), min_score=min_score)
 
 
 def cmd_search(args: argparse.Namespace) -> int:
-    service = make_tfidf_search_service(args.models)
+    from app.api.main import min_score_from_env
+
+    service = make_tfidf_search_service(args.models, min_score=min_score_from_env(os.environ))
     try:
         result = service.search(args.query, k=args.k, genre=args.genre)
     except ValueError as e:
@@ -240,8 +247,13 @@ def cmd_search(args: argparse.Namespace) -> int:
     if result.no_match:
         from app.domain.models import NO_MATCH_MESSAGE
 
-        print(f"{NO_MATCH_MESSAGE} (ninguna palabra de la consulta aparece en el corpus).")
+        print(f"{NO_MATCH_MESSAGE} (ninguna canción tiene todas las palabras y el mejor puntaje no llega a "
+              f"SEARCH_MIN_SCORE={service.min_score}).")
         return 0
+    if result.weak_match:
+        from app.domain.models import WEAK_MATCH_MESSAGE
+
+        print(f"{WEAK_MATCH_MESSAGE}.\n")
     if len(result.results) < args.k:
         print(f"{len(result.results)} canciones relacionadas (las demás no comparten ninguna palabra con la consulta).\n")
     for pos, r in enumerate(result.results, 1):

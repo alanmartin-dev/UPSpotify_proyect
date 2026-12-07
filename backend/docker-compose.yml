@@ -42,6 +42,8 @@ services:
       HF_HOME: /workspace/models/hf
       WHISPER_MODEL: ${WHISPER_MODEL:-small}
       WHISPER_VAD: ${WHISPER_VAD:-0}
+      WHISPER_BEAM: ${WHISPER_BEAM:-5}
+      SEARCH_MIN_SCORE: ${SEARCH_MIN_SCORE:-0.12}
       EMBED_MODEL: ${EMBED_MODEL:-qwen3}
       EMBED_MIN_SCORE: ${EMBED_MIN_SCORE:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
@@ -56,7 +58,7 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
-      start_period: 180s   # la primera vez descarga el modelo de Whisper a models/hf
+      start_period: 900s   # la primera vez descarga Whisper y Qwen3 (≈ 1,7 GB) a models/hf
     depends_on:
       postgres:
         condition: service_healthy
@@ -66,6 +68,7 @@ services:
       context: ../frontend
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL-/}
+        VITE_PUBLIC_URL: ${VITE_PUBLIC_URL-}
     image: upspotify-web:dev
     ports:
       - "${WEB_HOST_PORT:-5173}:80"

@@ -28,6 +28,26 @@ logger = logging.getLogger("upspotify.api")
 MAX_QUERY, MAX_TOP_K, MAX_RELATED_K = 500, 50, 10
 MAX_AUDIO_BYTES = 10 * 1024 * 1024  # ≈ 30 s de audio holgado en cualquier formato del navegador
 DEFAULT_CORS = "http://localhost:5173"
+# Relevancia de TF-IDF (ver SearchService.min_score): sin canción con todas las palabras y mejor coseno < 0,12
+# → «No se encontraron canciones relacionadas». 0 = nunca deja sin resultados (solo marca las débiles).
+DEFAULT_MIN_SCORE = 0.12
+
+
+def min_score_from_env(env) -> float:
+    """SEARCH_MIN_SCORE entre 0 y 1; vacío o inválido → DEFAULT_MIN_SCORE."""
+    try:
+        value = float(env.get("SEARCH_MIN_SCORE", "") or DEFAULT_MIN_SCORE)
+    except ValueError:
+        return DEFAULT_MIN_SCORE
+    return min(max(value, 0.0), 1.0)
+
+
+def beam_size_from_env(env) -> int:
+    """WHISPER_BEAM: 1 = greedy (más rápido), 5 = beam search (más preciso, por defecto). Inválido → 5."""
+    try:
+        return min(max(int(env.get("WHISPER_BEAM", "") or 5), 1), 10)
+    except ValueError:
+        return 5
 
 
 MODELS = ("tfidf", "embed")
@@ -138,7 +158,8 @@ def create_app(service: SearchService, search_log: SearchLog, cors_origins: list
 
 
 def load_transcriber(env, factory=None) -> Transcriber | None:
-    """WHISPER_MODEL (tiny|base|small|…; "off" = sin voz) y WHISPER_VAD (1 = filtro de silencios).
+    """WHISPER_MODEL (tiny|base|small|…; "off" = sin voz), WHISPER_VAD (1 = filtro de silencios) y
+    WHISPER_BEAM (1 = más rápido).
     Si el modelo no carga (sin red para descargarlo, sin memoria…), la API arranca igual sin voz (503)."""
     model = env.get("WHISPER_MODEL", "small").strip()
     if model.lower() in ("", "off", "none"):
@@ -146,15 +167,16 @@ def load_transcriber(env, factory=None) -> Transcriber | None:
     if factory is None:
         from app.speech.whisper import WhisperTranscriber as factory
     try:
-        return factory(model, vad_filter=env.get("WHISPER_VAD", "0") == "1", languages=("es", "en"))
+        return factory(model, vad_filter=env.get("WHISPER_VAD", "0") == "1", languages=("es", "en"),
+                       beam_size=beam_size_from_env(env))
     except Exception:
         logger.exception("no se pudo cargar Whisper %r: búsqueda por voz desactivada", model)
         return None
 
 
-def load_embed_service(env, factory=None) -> SearchService | None:
-    """EMBED_MODEL (qwen3 | minilm | off) y EMBED_MIN_SCORE (opcional). Sin vectores calculados
-    (python -m app.cli embed) o si el modelo no carga, la API arranca solo con TF-IDF."""
+def load_embed_service(env, factory=None, importer=None) -> SearchService | None:
+    """EMBED_MODEL (qwen3 | minilm | off) y EMBED_MIN_SCORE (opcional). Si faltan los vectores, los importa de
+    data/embeddings/<modelo>.npz; si aun así faltan o el modelo no carga, la API arranca solo con TF-IDF."""
     key = env.get("EMBED_MODEL", "qwen3").strip()
     if key.lower() in ("", "off", "none"):
         return None
@@ -163,9 +185,37 @@ def load_embed_service(env, factory=None) -> SearchService | None:
     min_score = float(env["EMBED_MIN_SCORE"]) if env.get("EMBED_MIN_SCORE") else None
     try:
         return factory(key, min_score)
+    except LookupError:
+        # Faltan los vectores en la base (no se corrió embed-import). Si el .npz del repo existe, se importa
+        # solo (≈ 3 s, en vez de ≈ 80 min de `embed`) y se reintenta: así embeddings funciona sin pasos a mano.
+        try:
+            if (importer or import_saved_vectors)(key, env):
+                return factory(key, min_score)
+        except Exception:
+            pass
+        logger.exception("faltan los vectores de %r y no se pudieron importar: solo TF-IDF", key)
+        return None
     except Exception:
         logger.exception("no se pudo cargar el modelo de embeddings %r: solo TF-IDF", key)
         return None
+
+
+def import_saved_vectors(key: str, env) -> bool:
+    """data/embeddings/<key>.npz → song_embeddings. False si el archivo no está."""
+    from pathlib import Path
+
+    from app.embeddings.model import MODELS
+    from app.embeddings.store import import_embeddings
+    from app.infra.db import init_db, make_engine
+
+    path = Path(env.get("EMBED_VECTORS_DIR", "/workspace/data/embeddings")) / f"{key}.npz"
+    if not path.exists():
+        return False
+    engine, spec = make_engine(), MODELS[key]
+    init_db(engine)
+    out = import_embeddings(engine, path, spec.hf_id, spec.revision)
+    logger.info("vectores de %r importados de %s: %s", key, path, out)
+    return True
 
 
 def create_default_app() -> FastAPI:
@@ -175,6 +225,6 @@ def create_default_app() -> FastAPI:
     from app.infra.search_log import PostgresSearchLog
 
     origins = [o.strip() for o in os.getenv("CORS_ORIGINS", DEFAULT_CORS).split(",") if o.strip()]
-    service = make_tfidf_search_service(os.getenv("MODELS_DIR", MODELS_DIR))
+    service = make_tfidf_search_service(os.getenv("MODELS_DIR", MODELS_DIR), min_score=min_score_from_env(os.environ))
     return create_app(service, PostgresSearchLog(make_engine()), origins, transcriber=load_transcriber(os.environ),
                       embed_service=load_embed_service(os.environ))

@@ -194,3 +194,40 @@ def test_related_k_can_be_chosen_per_search():
     assert rec.calls[-1] == ([1], 1)
     svc.search("x")
     assert rec.calls[-1] == ([1], 3)  # por defecto, el del constructor
+
+
+# --- Relevancia: cobertura de palabras + SEARCH_MIN_SCORE ------------------------------------------------
+
+
+def _with_coverage(scores_by_id, coverage_by_id, min_score):
+    svc = _service(scores_by_id)
+    svc.coverage, svc.min_score = (lambda terms, song_id: coverage_by_id[song_id]), min_score
+    return svc
+
+
+def test_no_song_with_all_words_and_low_score_gives_no_match():
+    # "papas con cuero": la mejor canción solo tiene 1 de 2 palabras y saca 0,075
+    result = _with_coverage({1: 0.075, 2: 0.05}, {1: 0.5, 2: 0.5}, min_score=0.12).search("papas con cuero")
+    assert result.no_match is True and result.results == []
+
+
+def test_no_song_with_all_words_but_high_score_is_a_weak_match():
+    result = _with_coverage({1: 0.20, 2: 0.05}, {1: 0.5, 2: 0.5}, min_score=0.12).search("algo raro")
+    assert result.no_match is False and result.weak_match is True
+    assert [r.song.id for r in result.results] == [1, 2]
+
+
+def test_any_song_in_the_top_with_all_words_is_a_normal_match_even_with_low_score():
+    # "vivo por amarte": puntaje bajo, pero hay canciones con las dos palabras
+    result = _with_coverage({1: 0.08, 2: 0.06}, {1: 0.5, 2: 1.0}, min_score=0.12).search("vivo por amarte")
+    assert result.no_match is False and result.weak_match is False
+
+
+def test_min_score_zero_never_hides_results_only_marks_them_weak():
+    result = _with_coverage({1: 0.01}, {1: 0.0}, min_score=0.0).search("algo")
+    assert result.no_match is False and result.weak_match is True
+
+
+def test_without_coverage_the_service_behaves_as_before():
+    result = _service({1: 0.01}).search("algo")
+    assert result.no_match is False and result.weak_match is False

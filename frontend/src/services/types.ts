@@ -25,6 +25,8 @@ export type SearchMeta = {
   candidates: number;
   /** Sin canciones relacionadas con la consulta (contract-proposal §4). */
   noMatch?: boolean;
+  /** Hay resultados, pero ninguna canción tiene todas las palabras de la consulta: se muestra un aviso. */
+  weakMatch?: boolean;
   message?: string;
   /** Solo búsqueda por audio (contract-proposal §3). */
   transcriber?: string;
@@ -54,4 +56,6 @@ export interface MusicRepository {
   search(query: string, genre?: string, model?: SearchModel): Promise<SearchResponse>;
   /** Búsqueda por un fragmento de audio (solo con el backend real). */
   searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;
+  /** Modelos que el backend cargó (`/api/health` → `models`). Sin este método se asume que hay todos. */
+  availableModels?(): Promise<SearchModel[]>;
 }

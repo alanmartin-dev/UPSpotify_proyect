@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { Brand } from "@/components/layout/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { ShareQr } from "@/components/ui/ShareQr";
 import { NAV_ITEMS } from "@/components/layout/Sidebar";
 import { cn } from "@/lib/cn";
 
@@ -9,6 +10,7 @@ export function MobileHeader() {
     <header className="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3 lg:hidden">
       <Brand />
       <nav className="flex items-center gap-1" aria-label="Navegación principal">
+        <ShareQr compact />
         <ThemeToggle compact />
         {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink

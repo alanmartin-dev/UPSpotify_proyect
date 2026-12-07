@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { Heart, Home, Search } from "lucide-react";
 import { Brand } from "@/components/layout/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { ShareQr } from "@/components/ui/ShareQr";
 import { cn } from "@/lib/cn";
 import { useLibraryStore } from "@/store/libraryStore";
 
@@ -59,7 +60,8 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-auto">
+      <div className="mt-auto space-y-2">
+        <ShareQr />
         <ThemeToggle />
       </div>
     </aside>

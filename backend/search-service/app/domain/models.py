@@ -73,6 +73,7 @@ class RelatedSong:
 
 
 NO_MATCH_MESSAGE = "No se encontraron canciones relacionadas"
+WEAK_MATCH_MESSAGE = "Coincidencia débil: puede que la canción no esté en el catálogo o que la búsqueda tenga un error"
 
 
 @dataclass(frozen=True)
@@ -86,6 +87,7 @@ class SearchResult:
     took_ms: float
     candidates: int
     no_match: bool = False
+    weak_match: bool = False  # hay resultados, pero ninguna canción tiene todas las palabras de la consulta
     related: dict[int, list[RelatedSong]] = field(default_factory=dict)  # id del resultado → ≤ 3
 
 

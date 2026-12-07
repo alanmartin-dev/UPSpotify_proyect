@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Cpu, Loader2, Play, RotateCcw, Search, Sparkles } from "lucide-react";
+import { AlertTriangle, Cpu, Loader2, Play, RotateCcw, Search, Sparkles } from "lucide-react";
 import { HeroMatchCard } from "@/components/recommendations/HeroMatchCard";
 import { ModelXRay } from "@/components/recommendations/ModelXRay";
 import { TrackRow } from "@/components/recommendations/TrackRow";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { ChipButton } from "@/components/ui/Chip";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useAvailableModels } from "@/hooks/useAvailableModels";
 import { useSearchRecommendations } from "@/hooks/useSearchRecommendations";
 import { cn } from "@/lib/cn";
 import { detectGenreFromQuery } from "@/lib/genreIntent";
@@ -86,7 +87,12 @@ export function SearchPage() {
   const activeGenre = explicitGenre ?? inferredGenre ?? "all";
   const isAutoGenre = Boolean(inferredGenre) && activeGenre === inferredGenre;
 
-  const activeModel = readInitialModel(params.get("model"));
+  const requestedModel = readInitialModel(params.get("model"));
+  // Si el backend no cargó los embeddings (falta `embed-import` o no se pudo descargar Qwen3), model=embed
+  // daría 503 en cada búsqueda: se usa TF-IDF y el botón se desactiva con la explicación.
+  const { models: availableModels, settled: modelsSettled } = useAvailableModels();
+  const embedUnavailable = availableModels !== undefined && !availableModels.includes("embed");
+  const activeModel: SearchModel = embedUnavailable && requestedModel === "embed" ? "tfidf" : requestedModel;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showXRay, setShowXRay] = useState(false);
   const playTrack = usePlayerStore((state) => state.playTrack);
@@ -95,6 +101,7 @@ export function SearchPage() {
     query,
     activeGenre,
     activeModel,
+    activeModel !== "embed" || modelsSettled,
   );
 
   useEffect(() => {
@@ -111,6 +118,18 @@ export function SearchPage() {
     }
     setParams(next);
   };
+
+  useEffect(() => {
+    if (!embedUnavailable) return;
+    try {
+      // La búsqueda por voz también lee el modelo guardado: sin esto seguiría pidiendo embeddings.
+      if (window.localStorage.getItem("searchModel") === "embed") {
+        window.localStorage.setItem("searchModel", "tfidf");
+      }
+    } catch {
+      // sin localStorage
+    }
+  }, [embedUnavailable]);
 
   const setModel = (modelId: SearchModel) => {
     try {
@@ -211,14 +230,22 @@ export function SearchPage() {
         >
           {MODEL_OPTIONS.map((opt) => {
             const selected = activeModel === opt.id;
+            const unavailable = opt.id === "embed" && embedUnavailable;
             return (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setModel(opt.id)}
                 aria-pressed={selected}
+                disabled={unavailable}
+                title={
+                  unavailable
+                    ? "Embeddings no está disponible: el servidor no cargó los vectores o el modelo Qwen3"
+                    : undefined
+                }
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-medium transition",
+                  "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-muted",
                   selected
                     ? "bg-accent text-on-accent shadow-sm"
                     : "text-muted hover:text-fg",
@@ -232,16 +259,26 @@ export function SearchPage() {
         </div>
       </div>
 
+      {requestedModel === "embed" && embedUnavailable && (
+        <p role="status" className="mt-3 text-xs text-muted">
+          Embeddings no está disponible en el servidor; esta búsqueda usa TF-IDF.
+        </p>
+      )}
+
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 sm:flex-1">
           <p className="eyebrow eyebrow-accent">Resultados</p>
           <h1 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
-            {data ? `${data.results.length} canciones` : "Canciones"} parecidas a{" "}
+            {data && data.results.length === 0
+              ? "Sin canciones para"
+              : `${data ? `${data.results.length} canciones` : "Canciones"} parecidas a`}{" "}
             <span className="serif-accent text-gradient text-[1.2em]">«{query}»</span>
           </h1>
-          <p className="mt-2 text-sm text-muted">
-            Despliega cualquier canción para ver sus 3 conexiones fuera del top 10.
-          </p>
+          {(!data || data.results.length > 0) && (
+            <p className="mt-2 text-sm text-muted">
+              Despliega cualquier canción para ver sus 3 conexiones fuera del top 10.
+            </p>
+          )}
         </div>
 
         {data && data.results.length > 0 && (
@@ -322,6 +359,24 @@ export function SearchPage() {
               </ChipButton>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Coincidencia débil: ninguna canción tiene todas las palabras. Con un filtro de género activo se busca
+          por género ("rock en español"), no una canción concreta: ahí el aviso confundiría. */}
+      {topMatch && data?.meta.weakMatch && activeGenre === "all" && (
+        <div
+          role="status"
+          className="mt-6 flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-fg"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+          <p className="leading-snug">
+            <span className="font-semibold">Coincidencia débil.</span>{" "}
+            <span className="text-muted">
+              Ninguna canción tiene todas las palabras de «{query}». Puede que la canción no esté en el catálogo
+              o que la búsqueda tenga un error.
+            </span>
+          </p>
         </div>
       )}
 

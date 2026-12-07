@@ -5,6 +5,7 @@ y para embeddings (F8).
 """
 
 import time
+from collections.abc import Callable
 
 import numpy as np
 
@@ -30,8 +31,18 @@ ALL_GENRES = "all"
 class SearchService:
     def __init__(self, retriever: Retriever, preprocessor: Preprocessor, songs: SongRepository,
                  snippets: SnippetExtractor, model_name: str, recommender: Recommender | None = None,
-                 related_k: int = 3):
+                 related_k: int = 3, coverage: Callable[[list[str], int], float] | None = None,
+                 min_score: float = 0.0):
         self.recommender = recommender
+        # Relevancia (solo TF-IDF; con embeddings ningún umbral separa ruido de consultas reales, F8).
+        # Si ninguna canción del top tiene TODAS las palabras de la consulta, la búsqueda es dudosa:
+        # - mejor puntaje < min_score → sin resultados ("papas con cuero": cubre 1 de 2 palabras, 0,075)
+        # - si no → resultados marcados como coincidencia débil.
+        # Medido en el corpus de 2100 con min_score = 0,12: bloquea 34 de 40 frases sin relación; títulos,
+        # artistas y 12 búsquedas por tema intactos; de 1480 búsquedas reales 1,7 % quedan sin resultados
+        # (casi todas pares de palabras cortados al azar de un verso) y 1,5 % como débiles.
+        self.coverage = coverage
+        self.min_score = min_score
         self.related_k = related_k
         self.retriever = retriever
         self.preprocessor = preprocessor
@@ -67,6 +78,13 @@ class SearchService:
             return SearchResult(query=query, terms=terms, results=[], model=self.model_name,
                                 took_ms=(time.perf_counter() - start) * 1000,
                                 candidates=len(self.retriever.song_ids), no_match=True)
+        weak = False
+        if self.coverage is not None and max(self.coverage(terms, song_id) for song_id, _ in ranked) < 1.0:
+            if ranked[0][1] < self.min_score:
+                return SearchResult(query=query, terms=terms, results=[], model=self.model_name,
+                                    took_ms=(time.perf_counter() - start) * 1000,
+                                    candidates=len(self.retriever.song_ids), no_match=True)
+            weak = True
         top_ids = [song_id for song_id, _ in ranked]
         n_related = self.related_k if related_k is None else related_k
         recs = self.recommender.recommend(top_ids, k=n_related) if self.recommender and n_related else {}
@@ -81,4 +99,4 @@ class SearchService:
                    for song_id, items in recs.items()}
         return SearchResult(query=query, terms=terms, results=results, model=self.model_name,
                             took_ms=(time.perf_counter() - start) * 1000, candidates=len(self.retriever.song_ids),
-                            related=related)
+                            related=related, weak_match=weak)

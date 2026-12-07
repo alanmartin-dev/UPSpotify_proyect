@@ -132,10 +132,10 @@ def test_transcriber_config_comes_from_the_environment():
     from app.api.main import load_transcriber
 
     made = []
-    factory = lambda model, vad_filter, languages: made.append((model, vad_filter, languages)) or "stt"  # noqa: E731
-    assert load_transcriber({}, factory) == "stt" and made[-1] == ("small", False, ("es", "en"))
-    assert load_transcriber({"WHISPER_MODEL": "base", "WHISPER_VAD": "1"}, factory) == "stt"
-    assert made[-1] == ("base", True, ("es", "en"))
+    factory = lambda model, vad_filter, languages, beam_size: made.append((model, vad_filter, languages, beam_size)) or "stt"  # noqa: E731
+    assert load_transcriber({}, factory) == "stt" and made[-1] == ("small", False, ("es", "en"), 5)
+    assert load_transcriber({"WHISPER_MODEL": "base", "WHISPER_VAD": "1", "WHISPER_BEAM": "1"}, factory) == "stt"
+    assert made[-1] == ("base", True, ("es", "en"), 1)
     assert load_transcriber({"WHISPER_MODEL": "off"}, factory) is None and len(made) == 2
 
 
@@ -156,3 +156,10 @@ def test_audio_search_can_use_the_embedding_model():
                                    embed_service=_service()[0]))
     body = _post(client, model="embed").json()
     assert body["meta"]["model"].startswith("embed-cosine") and body["transcription"] == "amor en la ciudad"
+
+
+
+@pytest.mark.parametrize("raw, expected", [("", 5), ("1", 1), ("3", 3), ("0", 1), ("99", 10), ("x", 5)])
+def test_beam_size_from_env(raw, expected):
+    from app.api.main import beam_size_from_env
+    assert beam_size_from_env({"WHISPER_BEAM": raw}) == expected

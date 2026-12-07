@@ -4,6 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export const MAX_RECORDING_SECONDS = 30;
 
 /**
+ * Sin el procesado de voz del navegador. Chrome/Edge/Firefox activan por defecto la cancelación de eco,
+ * la supresión de ruido y el control de ganancia: sirven para una llamada, pero tratan la música como
+ * ruido y la atenúan, y Whisper recibe el canto recortado.
+ */
+const MUSIC_CONSTRAINTS: MediaTrackConstraints = {
+  echoCancellation: false,
+  noiseSuppression: false,
+  autoGainControl: false,
+  channelCount: 1,
+};
+
+/**
  * Graba el micrófono con MediaRecorder (webm/opus en Chrome y Firefox) y entrega el audio al detener.
  * `elapsed` cuenta los segundos; a los MAX_RECORDING_SECONDS se detiene solo.
  */
@@ -43,7 +55,17 @@ export function useAudioRecorder(onRecorded: (audio: Blob, filename: string) => 
   const start = useCallback(async (): Promise<boolean> => {
     setError(null);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: MUSIC_CONSTRAINTS });
+      } catch (err) {
+        // Algún navegador rechaza las restricciones: se reintenta con la configuración por defecto.
+        if (err instanceof DOMException && err.name === "OverconstrainedError") {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } else {
+          throw err;
+        }
+      }
       const recorder = new MediaRecorder(stream);
       const chunks: Blob[] = [];
       recorder.ondataavailable = (event) => {

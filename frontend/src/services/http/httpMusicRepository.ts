@@ -65,6 +65,13 @@ export class HttpMusicRepository implements MusicRepository {
     return parse<SearchResponse>(await fetch(`${this.base}/api/search?${params}`));
   }
 
+  /** Embeddings solo existe si el backend cargó los vectores y el modelo Qwen3 (si no, model=embed da 503). */
+  async availableModels(): Promise<SearchModel[]> {
+    const body = await parse<{ models?: string[] }>(await fetch(`${this.base}/api/health`));
+    const models = body.models ?? ["tfidf"];
+    return models.filter((m): m is SearchModel => m === "tfidf" || m === "embed");
+  }
+
   async searchAudio(audio: Blob, filename: string): Promise<AudioSearchResponse> {
     const form = new FormData();
     form.append("file", audio, filename);

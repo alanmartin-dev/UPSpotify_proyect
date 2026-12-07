@@ -178,4 +178,32 @@ def test_missing_vectors_leave_only_tfidf():
     def no_vectors(key, min_score):
         raise LookupError("faltan vectores: ejecuta python -m app.cli embed")
 
-    assert load_embed_service({}, no_vectors) is None
+    assert load_embed_service({}, no_vectors, importer=lambda key, env: False) is None
+
+
+
+def test_load_embed_service_imports_saved_vectors_when_missing_and_retries():
+    from app.api.main import load_embed_service
+    calls, imported = [], []
+
+    def factory(key, min_score):
+        calls.append(key)
+        if not imported:
+            raise LookupError("faltan vectores")
+        return "svc"
+
+    def importer(key, env):
+        imported.append(key)
+        return True
+
+    assert load_embed_service({}, factory, importer) == "svc"
+    assert imported == ["qwen3"] and calls == ["qwen3", "qwen3"]
+
+
+def test_load_embed_service_without_saved_file_falls_back_to_tfidf():
+    from app.api.main import load_embed_service
+
+    def factory(key, min_score):
+        raise LookupError("faltan vectores")
+
+    assert load_embed_service({}, factory, lambda key, env: False) is None

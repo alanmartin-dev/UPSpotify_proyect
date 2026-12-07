@@ -209,3 +209,18 @@ def test_catalog_returns_real_tracks_from_the_loaded_song_repository(client):
 def test_catalog_rejects_invalid_limits(client):
     assert client.get("/api/catalog", params={"limit": 0}).status_code == 422
     assert client.get("/api/catalog", params={"limit": 51}).status_code == 422
+
+
+
+@pytest.mark.parametrize("raw, expected", [("", 0.12), ("0.2", 0.2), ("0", 0.0), ("abc", 0.12), ("5", 1.0), ("-1", 0.0)])
+def test_min_score_from_env(raw, expected):
+    from app.api.main import min_score_from_env
+    assert min_score_from_env({"SEARCH_MIN_SCORE": raw}) == expected
+
+
+def test_contract_marks_weak_matches():
+    from app.api.contract import search_response
+    from app.domain.models import WEAK_MATCH_MESSAGE, SearchResult
+    meta = search_response(SearchResult(query="q", terms=[], results=[], model="m", took_ms=1, candidates=1,
+                                        weak_match=True))["meta"]
+    assert meta["weakMatch"] is True and meta["message"] == WEAK_MATCH_MESSAGE and "noMatch" not in meta
