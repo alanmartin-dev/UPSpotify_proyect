@@ -23,6 +23,8 @@ export type SearchMeta = {
   model: string;
   tookMs: number;
   candidates: number;
+  /** Términos procesados por el pipeline NLP (stems / bigramas) para mostrar en Detalles ML. */
+  terms?: string[];
   /** Sin canciones relacionadas con la consulta (contract-proposal §4). */
   noMatch?: boolean;
   message?: string;
@@ -47,7 +49,7 @@ export type AudioSearchResponse = SearchResponse & {
   transcription: string;
 };
 
-export type SearchModel = "tfidf" | "embed";
+export type SearchModel = "tfidf" | "tfidf_unigram" | "embed";
 
 export interface MusicRepository {
   catalog(limit: number): Promise<Track[]>;

@@ -6,13 +6,14 @@ import { Equalizer } from "@/components/ui/Equalizer";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
 import { formatScore } from "@/lib/format";
-import { highlightLine } from "@/lib/highlight";
+import { detectMatchSource, highlightLine } from "@/lib/highlight";
 import type { RankedTrack, Track } from "@/services/types";
 import { usePlayerStore } from "@/store/playerStore";
 
 type HeroMatchCardProps = {
   ranked: RankedTrack;
   query: string;
+  isSemanticModel?: boolean;
   expanded: boolean;
   onToggle: () => void;
   related: RankedTrack[];
@@ -69,6 +70,7 @@ function SimilarityRing({ score }: { score: number }) {
 export function HeroMatchCard({
   ranked,
   query,
+  isSemanticModel = false,
   expanded,
   onToggle,
   related,
@@ -82,6 +84,7 @@ export function HeroMatchCard({
   const isCurrent = current?.id === track.id;
   const relatedQueue = [track, ...related.map((item) => item.track)];
   const snippetLines = snippet ? snippet.split("\n").filter((l) => l.trim()).slice(0, 3) : [];
+  const matchSource = detectMatchSource(track.title, track.artist, snippet, query, isSemanticModel);
 
   return (
     <section className="reveal-up relative isolate overflow-hidden rounded-2xl border border-accent/40 bg-surface/85 shadow-xl shadow-ink/20">
@@ -97,6 +100,11 @@ export function HeroMatchCard({
               <Sparkles className="h-3 w-3" />
               #1 · Mejor coincidencia
             </span>
+            {matchSource && (
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-fg">
+                Coincide en: {matchSource}
+              </span>
+            )}
             {track.genres.slice(0, 2).map((g) => (
               <span
                 key={g}
@@ -142,7 +150,15 @@ export function HeroMatchCard({
             <div className="flex items-center gap-2">
               {isCurrent && isPlaying && <Equalizer className="h-3.5 text-accent" />}
               <h2 className="truncate font-display text-xl font-bold tracking-tight text-fg sm:text-2xl">
-                {track.title}
+                {highlightLine(track.title, query, { includeStopwords: true }).map((seg, i) =>
+                  seg.match ? (
+                    <mark key={i} className="rounded bg-accent/20 px-0.5 text-fg">
+                      {seg.text}
+                    </mark>
+                  ) : (
+                    <span key={i}>{seg.text}</span>
+                  ),
+                )}
               </h2>
             </div>
             <p className="mt-1 truncate text-sm text-muted">

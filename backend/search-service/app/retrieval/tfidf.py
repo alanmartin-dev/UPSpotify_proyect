@@ -76,6 +76,20 @@ class TfidfIndex:
         """Coseno de la consulta contra cada canción (mismo orden que song_ids)."""
         return np.clip((self.matrix @ self.query_vector(terms).T).toarray().ravel(), 0.0, 1.0)
 
+    def without_bigrams(self) -> "TfidfIndex":
+        """Deriva el índice TF-IDF solo con unigramas (sin términos con '_') y re-normalizado L2."""
+        keep = [i for i, term in enumerate(self.terms) if "_" not in term]
+        sub_matrix = _l2_normalize(self.matrix[:, keep].tocsr())
+        sub_terms = [self.terms[i] for i in keep]
+        return TfidfIndex(
+            sub_matrix,
+            sub_terms,
+            self.idf[keep],
+            self.df[keep],
+            list(self.song_ids),
+            {**self.meta, "n_terms": len(sub_terms), "bigrams": False},
+        )
+
     def save(self, directory: Path, corpus_sha256: str, name: str = "tfidf") -> None:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)

@@ -37,6 +37,31 @@ export function ModelXRay({ meta, results, onSelectTrack }: ModelXRayProps) {
         </div>
       </div>
 
+      {meta.terms && meta.terms.length > 0 && (
+        <div className="mt-3 border-b border-line/60 pb-3">
+          <p className="mb-1.5 text-[11px] font-medium text-muted">
+            Términos procesados (NLP · prefijo de idioma y bigramas):
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {meta.terms.map((term) => {
+              const isBigram = term.includes("_");
+              return (
+                <span
+                  key={term}
+                  className={
+                    isBigram
+                      ? "rounded-md border border-accent/45 bg-accent/15 px-2 py-0.5 font-mono text-[11px] font-medium text-accent"
+                      : "rounded-md border border-line/80 bg-elevated/60 px-2 py-0.5 font-mono text-[11px] text-muted"
+                  }
+                >
+                  {term}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="mt-3.5 space-y-2">
         {results.map(({ track, score }, idx) => {
           const widthPct = Math.max(4, Math.round((score / maxScore) * 100));

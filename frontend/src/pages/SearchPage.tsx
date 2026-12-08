@@ -24,7 +24,8 @@ const GENRE_FILTERS = [
 ];
 
 const MODEL_OPTIONS: { id: SearchModel; label: string }[] = [
-  { id: "tfidf", label: "TF-IDF" },
+  { id: "tfidf", label: "TF-IDF (bigramas)" },
+  { id: "tfidf_unigram", label: "Sin bigramas" },
   { id: "embed", label: "Embeddings" },
 ];
 
@@ -35,11 +36,15 @@ const RECOVERY_SUGGESTIONS = [
   "rock en español",
 ];
 
+function isValidModel(value: string | null): value is SearchModel {
+  return value === "tfidf" || value === "tfidf_unigram" || value === "embed";
+}
+
 function readInitialModel(urlModel: string | null): SearchModel {
-  if (urlModel === "embed" || urlModel === "tfidf") return urlModel;
+  if (isValidModel(urlModel)) return urlModel;
   try {
     const saved = window.localStorage.getItem("searchModel");
-    if (saved === "embed" || saved === "tfidf") return saved;
+    if (isValidModel(saved)) return saved;
   } catch {
     // sin localStorage
   }
@@ -330,6 +335,7 @@ export function SearchPage() {
           <HeroMatchCard
             ranked={topMatch}
             query={query}
+            isSemanticModel={activeModel === "embed"}
             expanded={expanded.has(topMatch.track.id)}
             onToggle={() => toggleExpanded(topMatch.track.id)}
             related={data.related[topMatch.track.id] ?? []}
@@ -348,6 +354,7 @@ export function SearchPage() {
                     ranked={ranked}
                     index={idx + 1}
                     query={query}
+                    isSemanticModel={activeModel === "embed"}
                     expanded={expanded.has(ranked.track.id)}
                     onToggle={() => toggleExpanded(ranked.track.id)}
                     related={data.related[ranked.track.id] ?? []}

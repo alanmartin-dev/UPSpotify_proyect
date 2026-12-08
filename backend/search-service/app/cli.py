@@ -228,6 +228,27 @@ def make_tfidf_search_service(models_dir: str = MODELS_DIR):
                          model_name=f"tfidf-cosine · título α={DEFAULT_ALPHA}", recommender=recommender)
 
 
+def make_tfidf_unigram_search_service(models_dir: str = MODELS_DIR):
+    """Variante TF-IDF sin bigramas (solo unigramas) para comparar en vivo contra F5b."""
+    from app.infra.db import make_engine
+    from app.infra.repositories import PostgresSongRepository
+    from app.nlp.preprocess import TextPreprocessor
+    from app.retrieval.recommender import TfidfRecommender
+    from app.retrieval.snippet import SnippetExtractor
+    from app.retrieval.tfidf import TfidfIndex
+    from app.retrieval.title_boost import DEFAULT_ALPHA, TitleBoostedRetriever
+    from app.services.search_service import SearchService
+
+    pp = TextPreprocessor(bigrams=False)
+    models, songs = Path(models_dir), PostgresSongRepository(make_engine())
+    document = TfidfIndex.load(models).without_bigrams()
+    title = TfidfIndex.load(models, name="tfidf_title").without_bigrams()
+    retriever = TitleBoostedRetriever(document, title, alpha=DEFAULT_ALPHA)
+    recommender = TfidfRecommender(document, genres=songs.genres())
+    return SearchService(retriever, pp, songs, SnippetExtractor(pp),
+                         model_name=f"tfidf-cosine · sin bigramas · título α={DEFAULT_ALPHA}", recommender=recommender)
+
+
 def cmd_search(args: argparse.Namespace) -> int:
     service = make_tfidf_search_service(args.models)
     try:

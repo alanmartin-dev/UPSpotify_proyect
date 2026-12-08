@@ -20,7 +20,9 @@ def track(song: SongRecord) -> dict:
 
 
 def search_response(result: SearchResult) -> dict:
-    meta = {"model": result.model, "tookMs": round(result.took_ms, 2), "candidates": result.candidates}
+    meta: dict = {"model": result.model, "tookMs": round(result.took_ms, 2), "candidates": result.candidates}
+    if result.terms:
+        meta["terms"] = list(result.terms[:16])
     if result.no_match:
         meta.update(noMatch=True, message=NO_MATCH_MESSAGE)
     return {

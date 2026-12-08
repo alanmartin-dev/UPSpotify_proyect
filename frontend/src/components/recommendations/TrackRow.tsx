@@ -7,7 +7,7 @@ import { Equalizer } from "@/components/ui/Equalizer";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { cn } from "@/lib/cn";
 import { formatScore } from "@/lib/format";
-import { highlightLine } from "@/lib/highlight";
+import { detectMatchSource, highlightLine } from "@/lib/highlight";
 import { usePlayerStore } from "@/store/playerStore";
 import type { RankedTrack, Track } from "@/services/types";
 
@@ -15,6 +15,7 @@ type TrackRowProps = {
   ranked: RankedTrack;
   index: number;
   query?: string;
+  isSemanticModel?: boolean;
   expanded: boolean;
   onToggle: () => void;
   related: RankedTrack[];
@@ -25,6 +26,7 @@ export function TrackRow({
   ranked,
   index,
   query = "",
+  isSemanticModel = false,
   expanded,
   onToggle,
   related,
@@ -38,6 +40,9 @@ export function TrackRow({
   const isCurrent = current?.id === track.id;
   const relatedQueue = [track, ...related.map((item) => item.track)];
   const previewLine = snippet?.split("\n").find((line) => line.trim()) ?? "";
+  const matchSource = query
+    ? detectMatchSource(track.title, track.artist, snippet, query, isSemanticModel)
+    : null;
 
   return (
     <li
@@ -79,10 +84,23 @@ export function TrackRow({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <p className={cn("truncate text-sm font-medium", isCurrent ? "text-accent" : "text-fg")}>
-              {track.title}
+              {highlightLine(track.title, query, { includeStopwords: true }).map((seg, i) =>
+                seg.match ? (
+                  <mark key={i} className="rounded bg-accent/20 px-0.5 text-fg">
+                    {seg.text}
+                  </mark>
+                ) : (
+                  <span key={i}>{seg.text}</span>
+                ),
+              )}
             </p>
+            {matchSource && (
+              <span className="hidden shrink-0 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[10px] font-medium text-accent sm:inline">
+                {matchSource}
+              </span>
+            )}
             {track.genres[0] && (
-              <span className="hidden rounded-full border border-line/70 bg-elevated/60 px-2 py-0.5 text-[10px] capitalize text-muted md:inline">
+              <span className="hidden shrink-0 rounded-full border border-line/70 bg-elevated/60 px-2 py-0.5 text-[10px] capitalize text-muted md:inline">
                 {track.genres[0]}
               </span>
             )}

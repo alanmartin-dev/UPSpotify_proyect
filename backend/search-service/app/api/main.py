@@ -30,7 +30,7 @@ MAX_AUDIO_BYTES = 10 * 1024 * 1024  # ≈ 30 s de audio holgado en cualquier for
 DEFAULT_CORS = "http://localhost:5173"
 
 
-MODELS = ("tfidf", "embed")
+MODELS = ("tfidf", "tfidf_unigram", "embed")
 
 
 class SearchRequest(BaseModel):
@@ -42,10 +42,12 @@ class SearchRequest(BaseModel):
 
 
 def create_app(service: SearchService, search_log: SearchLog, cors_origins: list[str],
-               transcriber: Transcriber | None = None, embed_service: SearchService | None = None) -> FastAPI:
-    """`service` = TF-IDF (literal 2). `embed_service` = el mismo proceso con embeddings (F8); None → model=embed da 503.
+               transcriber: Transcriber | None = None, embed_service: SearchService | None = None,
+               unigram_service: SearchService | None = None) -> FastAPI:
+    """`service` = TF-IDF con bigramas (F5b). `unigram_service` = TF-IDF sin bigramas (comparación).
+    `embed_service` = el mismo proceso con embeddings (F8); None → model=embed da 503.
     `transcriber=None`: la búsqueda por voz responde 503 y el resto de la API funciona igual."""
-    services = {"tfidf": service, "embed": embed_service}
+    services = {"tfidf": service, "tfidf_unigram": unigram_service, "embed": embed_service}
 
     def pick(model: str) -> SearchService:
         if model not in MODELS:
@@ -170,11 +172,13 @@ def load_embed_service(env, factory=None) -> SearchService | None:
 
 def create_default_app() -> FastAPI:
     """Composición de producción: índices de models/ y Postgres, cargados una sola vez al arrancar."""
-    from app.cli import MODELS_DIR, make_tfidf_search_service
+    from app.cli import MODELS_DIR, make_tfidf_search_service, make_tfidf_unigram_search_service
     from app.infra.db import make_engine
     from app.infra.search_log import PostgresSearchLog
 
     origins = [o.strip() for o in os.getenv("CORS_ORIGINS", DEFAULT_CORS).split(",") if o.strip()]
-    service = make_tfidf_search_service(os.getenv("MODELS_DIR", MODELS_DIR))
+    models_dir = os.getenv("MODELS_DIR", MODELS_DIR)
+    service = make_tfidf_search_service(models_dir)
+    unigram_service = make_tfidf_unigram_search_service(models_dir)
     return create_app(service, PostgresSearchLog(make_engine()), origins, transcriber=load_transcriber(os.environ),
-                      embed_service=load_embed_service(os.environ))
+                      embed_service=load_embed_service(os.environ), unigram_service=unigram_service)
