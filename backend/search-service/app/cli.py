@@ -411,7 +411,7 @@ def cmd_embed_import(args: argparse.Namespace) -> int:
     init_db(engine)
     out = import_embeddings(engine, _vectors_file(args), spec.hf_id, spec.revision)
     print(f"song_embeddings ({out['model']}): importados={out['imported']} ya estaban={out['already']} "
-          f"sin vector en el archivo={out['not_in_file']}"
+          f"sin vector en el archivo={out['not_in_file']} estrofas importadas={out['chunks']}"
           + (f" → calcúlalos con: python -m app.cli embed --model {args.model}" if out["not_in_file"] else ""))
     return 0
 
@@ -551,7 +551,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_voice_eval)
 
     for name, func, what in (("embed-export", cmd_embed_export, "song_embeddings → data/embeddings/<modelo>.npz (float16, se sube a git)"),
-                             ("embed-import", cmd_embed_import, "data/embeddings/<modelo>.npz → song_embeddings (evita recalcular)")):
+                             ("embed-import", cmd_embed_import, "data/embeddings/<modelo>.npz → song_embeddings + song_chunk_embeddings (evita recalcular)")):
         p = sub.add_parser(name, help=f"F8: {what}")
         p.add_argument("--model", default="qwen3", choices=["qwen3", "minilm"])
         p.add_argument("--file", default=None, help="por defecto data/embeddings/<modelo>.npz")

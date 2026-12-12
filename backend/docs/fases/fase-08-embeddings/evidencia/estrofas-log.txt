@@ -1,0 +1,48 @@
+Qwen3 cargado en 11 s · 2100 canciones · matriz (2100, 1024)
+verso: 2055 posibles, muestra 300 (seed 42)
+título: 2100 posibles, muestra 300 (seed 42)
+A · actual           verso   R@1=0.247 R@10=0.403 MRR=0.300 (38 s)
+A · actual           título  R@1=0.853 R@10=0.960 MRR=0.895 (33 s)
+A · letra            verso   R@1=0.257 R@10=0.420 MRR=0.315 (31 s)
+A · letra            título  R@1=0.860 R@10=0.967 MRR=0.900 (27 s)
+A · letra o título   verso   R@1=0.240 R@10=0.393 MRR=0.297 (45 s)
+A · letra o título   título  R@1=0.850 R@10=0.960 MRR=0.893 (37 s)
+A · sin instrucción  verso   R@1=0.190 R@10=0.327 MRR=0.243 (13 s)
+A · sin instrucción  título  R@1=0.493 R@10=0.733 MRR=0.573 (9 s)
+B · 21956 fragmentos (10.5 por canción); codificando…
+  1024/21956 · 3.5 min · faltan ≈ 71.7 min
+  2048/21956 · 6.8 min · faltan ≈ 65.8 min
+  3072/21956 · 9.8 min · faltan ≈ 60.5 min
+  4096/21956 · 13.2 min · faltan ≈ 57.8 min
+  5120/21956 · 16.1 min · faltan ≈ 52.8 min
+  6144/21956 · 19.1 min · faltan ≈ 49.2 min
+  7168/21956 · 22.6 min · faltan ≈ 46.6 min
+  8192/21956 · 27.0 min · faltan ≈ 45.4 min
+  9216/21956 · 31.4 min · faltan ≈ 43.4 min
+  10240/21956 · 36.1 min · faltan ≈ 41.4 min
+  11264/21956 · 40.9 min · faltan ≈ 38.9 min
+  12288/21956 · 45.9 min · faltan ≈ 36.1 min
+  13312/21956 · 50.6 min · faltan ≈ 32.9 min
+  14336/21956 · 55.0 min · faltan ≈ 29.3 min
+  15360/21956 · 59.2 min · faltan ≈ 25.4 min
+  16384/21956 · 63.2 min · faltan ≈ 21.5 min
+  17408/21956 · 66.3 min · faltan ≈ 17.3 min
+  18432/21956 · 69.1 min · faltan ≈ 13.2 min
+  19456/21956 · 71.9 min · faltan ≈ 9.2 min
+  20480/21956 · 74.6 min · faltan ≈ 5.4 min
+  21504/21956 · 77.0 min · faltan ≈ 1.6 min
+  21956/21956 · 78.3 min · faltan ≈ 0.0 min
+B · actual           solo estrofas            verso   R@1=0.607 R@10=0.777 MRR=0.666
+B · actual           máx(canción, estrofas)   verso   R@1=0.577 R@10=0.767 MRR=0.649
+B · actual           solo estrofas            título  R@1=0.430 R@10=0.663 MRR=0.519
+B · actual           máx(canción, estrofas)   título  R@1=0.793 R@10=0.943 MRR=0.850
+B · letra            solo estrofas            verso   R@1=0.643 R@10=0.833 MRR=0.709
+B · letra            máx(canción, estrofas)   verso   R@1=0.640 R@10=0.827 MRR=0.704
+B · letra            solo estrofas            título  R@1=0.483 R@10=0.680 MRR=0.566
+B · letra            máx(canción, estrofas)   título  R@1=0.820 R@10=0.933 MRR=0.863
+B · letra o título   solo estrofas            verso   R@1=0.607 R@10=0.750 MRR=0.663
+B · letra o título   máx(canción, estrofas)   verso   R@1=0.573 R@10=0.750 MRR=0.643
+B · letra o título   solo estrofas            título  R@1=0.423 R@10=0.653 MRR=0.509
+B · letra o título   máx(canción, estrofas)   título  R@1=0.813 R@10=0.950 MRR=0.862
+costos: {'fragmentos': 21956, 'codificar_min': 78.3, 'coseno_extra_ms': 4.31, 'MB_float16': 45.0}
+listo → /workspace/experiments/results/embed-fragmentos/20261212T055028Z

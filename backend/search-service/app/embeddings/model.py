@@ -11,7 +11,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-SONG_TASK = "Given a song title, an artist, a fragment of lyrics or a description, retrieve the song it refers to"
+# Experimento embed-fragmentos (300 versos + 300 títulos, seed 42), con máx(canción, estrofas): esta instrucción
+# dio verso R@1 0.640 / título 0.820, frente a 0.577 / 0.793 con la anterior ("Given a song title, an artist, a
+# fragment of lyrics or a description, retrieve the song it refers to").
+SONG_TASK = "Given a fragment of song lyrics, retrieve the song whose lyrics contain this fragment"
 
 
 @dataclass(frozen=True)
