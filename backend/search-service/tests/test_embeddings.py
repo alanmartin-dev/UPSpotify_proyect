@@ -9,7 +9,8 @@ import zlib
 import numpy as np
 import pytest
 
-from app.embeddings.index import EmbeddingIndex, EmbeddingRetriever, embedding_text
+from app.domain.models import Query
+from app.embeddings.index import EmbeddingIndex, EmbeddingRetriever, chunks_of, embedding_text
 from app.infra.repositories import InMemorySongRepository
 from app.nlp.preprocess import TextPreprocessor, normalize
 from app.retrieval.recommender import TfidfRecommender
@@ -68,6 +69,46 @@ def test_index_rows_are_unit_vectors_aligned_with_song_ids():
     assert index.song_ids == [s.id for s in SONGS] and index.dim == DIM
     with pytest.raises(ValueError):
         EmbeddingIndex(raw[:-1], [s.id for s in SONGS], emb.model_name)
+
+
+def test_lyrics_are_cut_into_stanzas_of_at_most_8_lines():
+    lyrics = "a\nb\n\n  \n" + "\n".join(f"l{i}" for i in range(11)) + "\n\n\nfin  \n"
+    assert chunks_of(lyrics) == ["a\nb", "\n".join(f"l{i}" for i in range(8)), "l8\nl9\nl10", "fin"]
+    assert chunks_of("") == [] and chunks_of(" \n\n ") == []
+
+
+def _index_with_stanzas(emb):
+    """Canción + sus estrofas: el verso de una letra larga queda diluido en el vector de la canción entera."""
+    ids = [s.id for s in SONGS]
+    chunk_ids, chunk_texts = zip(*[(s.id, c) for s in SONGS for c in chunks_of(s.lyrics)])
+    return EmbeddingIndex(emb.encode_documents([embedding_text(s) for s in SONGS]), ids, emb.model_name,
+                          chunks=emb.encode_documents(list(chunk_texts)), chunk_song_ids=list(chunk_ids))
+
+
+def test_retriever_score_is_the_best_of_the_song_and_its_stanzas():
+    """Experimento embed-fragmentos: máx(canción, estrofas) lleva el verso al top 1 (R@1 0.26 → 0.64)."""
+    emb = HashEmbedder()
+    index = _index_with_stanzas(emb)
+    q = "segunda línea 1"
+    scores = EmbeddingRetriever(index, emb).scores(Query(text=q, terms=[], full_terms=[]))
+    qv = emb._vec(q)
+    for row, song in enumerate(SONGS):
+        best_stanza = max(float(emb._vec(c) @ qv) for c in chunks_of(song.lyrics))
+        assert np.isclose(scores[row], np.clip(max(float(index.matrix[row] @ qv), best_stanza), 0, 1))
+    without = EmbeddingRetriever(EmbeddingIndex(index.matrix, index.song_ids, emb.model_name), emb)
+    assert np.all(scores >= without.scores(Query(text=q, terms=[], full_terms=[])) - 1e-6)
+
+
+def test_songs_without_stanzas_keep_their_song_score_and_bad_stanza_owners_fail():
+    emb = HashEmbedder()
+    ids = [s.id for s in SONGS]
+    only_first = EmbeddingIndex(emb.encode_documents([embedding_text(s) for s in SONGS]), ids, emb.model_name,
+                                chunks=emb.encode_documents(["x"]), chunk_song_ids=[ids[0]])
+    q = Query(text="amor", terms=[], full_terms=[])
+    plain = EmbeddingRetriever(EmbeddingIndex(only_first.matrix, ids, emb.model_name), emb).scores(q)
+    assert np.allclose(EmbeddingRetriever(only_first, emb).scores(q)[1:], plain[1:])
+    with pytest.raises(ValueError):
+        EmbeddingIndex(only_first.matrix, ids, emb.model_name, chunks=emb.encode_documents(["x"]), chunk_song_ids=[-1])
 
 
 def test_retriever_scores_are_the_cosine_with_the_query_vector():

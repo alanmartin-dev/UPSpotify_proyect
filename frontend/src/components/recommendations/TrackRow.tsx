@@ -34,12 +34,12 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
       className={cn(
         "reveal-up group overflow-hidden rounded-xl border transition-colors",
         isCurrent
-          ? "border-accent/40 bg-accent/[0.06]"
-          : "border-transparent hover:bg-surface/60",
-        expanded && "border-line/80 bg-surface/40",
+          ? "border-accent/35 bg-accent/[0.05]"
+          : "border-transparent hover:border-line/40 hover:bg-surface/45",
+        expanded && "border-line/60 bg-surface/35",
       )}
     >
-      <div className="flex items-center gap-3 px-2 py-2 sm:px-3">
+      <div className="flex items-center gap-2 px-2 py-2 sm:gap-3 sm:px-3">
         <span className="w-6 shrink-0 text-center text-xs tabular-nums text-muted">
           {isCurrent && isPlaying ? <Equalizer className="mx-auto text-accent" /> : index + 1}
         </span>
@@ -84,7 +84,7 @@ export function TrackRow({ ranked, index, expanded, onToggle, related, queue }: 
           {formatScore(score)}
         </span>
 
-        <FavoriteButton track={track} className="hidden sm:grid" />
+        <FavoriteButton track={track} />
 
         <Button
           variant="ghost"

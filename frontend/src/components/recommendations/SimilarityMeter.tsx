@@ -10,7 +10,7 @@ export function SimilarityMeter({ value, className }: SimilarityMeterProps) {
 
   return (
     <div
-      className={cn("h-1.5 w-20 overflow-hidden rounded-full bg-line/80", className)}
+      className={cn("h-1.5 w-20 overflow-hidden rounded-full bg-track/70", className)}
       role="img"
       aria-label={`Similitud ${Math.round(value * 100)}%`}
     >

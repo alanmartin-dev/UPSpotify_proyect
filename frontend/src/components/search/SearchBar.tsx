@@ -46,12 +46,15 @@ export function SearchBar({
           submit(value);
         }}
         className={cn(
-          "relative z-20 flex items-center gap-2 rounded-2xl border border-line bg-surface/80 shadow-2xl shadow-accent/25 backdrop-blur transition focus-within:border-accent/60",
-          size === "lg" ? "p-2 sm:p-2.5" : "p-1.5",
+          "relative z-20 flex items-center gap-1.5 rounded-2xl border border-line/70 bg-gradient-to-b from-surface/80 to-ink/70 shadow-2xl shadow-ink/50 ring-1 ring-inset ring-white/[0.03] backdrop-blur-xl transition duration-200 focus-within:border-accent/55 focus-within:shadow-accent/10 sm:gap-2",
+          size === "lg" ? "p-1.5 sm:p-2.5" : "p-1.5",
         )}
       >
         <Search
-          className={cn("ml-2 shrink-0 text-muted", size === "lg" ? "h-5 w-5" : "h-4 w-4")}
+          className={cn(
+            "ml-1.5 shrink-0 text-muted sm:ml-2",
+            size === "lg" ? "h-4 w-4 sm:h-5 sm:w-5" : "h-4 w-4",
+          )}
           aria-hidden="true"
         />
         <input
@@ -61,8 +64,8 @@ export function SearchBar({
           placeholder="¿Qué quieres escuchar?"
           aria-label="Buscar recomendaciones"
           className={cn(
-            "min-w-0 flex-1 bg-transparent text-fg placeholder:text-muted/70 focus:outline-none",
-            size === "lg" ? "py-2 text-base sm:text-lg" : "py-1.5 text-sm",
+            "min-w-0 flex-1 bg-transparent text-fg placeholder:text-muted/60 focus:outline-none",
+            size === "lg" ? "py-2 text-[0.95rem] sm:text-lg" : "py-1.5 text-sm",
           )}
         />
         <VoiceButton
@@ -78,7 +81,7 @@ export function SearchBar({
           aria-label="Buscar"
           className={cn(
             "shrink-0 px-0",
-            size === "lg" ? "w-10 sm:w-auto sm:px-5" : "w-9 sm:w-auto sm:px-3",
+            size === "lg" ? "w-9 sm:w-auto sm:px-5" : "w-9 sm:w-auto sm:px-3",
           )}
         >
           <span className="hidden sm:inline">Buscar</span>

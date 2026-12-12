@@ -22,8 +22,15 @@ export function LibraryPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-highlight">Tu biblioteca</p>
-          <h1 className="mt-1.5 font-display text-2xl font-bold sm:text-3xl">Favoritos</h1>
+          <p className="eyebrow eyebrow-accent">Tu biblioteca</p>
+          <h1 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+            Favoritos
+            {list.length > 0 && (
+              <span className="ml-2 align-middle font-sans text-sm font-medium tabular-nums text-muted">
+                {String(list.length).padStart(2, "0")}
+              </span>
+            )}
+          </h1>
           <p className="mt-2 text-sm text-muted">
             {list.length === 0
               ? "Todavía no guardaste ninguna canción."
@@ -51,17 +58,17 @@ export function LibraryPage() {
       </div>
 
       {list.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-line/80 bg-surface/30 px-6 py-14 text-center">
-          <div className="grid h-14 w-14 place-items-center rounded-2xl border border-line bg-surface text-muted">
+        <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-line/70 bg-surface/25 px-6 py-16 text-center">
+          <div className="grid h-14 w-14 place-items-center rounded-2xl border border-line/70 bg-surface/70 text-muted">
             <Heart className="h-5 w-5" />
           </div>
-          <p className="mt-4 font-display text-base font-semibold">Tu lista está vacía</p>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted">
+          <p className="serif-accent mt-5 text-2xl text-fg">Tu lista está vacía</p>
+          <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted">
             Toca el corazón en cualquier canción para guardarla acá. Se queda en tu navegador.
           </p>
           <Link
             to="/search"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg border border-line bg-elevated px-3 py-2 text-xs font-medium transition hover:border-accent/50"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line bg-elevated px-3.5 py-2 text-xs font-medium transition hover:border-accent/50 hover:bg-surface"
           >
             <Search className="h-3.5 w-3.5" />
             Buscar canciones

@@ -28,34 +28,42 @@ por qué se descartan las que chocan con decisiones ya aprobadas.
 
 ## 2. Color
 
-Base nocturna azulada con paleta Azure profundo. El azul es el color de acción;
-el ámbar `signal` identifica únicamente estados personales como favoritos.
+Base nocturna azul-grafito con una paleta fría de cinco pasos, tomada de
+`referencias/nuevos_colores.jpeg`. El ambiente es calmado, introspectivo y
+acogedor: el color no grita, la jerarquía la hace la tipografía. El periwinkle
+`accent` es el color de acción; los favoritos usan el mismo tono pero siempre
+con relleno de corazón, nunca solo color.
 
 | Token Tailwind | Hex | Uso |
 |---|---|---|
-| `ink` | `#060A14` | Fondo global |
-| `surface` | `#0A101E` | Sidebar, tarjetas, panel derecho |
-| `elevated` | `#111A2E` | Hover, filas activas, superficies elevadas |
-| `line` | `#1F2C47` | Bordes y separadores |
-| `accent` | `#4F8CFF` | Play, enlaces, foco, similitud |
-| `accent-strong` | `#1D4ED8` | Extremo oscuro del gradiente de acción |
-| `accent-soft` | `#8B7CFF` | Extremo violeta del gradiente |
-| `highlight` | `#A9C7FF` | Acento claro de marca y titulares |
-| `signal` | `#E9C27C` | Favoritos guardados y su contador; nunca una acción |
-| `track` | `#243353` | Pista de barras y sliders |
-| `fg` | `#F2F6FC` | Texto principal |
-| `muted` | `#94A3BE` | Texto secundario, metadatos |
+| `ink` | `#0B1320` | Fondo global |
+| `surface` | `#111C2C` | Sidebar, tarjetas, panel derecho |
+| `elevated` | `#1C2A3D` | Hover, filas activas, superficies elevadas |
+| `line` | `#334155` | Bordes y separadores |
+| `accent` | `#C7D2FE` | Play, enlaces, foco, similitud |
+| `accent-strong` | `#94A3B8` | Extremo profundo del gradiente y texto secundario |
+| `accent-soft` | `#E2E8F0` | Extremo claro del gradiente |
+| `highlight` | `#E2E8F0` | Acento claro de marca y titulares |
+| `signal` | `#C7D2FE` | Favoritos guardados y su contador; nunca una acción |
+| `track` | `#3C4D63` | Pista de barras y sliders |
+| `fg` | `#E2E8F0` | Texto principal |
+| `muted` | `#94A3B8` | Texto secundario, metadatos |
+| `on-accent` | `#0B1320` | Texto sobre gradientes y acciones primarias |
 | `danger` | `red-400` (`#F87171`) | Acciones destructivas, solo en estado hover |
 
-**Gradiente de marca:** `linear-gradient(100deg, #A9C7FF, #4F8CFF, #8B7CFF)`.
-Se usa en el wordmark, el mark y las acciones primarias según el componente.
+**Gradiente de marca:** `linear-gradient(100deg, #E2E8F0, #C7D2FE, #94A3B8)`.
+Se usa en el wordmark, el mark y las acciones primarias. El texto sobre el
+gradiente usa `on-accent` (`#0B1320`) para conservar contraste en ambos temas.
 
 **Reglas**
 - El color nunca es el único indicador de estado: siempre acompaña texto,
   icono o forma. `signal` se reserva para favoritos y nunca comunica una acción.
 - Contraste mínimo 4.5:1 para texto normal; 3:1 para texto grande.
+- El tema claro conserva el periwinkle y eleva las superficies; `on-accent`
+  mantiene contraste en el texto de las acciones con gradiente.
 - No introducir otros colores de acción. Las portadas generadas usan recetas
-  oscuras y deterministas definidas en `src/lib/cover.ts`.
+  frías y deterministas definidas en `src/lib/cover.ts`; pueden virar apenas
+  hacia lavanda, acero o malva, nunca hacia saturaciones ajenas a la paleta.
 
 ---
 
@@ -63,7 +71,8 @@ Se usa en el wordmark, el mark y las acciones primarias según el componente.
 
 | Rol | Fuente | Pesos | Uso |
 |---|---|---|---|
-| Display | **Sora** | 600–700 | Marca, H1/H2, títulos de track destacados |
+| Display | **Manrope** | 600–800 | Marca, H1/H2, títulos de track destacados |
+| Acento editorial | **Instrument Serif** (itálica) | 400 | Frases grandes del hero y estados vacíos; nunca en UI ni metadatos |
 | UI / cuerpo | **Inter** | 400–600 | Párrafos, listas, controles, metadatos |
 
 Escala (rem):
@@ -80,9 +89,12 @@ Escala (rem):
 
 **Reglas**
 - Números de similitud y duración: `tabular-nums`.
-- `tracking` negativo solo en titulares grandes (`-0.02em` máx).
+- `tracking` negativo solo en titulares grandes (`-0.035em` máx).
 - No usar más de dos pesos por vista.
-- No mezclar otra familia: Sora e Inter son las únicas.
+- Instrument Serif es un acento, no una familia de trabajo: máximo una frase
+  por vista y solo en tamaños grandes. Manrope e Inter cargan toda la UI.
+- El wordmark usa Manrope 600 con `letter-spacing: 0.2em`, en mayúsculas.
+- Los temas oscuro y claro comparten familias y jerarquía tipográfica.
 
 ---
 
@@ -99,11 +111,11 @@ Secciones: `space-y-10` en páginas; tarjetas: `p-4` a `p-6`.
 | `rounded-2xl` | Tarjetas destacadas, hero, panel de portada |
 | `rounded-full` | Chips, badges, botones circulares |
 
-**Sombras:** solo dos, ambas azuladas.
-- `shadow-lg shadow-accent/20` → botón de acción.
-- `shadow-2xl shadow-black/50` → portada grande del panel derecho.
+**Sombras:** solo dos, ambas derivadas del fondo, nunca negro puro.
+- `shadow-lg shadow-accent/15` → botón de acción.
+- `shadow-2xl shadow-ink/60` → portada grande del panel derecho y deck del hero.
 
-No usar sombras grises neutras: sobre fondo azul se ven sucias.
+No usar sombras grises neutras: sobre el navy se ven sucias.
 
 ---
 
@@ -145,31 +157,45 @@ Keyframes en `src/index.css`: `hero-in`, `reveal-up`, `route-in`, `meter-in`,
 Primitivos en `src/components/ui/`. Ningún componente de feature repite clases
 de botón, chip o tooltip.
 
-### Splash «UPSmoke» (`onboarding/SplashScreen.tsx`)
+### Splash «UPSweep» (`onboarding/SplashScreen.tsx`)
 
 Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app:
-`AppRouter` ya está montado debajo desde el primer frame.
+`AppRouter` ya está montado debajo desde el primer frame. Duración total ~320ms:
+la marca entra mientras el barrido empieza a revelar la app.
 
-- Wordmark apilado: `UP` grande con gradiente highlight→azul→violeta y `Spotify` debajo en
-  blanco. Se dibuja en un canvas offscreen, se muestrean sus píxeles y cada
-  muestra es una partícula con sprite radial cacheado (`lib/smokeSplash.ts`).
-- Línea de tiempo: convergencia (760ms) → asentamiento (1180ms) → disolución
-  (1780ms) → fin a 1990ms. El overlay empieza a desvanecerse a 1560ms.
-- Presupuesto: ~4600 partículas en desktop, ~2400 en móvil, DPR máximo 2,
-  sprites con `drawImage` (nunca `shadowBlur` por partícula).
-- Se omite con `prefers-reduced-motion`, `?nosplash=1`, `?splash=always` fuerza
-  la reproducción (debug) y `sessionStorage` evita repetirlo.
-- Fallback: si no hay canvas o falla el muestreo, el overlay se cierra solo;
-  un temporizador de 2.6s garantiza que nunca tape la app.
-- `role="status"` con texto para lectores de pantalla; el canvas es decorativo.
+- Fase 1 (0–100ms): la cortina de `ink` con halo periwinkle, rejilla al 4.5% y
+  viñeta ya está puesta; el logo (octágono + U + nodo + wordmark) entra centrado
+  con `scale(0.88) → 1` y el wordmark se descubre con `clip-path`.
+- Fase 2 (100–320ms): una franja de luz periwinkle cruza de izquierda a derecha
+  a `-7deg`; la cortina se desliza tras ella y revela la app afuera. El logo
+  sale arrastrado por el barrido, no se queda flotando sobre el contenido.
+- Todo es `transform`/`opacity`/`clip-path`; no hay canvas ni partículas, así que
+  el coste es mínimo y el arranque se siente inmediato.
+- Se omite con `prefers-reduced-motion` o `?nosplash=1`; `?splash=always` fuerza
+  la reproducción (debug) y gana sobre reduced-motion. `sessionStorage` evita
+  repetirlo en el resto de la sesión.
+- Fallback: un temporizador de 800ms desmonta el overlay aunque la animación no
+  dispare su evento de fin.
+- `role="status"` con texto para lectores de pantalla; la capa visual es
+  decorativa.
+
+### Tema
+
+- Oscuro es el tema inicial; claro está disponible desde la barra lateral y el
+  encabezado móvil. La preferencia se guarda en `localStorage`.
+- Los tokens de `@theme` se sustituyen en la raíz para mantener las mismas
+  clases y componentes en ambos modos, sin duplicar vistas.
+- El tema guardado se aplica antes de montar React para evitar el destello del
+  tema incorrecto al recargar.
 
 ### HomeHero (`home/HomeHero.tsx` + `home/HeroDeck.tsx`)
 
-- Escena con gradientes radiales, rejilla enmascarada y hairline superior; la
-  atmósfera es estática (sin bucles).
+- Escena con gradientes radiales, rejilla enmascarada, hairline superior y el
+  propio LogoMark como textura al 5%; la atmósfera es estática (sin bucles).
 - Dos columnas solo a partir de `1440px`; por debajo, una columna sin deck.
-- El titular usa `clamp(2.05rem, 10.5cqw, 2.95rem)` dentro de un `@container`:
-  se adapta al ancho real de la columna, no al viewport.
+- Titular en dos voces: `Descríbelo.` en Manrope extrabold y `Te encontramos la
+  música.` en Instrument Serif itálica con `text-gradient`. Usa `cqw` dentro de
+  un `@container`: se adapta al ancho real de la columna, no al viewport.
 - `HeroDeck` abanica tres portadas reales del catálogo; se separan 6px en hover.
   Es decorativo (`aria-hidden`), nunca un control duplicado.
 - Entrada escalonada de 70ms entre kicker, titular, párrafo, buscador, chips y
@@ -177,10 +203,13 @@ Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app
 
 ### Marca (`layout/Brand.tsx`, `ui/LogoMark.tsx`)
 
-- Mark SVG propio «U coseno»: un trazo en U que termina en el nodo de match, sobre
-  squircle con el gradiente de marca. Se comparte con `public/favicon.svg`.
-- Wordmark en línea: `UP` con `text-gradient` y `Spotify` en `fg`; el splash
-  conserva el lockup apilado.
+- Mark SVG adaptado de `referencias/logo_upstf.jpeg`: octágono de trazo fino, U
+  sólida con extrusión sutil, anillo de match arriba a la derecha y dos píxeles
+  abajo a la izquierda. Sin squircle: el contenedor es el octágono.
+- El icono vive sobre `ink`/`surface`; el favicon añade un fondo `ink` redondeado
+  para que el trazo claro se lea también en pestañas claras.
+- Wordmark en línea: `UP` con `text-gradient` y `SPOTIFY` en `fg/80`. El splash
+  conserva el lockup apilado con el wordmark debajo del mark.
 - Los IDs de gradiente del SVG son únicos por instancia para permitir el uso
   simultáneo en sidebar y header móvil.
 
@@ -188,7 +217,7 @@ Ritual de arranque, **una vez por sesión**. No es una landing ni bloquea la app
 
 | Variante | Apariencia | Uso |
 |---|---|---|
-| `primary` | Gradiente azul, texto `ink`, sombra | Acción principal |
+| `primary` | Gradiente hielo → periwinkle → acero, texto `ink`, sombra | Acción principal |
 | `secondary` | `elevated`, texto `fg` | Acción secundaria sólida |
 | `outline` | Borde `line`, fondo transparente | Acción neutra |
 | `ghost` | Sin fondo, texto `muted` | Controles, navegación |
@@ -207,7 +236,8 @@ Estados obligatorios: hover, `active:scale-95`, `focus-visible`, `disabled`
 ### Chip (`ui/Chip.tsx`)
 
 - `Chip` → estático (géneros). `ChipButton` → interactivo (sugerencias).
-- Fondo `ink/40`, borde `line/80`, texto `muted`; hover a `accent/50`.
+- Fondo `ink/45` con blur, borde `line/70`, texto `muted`; hover a `accent/45`
+  con un velo `accent/6`.
 
 ### Tooltip (`ui/Tooltip.tsx`)
 
@@ -283,8 +313,8 @@ siguiente, con motivo:
 
 | Propuesta del MASTER | Decisión | Motivo |
 |---|---|---|
-| Paleta verde (`#22C55E`) + índigo | ❌ Descartada | El usuario aprobó negro + azul; el verde acerca demasiado a Spotify |
-| Tipografía Righteous + Poppins | ❌ Descartada | Sora + Inter ya implementadas y aprobadas; Righteous resta legibilidad en listas |
+| Paleta verde (`#22C55E`) + índigo | ❌ Descartada | El usuario aprobó la paleta de `referencias/nuevos_colores.jpeg`; el verde acerca demasiado a Spotify |
+| Tipografía Righteous + Poppins | ❌ Descartada | Manrope + Inter sostienen mejor la UI; Righteous resta legibilidad en listas. Instrument Serif se limita a acentos editoriales |
 | Estructura de landing (hero con mockup, carrusel, reviews) | ❌ Descartada | Es una app *Operate*, no una landing; ver `AGENTS.md` |
 | «One section per screen» | ❌ Descartada | Rompería el shell con sidebar + player persistente |
 | React Bits Pro (`smoke-type`, `hero-50`) | ❌ No se copia | Es de pago y © reservado; se construyeron equivalentes originales (splash en canvas y hero propio) |

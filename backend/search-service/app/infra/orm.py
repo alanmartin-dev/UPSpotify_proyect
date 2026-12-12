@@ -50,6 +50,18 @@ class SongEmbedding(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
+class SongChunkEmbedding(Base):
+    """Un vector por estrofa (chunks_of) de cada (canción, modelo); content_hash = el de la canción al codificarla."""
+
+    __tablename__ = "song_chunk_embeddings"
+
+    song_id: Mapped[int] = mapped_column(ForeignKey("songs.id", ondelete="CASCADE"), primary_key=True)
+    model_name: Mapped[str] = mapped_column(String(128), primary_key=True)
+    chunk_no: Mapped[int] = mapped_column(primary_key=True)
+    embedding: Mapped[list[float]] = mapped_column(Vector())
+    content_hash: Mapped[str] = mapped_column(String(64))
+
+
 class SearchLog(Base):
     __tablename__ = "search_log"
 

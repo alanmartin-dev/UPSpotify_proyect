@@ -33,16 +33,32 @@ export function Cover({ track, size = "md", className }: CoverProps) {
   }
 
   const { motif } = coverRecipe(track.id);
+  const monogram = track.title.trim().charAt(0).toUpperCase();
+  const showMonogram = (size === "fill" || size === "lg") && Boolean(monogram);
 
   return (
     <div
-      className={cn("relative shrink-0 overflow-hidden", SIZES[size], className)}
+      className={cn(
+        "@container relative shrink-0 overflow-hidden",
+        SIZES[size],
+        className,
+      )}
       style={{ backgroundImage: coverGradient(track.id) }}
       aria-hidden="true"
     >
       <span className={cn("absolute inset-0", `cover-${motif}`)} />
+
+      {/* Inicial editorial: distingue portadas generadas sin competir con el texto. */}
+      {showMonogram && (
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="serif-accent translate-y-[3%] text-[46cqw] leading-none text-white/[0.17]">
+            {monogram}
+          </span>
+        </span>
+      )}
+
       <span className="cover-grain absolute inset-0" />
-      <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/10" />
+      <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-white/[0.07]" />
     </div>
   );
 }

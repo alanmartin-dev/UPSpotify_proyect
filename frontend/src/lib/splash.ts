@@ -10,11 +10,13 @@ export function shouldShowSplash() {
   const params = new URLSearchParams(window.location.search);
   if (params.has("nosplash")) return false;
 
+  // El flag de debug gana incluso a reduced-motion: es una decisión explícita
+  // para revisar la animación, no el comportamiento por defecto.
+  if (params.get("splash") === "always") return true;
+
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
     return false;
   }
-
-  if (params.get("splash") === "always") return true;
 
   // Automatización (CI, capturas): no bloquea la app.
   if (navigator.webdriver) return false;

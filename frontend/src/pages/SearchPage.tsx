@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Loader2, Play, RotateCcw, Search } from "lucide-react";
+import { Loader2, Play, RotateCcw } from "lucide-react";
 import { TrackRow } from "@/components/recommendations/TrackRow";
 import { SearchBar } from "@/components/search/SearchBar";
 import { Button } from "@/components/ui/Button";
+import { LogoMark } from "@/components/ui/LogoMark";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSearchRecommendations } from "@/hooks/useSearchRecommendations";
 import { usePlayerStore } from "@/store/playerStore";
@@ -44,16 +45,16 @@ export function SearchPage() {
   if (query.length < 2) {
     return (
       <section className="flex min-h-[55vh] flex-col items-center justify-center text-center">
-        <div className="grid h-16 w-16 place-items-center rounded-2xl border border-line bg-surface text-highlight">
-          <Search className="h-6 w-6" />
+        <div className="grid h-20 w-20 place-items-center rounded-2xl border border-line/70 bg-surface/60 shadow-lg shadow-ink/40">
+          <LogoMark className="brand-glow h-10 w-10" />
         </div>
-        <h1 className="mt-5 font-display text-2xl font-bold sm:text-3xl">
+        <h1 className="serif-accent mt-6 text-[2.4rem] leading-none text-fg sm:text-5xl">
           ¿Qué quieres escuchar?
         </h1>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
           Escribe un mood, un género o el nombre de una canción. El modelo hará el resto.
         </p>
-        <div className="mt-6 w-full max-w-xl text-left">
+        <div className="mt-7 w-full max-w-xl text-left">
           <SearchBar size="lg" autoFocus showRecents />
         </div>
       </section>
@@ -77,10 +78,10 @@ export function SearchPage() {
 
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0 sm:flex-1">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-highlight">Resultados</p>
-          <h1 className="mt-1.5 font-display text-2xl font-bold leading-tight sm:text-3xl">
+          <p className="eyebrow eyebrow-accent">Resultados</p>
+          <h1 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">
             {data ? `${data.results.length} canciones` : "Canciones"} parecidas a{" "}
-            <span className="text-gradient">«{query}»</span>
+            <span className="serif-accent text-gradient text-[1.2em]">«{query}»</span>
           </h1>
           <p className="mt-2 text-sm text-muted">
             Despliega cada resultado para ver 3 recomendaciones que no están en el top-10.

@@ -1,0 +1,178 @@
+{
+  "A": {
+    "actual": {
+      "verso": {
+        "n": 300,
+        "recall@1": 0.24666666666666667,
+        "recall@10": 0.4033333333333333,
+        "mrr": 0.3003659295378936,
+        "no_encontrada": 0.0
+      },
+      "título": {
+        "n": 300,
+        "recall@1": 0.8533333333333334,
+        "recall@10": 0.96,
+        "mrr": 0.8953621187337942,
+        "no_encontrada": 0.0
+      }
+    },
+    "letra": {
+      "verso": {
+        "n": 300,
+        "recall@1": 0.25666666666666665,
+        "recall@10": 0.42,
+        "mrr": 0.3145741788868593,
+        "no_encontrada": 0.0
+      },
+      "título": {
+        "n": 300,
+        "recall@1": 0.86,
+        "recall@10": 0.9666666666666667,
+        "mrr": 0.8996598841375851,
+        "no_encontrada": 0.0
+      }
+    },
+    "letra o título": {
+      "verso": {
+        "n": 300,
+        "recall@1": 0.24,
+        "recall@10": 0.3933333333333333,
+        "mrr": 0.29710177668372206,
+        "no_encontrada": 0.0
+      },
+      "título": {
+        "n": 300,
+        "recall@1": 0.85,
+        "recall@10": 0.96,
+        "mrr": 0.8925100074025212,
+        "no_encontrada": 0.0
+      }
+    },
+    "sin instrucción": {
+      "verso": {
+        "n": 300,
+        "recall@1": 0.19,
+        "recall@10": 0.32666666666666666,
+        "mrr": 0.24295058449847357,
+        "no_encontrada": 0.0
+      },
+      "título": {
+        "n": 300,
+        "recall@1": 0.49333333333333335,
+        "recall@10": 0.7333333333333333,
+        "mrr": 0.5728491874067492,
+        "no_encontrada": 0.0
+      }
+    }
+  },
+  "B": {
+    "actual": {
+      "solo estrofas": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.6066666666666667,
+          "recall@10": 0.7766666666666666,
+          "mrr": 0.6664851570378865,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.43,
+          "recall@10": 0.6633333333333333,
+          "mrr": 0.5185390316712604,
+          "no_encontrada": 0.0
+        }
+      },
+      "máx(canción, estrofas)": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.5766666666666667,
+          "recall@10": 0.7666666666666667,
+          "mrr": 0.6489417981887398,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.7933333333333333,
+          "recall@10": 0.9433333333333334,
+          "mrr": 0.8495395730762906,
+          "no_encontrada": 0.0
+        }
+      }
+    },
+    "letra": {
+      "solo estrofas": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.6433333333333333,
+          "recall@10": 0.8333333333333334,
+          "mrr": 0.7092784073217134,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.48333333333333334,
+          "recall@10": 0.68,
+          "mrr": 0.5664073900830163,
+          "no_encontrada": 0.0
+        }
+      },
+      "máx(canción, estrofas)": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.64,
+          "recall@10": 0.8266666666666667,
+          "mrr": 0.7038753547442598,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.82,
+          "recall@10": 0.9333333333333333,
+          "mrr": 0.8630117159570724,
+          "no_encontrada": 0.0
+        }
+      }
+    },
+    "letra o título": {
+      "solo estrofas": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.6066666666666667,
+          "recall@10": 0.75,
+          "mrr": 0.6633693707189887,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.42333333333333334,
+          "recall@10": 0.6533333333333333,
+          "mrr": 0.5088739937612436,
+          "no_encontrada": 0.0
+        }
+      },
+      "máx(canción, estrofas)": {
+        "verso": {
+          "n": 300,
+          "recall@1": 0.5733333333333334,
+          "recall@10": 0.75,
+          "mrr": 0.6434267367950984,
+          "no_encontrada": 0.0
+        },
+        "título": {
+          "n": 300,
+          "recall@1": 0.8133333333333334,
+          "recall@10": 0.95,
+          "mrr": 0.8623383030708824,
+          "no_encontrada": 0.0
+        }
+      }
+    }
+  },
+  "costos": {
+    "fragmentos": 21956,
+    "codificar_min": 78.3,
+    "coseno_extra_ms": 4.31,
+    "MB_float16": 45.0
+  }
+}
